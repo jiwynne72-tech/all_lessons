@@ -644,7 +644,7 @@
       }
 
       .search-box input {
-        font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+        font-size: 16px;
         padding: 10px 12px 10px 38px;
       }
 
@@ -653,7 +653,6 @@
         font-size: 0.86rem;
       }
 
-      /* Smooth horizontal pill strip on phones so it doesn't eat vertical screen space */
       .filter-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -706,7 +705,6 @@
         font-size: 0.66rem;
       }
 
-      /* Compact, easy-to-tap mobile footer */
       footer {
         padding: 6px 10px;
         font-size: 0.72rem;
@@ -755,7 +753,7 @@
         <button type="button" class="install-btn" id="installAppBtn" aria-label="Install JW English App">
           <span>+ Install App</span>
         </button>
-        <span class="stat-pill" id="visibleCount">45 Resources</span>
+        <span class="stat-pill" id="visibleCount">49 Resources</span>
       </div>
     </div>
   </header>
@@ -789,10 +787,10 @@
         </select>
       </div>
       <div class="filter-tabs" id="categoryTabs" role="tablist">
-        <button class="tab-btn active" data-category="ALL">All Categories (45)</button>
+        <button class="tab-btn active" data-category="ALL">All Categories (49)</button>
         <button class="tab-btn" data-category="Portals & Templates">Portals &amp; Templates (3)</button>
         <button class="tab-btn" data-category="Foundations & SGI">Foundations &amp; SGI (6)</button>
-        <button class="tab-btn" data-category="Grammar & Student Lessons">Grammar &amp; Student Lessons (14)</button>
+        <button class="tab-btn" data-category="Grammar & Student Lessons">Grammar &amp; Student Lessons (18)</button>
         <button class="tab-btn" data-category="Itanglish & Syntax">Itanglish &amp; Syntax (4)</button>
         <button class="tab-btn" data-category="Culture, History & Etymology">Culture, History &amp; Etymology (6)</button>
         <button class="tab-btn" data-category="IELTS Exam Prep">IELTS Exam Prep (9)</button>
@@ -927,6 +925,38 @@
     "category": "Foundations & SGI",
     "title": "SGI FSE Lesson 01: Diagnostic Plan (Expanded)",
     "desc": "Expanded version of the SGI FSE Session 01 teaching schedule with detailed timing, prompts, and hidden-English confidence boosters."
+  },
+  {
+    "file": "Group_A1_Lezione_2_10_Dicembre.html",
+    "level": "A1",
+    "school": "Britannia",
+    "category": "Grammar & Student Lessons",
+    "title": "Group A1 (B1 ED 3) — Lesson 2: 10 December (15:00 - 18:00)",
+    "desc": "3-hour Britannia lesson (10 Dec, 15:00 - 18:00 • also called B1 ED 3) covering review, verb To Be, possessives, countries & nationalities, and numbers 0-100."
+  },
+  {
+    "file": "Group_A1_Lezione_3_17_Dicembre.html",
+    "level": "A1",
+    "school": "Britannia",
+    "category": "Grammar & Student Lessons",
+    "title": "Group A1 (B1 ED 3) — Lesson 3: 17 December (15:00 - 18:00)",
+    "desc": "3-hour Britannia lesson (17 Dec, 15:00 - 18:00 • also called B1 ED 3) covering review, this/that/these/those, have got, telling the time, and at/on/in."
+  },
+  {
+    "file": "Group_A2_Lezione_10_Dicembre.html",
+    "level": "A2",
+    "school": "Britannia",
+    "category": "Grammar & Student Lessons",
+    "title": "Group A2 (B2 ED 5) — Lesson: 10 December (18:00 - 20:00)",
+    "desc": "Britannia lesson (10 Dec, 18:00 - 20:00 • also called B2 ED 5) covering Present Simple vs. Continuous review, Past Simple, ago/last/yesterday, and some/any."
+  },
+  {
+    "file": "Group_A2_Lezione_17_Dicembre.html",
+    "level": "A2",
+    "school": "Britannia",
+    "category": "Grammar & Student Lessons",
+    "title": "Group A2 (B2 ED 5) — Lesson: 17 December (18:00 - 20:00)",
+    "desc": "Britannia lesson (17 Dec, 18:00 - 20:00 • also called B2 ED 5) covering Past Simple & some/any review, comparatives/superlatives, going to/will, and should/have to."
   },
   {
     "file": "B1_Lesson_Giorgia-01_Reported-Speech-Get-Quantifiers.html",
@@ -1249,7 +1279,7 @@
 
     function matchesLevelGroup(itemLevel, selectedGroup) {
       if (selectedGroup === 'ALL_LEVELS') return true;
-      if (selectedGroup === 'A2') return itemLevel.startsWith('A2') || itemLevel === 'A1-A2';
+      if (selectedGroup === 'A2') return itemLevel === 'A1' || itemLevel.startsWith('A2') || itemLevel === 'A1-A2';
       if (selectedGroup === 'B1') return itemLevel === 'B1' || itemLevel === 'B1-B1+';
       if (selectedGroup === 'B1+') return itemLevel === 'B1+' || itemLevel === 'B1+-B2';
       if (selectedGroup === 'B2') return itemLevel === 'B2' || itemLevel === 'B1-B2' || itemLevel === 'B2-C1';
