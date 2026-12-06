@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JW English | Lesson Library &amp; Resource Index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0b0f19;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.08), transparent 40%),
+                     radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.08), transparent 45%),
+                     #0b0f19;
+      --surface: rgba(17, 24, 39, 0.72);
+      --surface-hover: rgba(30, 41, 59, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --badge-bg: rgba(99, 102, 241, 0.16);
+      --badge-text: #a5b4fc;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand img {
+      height: 48px;
+      width: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: #111827;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 20px 44px;
+    }
+
+    /* Search & Filter Controls */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .level-select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.8);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .level-select:focus {
+      border-color: var(--accent);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: rgba(148, 163, 184, 0.4);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Category Sections */
+    .category-section {
+      margin-bottom: 34px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-header h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-count {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      background: rgba(148, 163, 184, 0.12);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .level-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid rgba(165, 180, 252, 0.25);
+    }
+
+    .type-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.38;
+    }
+
+    .card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filename {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 85%;
+    }
+
+    .open-arrow {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    /* Small Footer */
+    footer {
+      background: rgba(11, 15, 25, 0.92);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      font-size: 0.78rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-secondary);
+    }
+
+    .footer-brand img {
+      height: 26px;
+      width: auto;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .footer-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="./" class="brand">
+        <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW English Logo" />
+        <div class="brand-text">
+          <h1>JW English &mdash; Lesson &amp; Resource Index</h1>
+          <p>Interactive lessons, follow-up worksheets, exam simulations &amp; study notes</p>
+        </div>
+      </a>
+      <div class="header-stats">
+        <span class="stat-pill" id="visibleCount">45 Resources</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <section class="controls-panel" aria-label="Search and filter lessons">
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by topic, student (Giorgia, Pietro, SGI), IELTS, Trinity, grammar, or filename..." />
+        </div>
+        <select id="levelFilter" class="level-select" aria-label="Filter by CEFR level">
+          <option value="ALL_LEVELS">All CEFR Levels</option>
+          <option value="A2">A2 / A2-B1</option>
+          <option value="B1">B1 / B1-B1+</option>
+          <option value="B1+">B1+ / B1+-B2</option>
+          <option value="B2">B2 / B2-C1</option>
+          <option value="C1">C1 / Multi-Level (A1-C2)</option>
+        </select>
+      </div>
+      <div class="filter-tabs" id="categoryTabs" role="tablist">
+        <button class="tab-btn active" data-category="ALL">All Categories (45)</button>
+        <button class="tab-btn" data-category="Portals & Templates">Portals &amp; Templates (4)</button>
+        <button class="tab-btn" data-category="Foundations & SGI">Foundations &amp; SGI (5)</button>
+        <button class="tab-btn" data-category="Grammar & Student Lessons">Grammar &amp; Student Lessons (14)</button>
+        <button class="tab-btn" data-category="Itanglish & Syntax">Itanglish &amp; Syntax (4)</button>
+        <button class="tab-btn" data-category="Culture, History & Etymology">Culture, History &amp; Etymology (6)</button>
+        <button class="tab-btn" data-category="IELTS Exam Prep">IELTS Exam Prep (9)</button>
+        <button class="tab-btn" data-category="Trinity GESE & ISE">Trinity GESE &amp; ISE (3)</button>
+      </div>
+    </section>
+
+    <div id="catalogContainer"></div>
+
+    <div id="emptyState" class="empty-state">
+      <p>No lessons or resources match your current search or filter. Try clearing the search box or switching categories.</p>
+    </div>
+  </main>
+
+  <!-- SMALL FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a href="https://jiwynne72-tech.github.io/james/" class="footer-brand" target="_blank" rel="noopener noreferrer">
+        <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW English Logo" />
+        <span>JW English</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Contact and social links">
+        <!-- Web -->
+        <a href="https://jiwynne72-tech.github.io/james/" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>web</span>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:jwenglish@outlook.it" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>email</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/393515316723" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>whatsapp</span>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/profile.php?id=100082984219547" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+          <span>fb</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/james-wynne-2623886/" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>linkedin</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const RESOURCES = [
+  {
+    "file": "ALL_Portal_JW-English-Videos-Worksheets-Hub.html",
+    "level": "ALL",
+    "category": "Portals & Templates",
+    "title": "JW English: Videos & Worksheets Hub",
+    "desc": "Central portal featuring focused video lessons and downloadable PDF worksheets on core English skills and exam strategies."
+  },
+  {
+    "file": "B1-B2_Portal_Giorgia-PWA-Index-Main.html",
+    "level": "B1-B2",
+    "category": "Portals & Templates",
+    "title": "Giorgia's English Portal (Main Index)",
+    "desc": "Main interactive Progressive Web App index linking Giorgia's dated lesson notes, summaries, and practice exercises."
+  },
+  {
+    "file": "B1-B1+_Portal_Giorgia-PWA-Index-v1.html",
+    "level": "B1-B1+",
+    "category": "Portals & Templates",
+    "title": "Giorgia's English Portal (v1)",
+    "desc": "Initial version of Giorgia's student portal organizing Lessons 1-4 notes and interactive grammar exercises."
+  },
+  {
+    "file": "ALL_Template_IELTS-Reading-Analysis-Corrections.html",
+    "level": "ALL",
+    "category": "Portals & Templates",
+    "title": "IELTS Reading Analysis & Corrections Template",
+    "desc": "Reusable HTML template for structuring IELTS Reading passage breakdowns, error analysis, and student feedback."
+  },
+  {
+    "file": "A2_FollowUp_Foundations-Routines-Past-Simple-Feelings.html",
+    "level": "A2",
+    "category": "Foundations & SGI",
+    "title": "Foundations: Routines, Past Simple & Feelings",
+    "desc": "Lesson recap covering letters, numbers, days, everyday habits, work vocabulary, feelings, and an introduction to the Simple Past."
+  },
+  {
+    "file": "A2-B1_FollowUp_SGI-Lesson-01-Classroom-Phrases-Basics.html",
+    "level": "A2-B1",
+    "category": "Foundations & SGI",
+    "title": "SGI Lesson 01: Classroom Phrases & Basics",
+    "desc": "Bilingual recap sheet with built-in audio pronunciation covering essential English-only classroom phrases, numbers, days, and daily habits."
+  },
+  {
+    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Fluency-Plan-Core.html",
+    "level": "B1",
+    "category": "Foundations & SGI",
+    "title": "SGI FSE Lesson 01: Diagnostic Fluency Plan (Core)",
+    "desc": "Core 3-hour session plan focused on diagnostic icebreakers, moving beyond yes/no answers, and stealth grammar auditing."
+  },
+  {
+    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-And-Exercises.html",
+    "level": "B1",
+    "category": "Foundations & SGI",
+    "title": "SGI FSE Lesson 01: Diagnostic Plan & Exercises",
+    "desc": "Session 01 diagnostic lesson plan paired with hands-on classroom fluency and confidence-building exercises."
+  },
+  {
+    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-Expanded.html",
+    "level": "B1",
+    "category": "Foundations & SGI",
+    "title": "SGI FSE Lesson 01: Diagnostic Plan (Expanded)",
+    "desc": "Expanded version of the SGI FSE Session 01 teaching schedule with detailed timing, prompts, and hidden-English confidence boosters."
+  },
+  {
+    "file": "B1_Lesson_Giorgia-01_Reported-Speech-Get-Quantifiers.html",
+    "level": "B1",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 01: Reported Speech, Get & Quantifiers",
+    "desc": "Interactive lesson notes and exercises on say vs. tell, uses of 'get', countable/uncountable nouns, modals, and third-person -s."
+  },
+  {
+    "file": "B1-B1+_Lesson_Grammar-Foundations-Reported-Speech-Get.html",
+    "level": "B1-B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Grammar Foundations: Reported Speech & Get (29 Questions)",
+    "desc": "Comprehensive grammar rules and 29 practice questions covering reported speech, patterns of 'get', quantifiers, and modal verbs."
+  },
+  {
+    "file": "B1+_Lesson_Giorgia-02_Habits-Verb-Patterns-Meaning-Shifts.html",
+    "level": "B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 02: Habits & Verb Patterns (Into Focus)",
+    "desc": "Interactive practice suite covering present/past habits, gerund vs. infinitive combinations, meaning shifts, and a fable exercise."
+  },
+  {
+    "file": "B1+_Lesson_Habits-Verb-Patterns-Transformations.html",
+    "level": "B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Habits, Verb Patterns & Sentence Transformations",
+    "desc": "B1+ interactive practice on present/past habits, verbs that change meaning, sentence transformations, and video reflection prompts."
+  },
+  {
+    "file": "B1+_FollowUp_Giorgia-02-Extra_Clockmakers-Secret-Fable.html",
+    "level": "B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 02 Extra: The Clockmaker's Secret",
+    "desc": "Original short fable illustrating habits and verb patterns, accompanied by grammar notes, reading comprehension, and exercises."
+  },
+  {
+    "file": "B1+_FollowUp_Clockmakers-Secret-Reading-Verb-Patterns.html",
+    "level": "B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "The Clockmaker's Secret: Reading & Verb Patterns",
+    "desc": "Standalone reading and grammar worksheet based on 'The Clockmaker's Secret' with comprehension checks and verb pattern drills."
+  },
+  {
+    "file": "B1-B1+_Lesson_Giorgia-03_Adjectives-Adverbs-Quantifiers.html",
+    "level": "B1-B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 03: Adjectives, Adverbs & Quantifiers",
+    "desc": "Lesson notes and exercises contrasting adjectives vs. adverbs (good vs. well), quantifiers, and narrative Past Perfect."
+  },
+  {
+    "file": "B1-B1+_Lesson_Adjectives-Adverbs-Quantifiers-Past-Perfect.html",
+    "level": "B1-B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Adjectives, Adverbs, Quantifiers & Past Perfect",
+    "desc": "General B1-B1+ grammar guide and practice covering good vs. well, much/a lot of/all of, and narrative Past Perfect usage."
+  },
+  {
+    "file": "B1-B1+_FollowUp_Giorgia-04_Cumulative-Review-Lessons-1-3.html",
+    "level": "B1-B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 04: Cumulative Review (Lessons 1-3)",
+    "desc": "Consolidation module reviewing key grammar from Lessons 1-3 with a cumulative sentence transformation challenge."
+  },
+  {
+    "file": "B1-B1+_FollowUp_Cumulative-Review-Lessons-1-3.html",
+    "level": "B1-B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Cumulative Grammar & Sentence Transformations (Lessons 1-3)",
+    "desc": "Consolidated review sheet featuring sentence transformations and a short story grammar challenge across Lessons 1-3 topics."
+  },
+  {
+    "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Renaissance-Art.html",
+    "level": "B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 05: -ED/-ING Adjectives, Bring/Take & Art",
+    "desc": "Interactive lesson on participle adjectives, bring vs. take, quantifiers, and a Renaissance perspective reading/video on Masaccio."
+  },
+  {
+    "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Art-ImgDraft.html",
+    "level": "B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 05: Adjectives, Bring/Take & Art (Image Draft)",
+    "desc": "Alternate visual draft of Lesson 5 covering participle adjectives, bring vs. take, quantifiers, and Renaissance art."
+  },
+  {
+    "file": "B1+_Lesson_Participle-Adjectives-Bring-Take-Quantifiers.html",
+    "level": "B1+",
+    "category": "Grammar & Student Lessons",
+    "title": "Participle Adjectives, Bring vs. Take & Quantifiers",
+    "desc": "General B1+ vocabulary and grammar worksheet on -ed/-ing adjectives, directional verbs, quantifiers, and Renaissance art."
+  },
+  {
+    "file": "B1+-B2_Lesson_Giorgia-09_Habits-Verb-Patterns-Past-Perfect.html",
+    "level": "B1+-B2",
+    "category": "Grammar & Student Lessons",
+    "title": "Giorgia Lesson 09: Habits, Verb Patterns & Past Perfect",
+    "desc": "Extended Into Focus study pack contrasting Present/Past habits, verb pattern meaning shifts, and Past Perfect Simple vs. Continuous."
+  },
+  {
+    "file": "B1+-B2_Notes_Pietro_Word-Order-SVOMPT-Itanglish-121126.html",
+    "level": "B1+-B2",
+    "category": "Itanglish & Syntax",
+    "title": "Pietro Notes: Word Order (SVOMPT) & Itanglish Corrections",
+    "desc": "Personalized session feedback correcting Italian-to-English interference, SVOMPT word order, and natural phrasing with exercises."
+  },
+  {
+    "file": "B1+-B2_FollowUp_Word-Order-SVOMPT-Itanglish-Corrections.html",
+    "level": "B1+-B2",
+    "category": "Itanglish & Syntax",
+    "title": "Word Order (SVOMPT) & Itanglish Corrections",
+    "desc": "General follow-up guide addressing common 'Itanglish' phrasing errors, SVOMPT sentence structure, and targeted practice drills."
+  },
+  {
+    "file": "B1-B2_Notes_Pietro_Prepositions-False-Friends-Stare-vs-Be.html",
+    "level": "B1-B2",
+    "category": "Itanglish & Syntax",
+    "title": "Pietro Notes: Prepositions, False Friends & Stare vs. Be",
+    "desc": "Detailed breakdown of preposition traps, false friends, translation nuances, and an interactive quiz on 'stare' vs. 'to be'."
+  },
+  {
+    "file": "B1-B2_Notes_Prepositions-False-Friends-Stare-vs-Be-Quiz.html",
+    "level": "B1-B2",
+    "category": "Itanglish & Syntax",
+    "title": "Prepositions, False Friends & Stare vs. Be Quiz",
+    "desc": "Reference notes and interactive quiz tackling Italian-English false friends, phrasal prepositions, and translating 'stare'."
+  },
+  {
+    "file": "B1-B2_Lesson_Days-Of-The-Week-Planets-Etymology.html",
+    "level": "B1-B2",
+    "category": "Culture, History & Etymology",
+    "title": "Days of the Week: Planets, Romans & Norse Gods",
+    "desc": "Etymological reading comparing English and Italian weekday names through ancient astronomy, Roman emperors, and Norse mythology."
+  },
+  {
+    "file": "B1-B2_Lesson_Deja-Vu-Memory-French-Loanwords.html",
+    "level": "B1-B2",
+    "category": "Culture, History & Etymology",
+    "title": "D\u00e9j\u00e0 Vu: Memory Glitches & French Loanwords",
+    "desc": "Reading lesson exploring the neuroscience of d\u00e9j\u00e0 vu, common French loanwords in English, key verbs, and comprehension testing."
+  },
+  {
+    "file": "B1-B2_Lesson_English-Spelling-Pronunciation-Double-O-Lab.html",
+    "level": "B1-B2",
+    "category": "Culture, History & Etymology",
+    "title": "Why Is English Spelling So Difficult? (Double-O Audio Lab)",
+    "desc": "Historical look at scribes, printing presses, and the Great Vowel Shift, paired with an interactive audio lab for 'oo' pronunciations."
+  },
+  {
+    "file": "B2-C1_Lesson_British-History-Beer-And-Gin-Craze.html",
+    "level": "B2-C1",
+    "category": "Culture, History & Etymology",
+    "title": "Wrong William, Right Pint: Britain's Beer & Gin Craze",
+    "desc": "Upper-intermediate/advanced reading on 17th-century British history, the Gin Craze, cultural idioms, and comprehension exercises."
+  },
+  {
+    "file": "B2-C1_Notes_Max-Weber-Group-Identity-Stratification.html",
+    "level": "B2-C1",
+    "category": "Culture, History & Etymology",
+    "title": "Max Weber: Group Identity & Social Stratification",
+    "desc": "Concise sociological reference notes breaking down Max Weber's three dimensions of power: Class, Status, and Party."
+  },
+  {
+    "file": "C1_Notes_False-Polarization-Affect-Bilingual-Scripts.html",
+    "level": "C1",
+    "category": "Culture, History & Etymology",
+    "title": "False Polarization, False Affect & Bilingual Scripts",
+    "desc": "Advanced psychological and sociopolitical study notes accompanied by five bilingual English-Italian vlog/discussion scripts."
+  },
+  {
+    "file": "B2-C1_Lesson_Pietro_IELTS-Masterclass-Reading-Listening-151126.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "Pietro IELTS Masterclass: Reading & Listening Strategy",
+    "desc": "Targeted IELTS workshop covering Reading strategies, false friends, 4-part Listening traps, and interactive practice tasks."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation & Strategy Guide - Round 1",
+    "desc": "Diagnostic IELTS Academic pack with section-by-section survival rules, Writing blueprints, Speaking structures, and full tasks."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1-Audio.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation - Round 1 (With Audio)",
+    "desc": "Audio-enabled edition of the Round 1 IELTS diagnostic simulation, strategy blueprint, and reusable Speaking/Writing toolkits."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation & Strategy Guide - Round 2",
+    "desc": "Higher-difficulty IELTS simulation focusing on map labeling, matching headings, summary gaps, data comparison, and error recovery."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2-Audio.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation - Round 2 (With Audio)",
+    "desc": "Audio-enabled edition of the Round 2 advanced IELTS simulation and strategy guide across all four exam papers."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-01.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 01",
+    "desc": "Complete timed-style IELTS Academic practice exam featuring Listening, three Reading passages, and Writing Tasks 1 & 2."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-02.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 02",
+    "desc": "Second full-length IELTS Academic mock exam covering Listening, Reading Passages 1-3, and Academic Writing Tasks 1 & 2."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-03.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 03",
+    "desc": "Third full-length IELTS Academic simulation test with complete Listening, Reading, and Writing sections."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-04.html",
+    "level": "B2-C1",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 04",
+    "desc": "Fourth full-length IELTS Academic simulation test featuring full Listening, Reading Passages 1-3, and Writing Tasks 1 & 2."
+  },
+  {
+    "file": "A1-C2_Notes_Trinity-GESE-ISE-Teachers-Study-Guide.html",
+    "level": "A1-C2",
+    "category": "Trinity GESE & ISE",
+    "title": "Trinity College London: Teacher's Study & Exam Guide",
+    "desc": "Comprehensive A1-C2 reference comparing Trinity GESE & ISE with Cambridge/IELTS, grading scales, grammar checklists, and dialogues."
+  },
+  {
+    "file": "B1-C2_Notes_Trinity-ISE-Training-Study-Notes-011226.html",
+    "level": "B1-C2",
+    "category": "Trinity GESE & ISE",
+    "title": "Trinity ISE Training & Study Notes (B1-C2)",
+    "desc": "Step-by-step walkthrough of Trinity ISE Module 1 (Reading & Writing) and Module 2 (Speaking & Listening) with prep links."
+  },
+  {
+    "file": "B2_Lesson_Trinity-ISE-II-GESE-7-8-Evening-Plan-031226.html",
+    "level": "B2",
+    "category": "Trinity GESE & ISE",
+    "title": "Trinity ISE II / GESE 7-8 Evening Lesson Plan",
+    "desc": "2-hour flexible evening lesson plan tailored for B2 Trinity candidates focusing on interactive speaking, listening, and writing."
+  }
+];
+
+    const CATEGORY_ORDER = [
+      "Portals & Templates",
+      "Foundations & SGI",
+      "Grammar & Student Lessons",
+      "Itanglish & Syntax",
+      "Culture, History & Etymology",
+      "IELTS Exam Prep",
+      "Trinity GESE & ISE"
+    ];
+
+    const catalogContainer = document.getElementById('catalogContainer');
+    const searchInput = document.getElementById('searchInput');
+    const levelFilter = document.getElementById('levelFilter');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const emptyStateEl = document.getElementById('emptyState');
+
+    let activeCategory = 'ALL';
+
+    function getResourceType(filename) {
+      if (filename.includes('_Portal_')) return 'Portal';
+      if (filename.includes('_Template_')) return 'Template';
+      if (filename.includes('_FollowUp_')) return 'Follow-Up';
+      if (filename.includes('_Notes_')) return 'Study Notes';
+      return 'Lesson';
+    }
+
+    function matchesLevelGroup(itemLevel, selectedGroup) {
+      if (selectedGroup === 'ALL_LEVELS') return true;
+      if (selectedGroup === 'A2') return itemLevel.startsWith('A2');
+      if (selectedGroup === 'B1') return itemLevel === 'B1' || itemLevel === 'B1-B1+';
+      if (selectedGroup === 'B1+') return itemLevel === 'B1+' || itemLevel === 'B1+-B2';
+      if (selectedGroup === 'B2') return itemLevel === 'B2' || itemLevel === 'B1-B2' || itemLevel === 'B2-C1';
+      if (selectedGroup === 'C1') return itemLevel === 'C1' || itemLevel === 'A1-C2' || itemLevel === 'B1-C2' || itemLevel === 'ALL';
+      return true;
+    }
+
+    function renderCatalog() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedLevel = levelFilter.value;
+
+      const filtered = RESOURCES.filter(item => {
+        const catMatch = activeCategory === 'ALL' || item.category === activeCategory;
+        const levelMatch = matchesLevelGroup(item.level, selectedLevel);
+        const searchMatch = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.file.toLowerCase().includes(query) ||
+          item.level.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return catMatch && levelMatch && searchMatch;
+      });
+
+      visibleCountEl.textContent = `${filtered.length} Resource${filtered.length === 1 ? '' : 's'}`;
+      catalogContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyStateEl.style.display = 'block';
+        return;
+      }
+      emptyStateEl.style.display = 'none';
+
+      CATEGORY_ORDER.forEach(cat => {
+        const items = filtered.filter(i => i.category === cat);
+        if (items.length === 0) return;
+
+        const section = document.createElement('section');
+        section.className = 'category-section';
+
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        header.innerHTML = `
+          <h2>${cat}</h2>
+          <span class="category-count">${items.length} file${items.length === 1 ? '' : 's'}</span>
+        `;
+        section.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'cards-grid';
+
+        items.forEach(item => {
+          const card = document.createElement('a');
+          card.className = 'card';
+          // Relative link so it works directly inside the GitHub Pages folder
+          card.href = `./${encodeURI(item.file)}`;
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="card-meta">
+                <span class="level-badge">${item.level}</span>
+                <span class="type-tag">${getResourceType(item.file)}</span>
+              </div>
+              <div class="card-title">${item.title}</div>
+              <div class="card-desc">${item.desc}</div>
+            </div>
+            <div class="card-footer">
+              <span class="filename" title="${item.file}">${item.file}</span>
+              <span class="open-arrow">Open &rarr;</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        catalogContainer.appendChild(section);
+      });
+    }
+
+    searchInput.addEventListener('input', renderCatalog);
+    levelFilter.addEventListener('change', renderCatalog);
+
+    categoryTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.category;
+      renderCatalog();
+    });
+
+    renderCatalog();
+  </script>
+</body>
+</html>
