@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Wynne English — IELTS Simulation Test (Version 3)</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-gold': '#d4af37',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Dedicated Print Stylesheet */
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: A4;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+                line-height: 1.45;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-clean {
+                box-shadow: none !important;
+                background-color: #ffffff !important;
+                border-color: #d1d5db !important;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            textarea,
+            select {
+                border: none !important;
+                border-bottom: 1px solid #9ca3af !important;
+                border-radius: 0 !important;
+                background-color: transparent !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+
+            textarea {
+                border: 1px solid #d1d5db !important;
+                border-radius: 4px !important;
+                padding: 6px !important;
+            }
+
+            .print-avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            a {
+                text-decoration: none !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B2/C1">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="IELTS Prep">
+    <meta name="lesson-topic" content="IELTS Academic Timed Simulation Test — Version 3">
+    <meta name="description" content="Timed (2h 40m) IELTS Academic full simulation test (Version 3) covering Listening, Reading Passages 1–3, and Writing Tasks 1–2.">
+    <meta name="keywords" content="IELTS Academic, Simulation Test 3, 2h 40m timer, listening TTS, reading passages, writing tasks">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- =================================================================== -->
+    <!-- HEADER SECTION                                                      -->
+    <!-- =================================================================== -->
+    <header class="bg-white border-b border-slate-200 print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Teacher Logo -->
+            <div class="flex items-center justify-center">
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" title="James Wynne English">
+                    <img 
+                        src="https://static.wixstatic.com/media/6ce7a7_e9543ef199f041e19b45784dc836abeb~mv2.png" 
+                        alt="James Wynne English Logo" 
+                        class="h-14 sm:h-16 w-auto object-contain"
+                        onerror="this.onerror=null; this.src='https://placehold.co/220x64/f8fafc/1e293b?text=James+Wynne+English';"
+                    >
+                </a>
+            </div>
+            <!-- Subtitle -->
+            <div class="text-center sm:text-right">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">English Language Learning</p>
+                <p class="text-sm font-medium text-slate-600">IELTS Academic Simulation Test — Version 3</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- STUDENT INFO, TIMER & PRINT CONTROLS BAR                            -->
+    <!-- =================================================================== -->
+    <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6 sticky top-2 z-30">
+        <div class="bg-white/95 backdrop-blur-sm rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 print-clean space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                <div class="sm:col-span-5">
+                    <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Student Name</label>
+                    <input type="text" id="student-name" name="student-name" placeholder="Enter your full name" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="sm:col-span-5">
+                    <label for="student-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Student Email</label>
+                    <input type="email" id="student-email" name="student-email" placeholder="Enter your email address" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="sm:col-span-2 no-print">
+                    <button type="button" onclick="window.print()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg shadow-sm cursor-pointer transition">
+                        <span>Print</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Optional Exam Timer Bar (2h 40m = 160 minutes) -->
+            <div class="border-t border-slate-100 pt-3 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-3">
+                    <button type="button" id="timer-toggle-btn" onclick="toggleTimerVisibility()" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition cursor-pointer">
+                        <span id="timer-toggle-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        <span id="timer-toggle-label">Timer: Off</span>
+                    </button>
+                    <span class="text-xs text-slate-400 hidden sm:inline">Standard IELTS Simulation Duration (2h 40m)</span>
+                </div>
+
+                <div id="timer-controls-panel" class="hidden flex items-center gap-2 sm:gap-3">
+                    <div id="timer-display" class="font-mono text-base sm:text-lg font-bold px-3 py-1 rounded-lg bg-slate-900 text-white tracking-wider">
+                        02:40:00
+                    </div>
+                    <button type="button" id="timer-start-btn" onclick="startPauseTimer()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer">
+                        Start
+                    </button>
+                    <button type="button" onclick="resetTimer()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                              -->
+    <!-- =================================================================== -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        <section class="space-y-6">
+            <div class="bg-slate-900 text-white rounded-xl p-6 shadow-sm print-clean">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-blue-500/20 text-blue-200 rounded-md mb-2 uppercase tracking-wider">Full IELTS Academic Simulation</span>
+                <h1 class="text-2xl sm:text-3xl font-bold">Simulation Test 3</h1>
+                <p class="text-sm text-slate-300 mt-1">Listening, Academic Reading (Passages 1–3), and Academic Writing (Tasks 1 &amp; 2)</p>
+            </div>
+
+            <!-- LISTENING SECTION -->
+            <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+                <div class="border-b border-slate-100 pb-4 mb-5">
+                    <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 rounded-md mb-2">Section 1: Listening</span>
+                    <h2 class="text-xl font-bold text-slate-900">IELTS Listening Simulation</h2>
+                    <p class="text-sm text-slate-500 mt-1">Click <strong>Listen (TTS)</strong> to hear the audio lecture. Answer the questions below as you listen.</p>
+                    <div class="flex flex-wrap items-center gap-2 no-print my-3">
+                        <button type="button" id="t3-l-btn" onclick="toggleTTS('t3-l-text', 't3-l-btn')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                        <button type="button" id="t3-t-btn" onclick="toggleTranscript('t3-l-text', 't3-t-btn')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg cursor-pointer">Show Transcript</button>
+                    </div>
+                </div>
+                <div id="t3-l-text" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-4 mb-6 text-sm text-slate-700 space-y-3 leading-relaxed">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Audio Transcript (Over 1,000 Words)</p>
+                    <p><strong>Part 1: Introduction to Marine Archaeology and Deep-Sea Exploration.</strong> Welcome, everyone, to this morning's guest lecture on the evolution of marine archaeology. My name is Dr. Alistair Vance, and for the past twenty years, my research has focused on shipwrecks preserved in the oxygen-minimized depths of the Mediterranean and Black Seas. For centuries, maritime archaeology was severely restricted by the physiological limits of human divers. Prior to the invention of the Aqua-Lung by Jacques Cousteau and Émile Gagnan in 1943, underwater exploration relied on cumbersome surface-supplied copper helmets and canvas suits, which severely constrained mobility, working depth, and bottom time. Divers could rarely descend below forty metres or remain submerged for more than thirty minutes without risking decompression sickness—a painful and potentially fatal condition caused by nitrogen bubbles forming in the bloodstream during rapid ascent.</p>
+                    <p><strong>Part 2: Technological Revolutions — Sonar, ROVs, and Autonomous Submersibles.</strong> The advent of acoustic sonar during the Second World War fundamentally changed how researchers scan the ocean floor. Side-scan sonar and multibeam echo sounders bounce sound waves off the seabed, generating high-resolution acoustic images of submerged anomalies without requiring a physical dive. Once a target is identified, modern marine archaeologists deploy Remotely Operated Vehicles, commonly known as ROVs. These tethered robotic submersibles are equipped with ultra-high-definition stereoscopic cameras, robotic manipulator arms, and laser scanners capable of mapping an entire hull down to the millimetre. More recently, Autonomous Underwater Vehicles, or AUVs, have revolutionised deep-sea surveys. Operating independently along pre-programmed grid lines, AUVs carry out exhaustive bathymetric mapping across thousands of square kilometres of deep ocean trenches where sunlight never penetrates.</p>
+                    <p><strong>Part 3: Preservation Challenges and Bio-Archaeology in Anoxic Environments.</strong> One of the most fascinating aspects of deep-sea archaeology is preservation. In shallow coastal waters, shipwrecks are constantly battered by wave action, tidal currents, and wood-boring marine mollusks such as Teredo navalis—often called the "termites of the sea"—which rapidly consume organic timbers. However, in the dark, cold, anoxic depths of the Black Sea, below two hundred metres, oxygen levels are virtually zero. In these abyssal dead zones, anaerobic bacteria cannot thrive, and wooden hulls remain pristine for millennia. We have excavated Byzantine trading vessels dating back to the tenth century where carved decorative motifs, coiled hemp ropes, and even sealed ceramic amphorae containing preserved olive oil and fish remains are intact. Analysing these organic residues provides extraordinary insights into ancient Mediterranean trade routes, diet, and maritime economies. Nevertheless, bringing these fragile artifacts to the surface requires meticulous conservation protocols. Once waterlogged organic artifacts are exposed to oxygen and drying air, the cellular structure collapses instantly unless treated with polyethylene glycol and freeze-dried in specialized vacuum chambers over many months. As we look to the future, deep-sea archaeology stands at the intersection of historical inquiry and cutting-edge robotics, reminding us that the ocean floor is the largest unexcavated museum on Earth.</p>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                    <p class="font-semibold text-slate-900">Questions 1–5: Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>1. Cousteau and Gagnan invented the Aqua-Lung in <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-24">.</div>
+                        <div>2. Decompression sickness is caused by <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> bubbles in the bloodstream.</div>
+                        <div>3. Tethered robotic submersibles are known as <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28">.</div>
+                        <div>4. In the Black Sea, oxygen levels below 200 metres are <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-24">.</div>
+                        <div>5. Waterlogged organic artifacts must be treated with <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28">.</div>
+                    </div>
+                    <p class="font-semibold text-slate-900 pt-3">Questions 6–10: Choose the correct letter, A, B, or C.</p>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="font-medium">6. What was the primary limitation of pre-1943 diving suits?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. They were too expensive</option><option>B. They constrained mobility and bottom time</option><option>C. They lacked underwater lights</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">7. What technology maps the seabed using sound waves without physical dives?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. Multibeam echo sounders</option><option>B. Laser scanners</option><option>C. Stereoscopic cameras</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">8. What organism is referred to as the "termite of the sea"?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. Anaerobic bacteria</option><option>B. Teredo navalis</option><option>C. Deep-sea amphorae</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">9. Why do wooden hulls survive in pristine condition in the deep Black Sea?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. High salinity protects the wood</option><option>B. Zero oxygen prevents wood-boring bacteria</option><option>C. Strong currents bury them in sediment</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">10. What is contained inside the sealed Byzantine amphorae discovered?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. Olive oil and fish remains</option><option>B. Roman gold coins</option><option>C. Rolled papyrus scrolls</option></select>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- READING SECTION -->
+            <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-md mb-2">Section 2: Academic Reading</span>
+                    <h2 class="text-xl font-bold text-slate-900">IELTS Reading Passages (1–3)</h2>
+                </div>
+
+                <!-- Passage 1 -->
+                <div class="space-y-4 border-b border-slate-200 pb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900">Passage 1: The Neurobiology of Sleep and Memory Consolidation</h3>
+                        <button type="button" id="t3-p1-btn" onclick="toggleTTS('t3-p1-text', 't3-p1-btn')" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                    </div>
+                    <div id="t3-p1-text" class="text-sm text-slate-700 space-y-3 leading-relaxed bg-slate-50/70 p-4 rounded-lg border border-slate-100">
+                        <p>For decades, sleep was viewed by physiologists as a passive state of physical repose during which the brain simply shut down to recover from the metabolic wear and tear of waking life. Modern neuroscience has decisively shattered this misconception. Far from being dormant, the sleeping brain is remarkably active, orchestrating vital cognitive housekeeping operations, clearing metabolic waste, and consolidating fleeting daily experiences into stable, long-term memory architectures.</p>
+                        <p>Human sleep architecture is broadly divided into two distinct physiological states: Non-Rapid Eye Movement (NREM) sleep, which progresses through progressively deeper stages of slow-wave sleep, and Rapid Eye Movement (REM) sleep, characterized by vivid dreaming and high brain activity. Both states play indispensable, complementary roles in memory processing. Slow-wave NREM sleep is particularly critical for declarative memory—the retention of facts, episodes, and general knowledge. During deep NREM sleep, the brain generates slow oscillation rhythms coordinated with sleep spindles—bursts of neural activity that act as internal transfer cables, shuttling newly acquired information from the hippocampus, a temporary holding station, into the neocortex for permanent storage.</p>
+                        <p>In contrast, REM sleep is heavily implicated in emotional processing, creative problem-solving, and procedural memory, such as physical skill acquisition. During REM sleep, the brain reactivates neural firing patterns associated with daytime learning while uncoupling them from the stress-related neurochemicals epinephrine and norepinephrine. This neurochemical bath allows the sleeping mind to reprocess traumatic or challenging experiences in a safe, tranquil environment, dampening emotional reactivity and fostering novel conceptual connections.</p>
+                        <p>Beyond memory consolidation, sleep serves a vital waste-management function discovered only recently: the glymphatic system. During wakefulness, cellular metabolism produces neurotoxic byproducts, including beta-amyloid proteins associated with neurodegenerative diseases. As we drift into deep slow-wave sleep, glial cells in the brain shrink by nearly sixty percent, widening the interstitial spaces and allowing cerebrospinal fluid to rush through the tissue like a dishwasher, flushing accumulated metabolic waste away.</p>
+                        <p>Given these profound cognitive and biological functions, chronic sleep deprivation carries severe health consequences. Impaired immune function, compromised glucose regulation, elevated cardiovascular risk, and accelerated cognitive decline are all documented outcomes of sustained sleep restriction. Far from being a luxury to be sacrificed for productivity, robust sleep is the biological bedrock upon which cognitive health and longevity depend.</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold">Questions 1–4: Do the following statements agree with Passage 1? (TRUE / FALSE / NOT GIVEN)</p>
+                        <div>1. Early researchers believed the brain was completely inactive during sleep. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                        <div>2. Slow-wave NREM sleep is essential for procedural skill acquisition. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                        <div>3. During REM sleep, stress-related neurochemicals are reduced. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                        <div>4. The glymphatic system expands glial cells during wakefulness. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                    </div>
+                </div>
+
+                <!-- Passage 2 -->
+                <div class="space-y-4 border-b border-slate-200 pb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900">Passage 2: The Evolution and Economics of Renewable Energy Grids</h3>
+                        <button type="button" id="t3-p2-btn" onclick="toggleTTS('t3-p2-text', 't3-p2-btn')" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                    </div>
+                    <div id="t3-p2-text" class="text-sm text-slate-700 space-y-3 leading-relaxed bg-slate-50/70 p-4 rounded-lg border border-slate-100">
+                        <p>The global transition from fossil-fuel-dominated electrical grids to decentralized renewable energy systems represents one of the most complex infrastructure overhauls in human history. For over a century, electrical grids operated on a centralized model: large, predictable thermal power plants—fueled by coal, natural gas, or nuclear fission—burned fuel continuously to match fluctuating consumer demand in real time. Integrating wind and solar power into this legacy architecture introduces an unprecedented engineering challenge: intermittency.</p>
+                        <p>Unlike coal or gas turbines, which can be ramped up instantly when demand spikes, wind turbines generate electricity only when the wind blows, and photovoltaic panels produce power exclusively during daylight hours. When generation outstrips demand on a windy, sunny afternoon, grid operators face the problem of overgeneration, sometimes forcing wind farms to curtail production. Conversely, during periods of low generation and high demand, grids risk blackouts unless rapid-response backup is available.</p>
+                        <p>Solving the intermittency dilemma requires a three-pillar approach: advanced energy storage, high-voltage transmission interconnectors, and demand-side management. Lithium-ion battery installations have become the standard for short-term storage, smoothing out intraday solar peaks. For multi-day or seasonal energy storage, emerging technologies such as pumped hydro storage, compressed air energy storage, and green hydrogen electrolysis are gaining traction. Green hydrogen involves using surplus renewable electricity to split water molecules into hydrogen and oxygen; the hydrogen can then be stored in underground salt caverns and burned in turbines when renewable generation dips.</p>
+                        <p>Simultaneously, smart grids equipped with digital sensors and AI-driven load-balancing algorithms enable bidirectional power flow. Households equipped with rooftop solar panels and electric vehicles can feed surplus energy back into the neighborhood grid during peak hours, transforming passive consumers into active "prosumers." While capital expenditure for these smart upgrades is substantial, plunging photovoltaic and wind turbine manufacturing costs have made renewables the cheapest source of new electricity generation in history across most of the globe.</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold">Questions 5–8: Complete the summary using ONE WORD from the passage for each answer.</p>
+                        <p>Traditional grids relied on predictable <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> power plants. Renewable sources introduce the challenge of <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28">. To store surplus energy across seasons, green <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> can be produced and stored in salt caverns. Modern smart grids allow consumers to become active <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28">.</p>
+                    </div>
+                </div>
+
+                <!-- Passage 3 -->
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900">Passage 3: Linguistic Relativity and the Shaping of Human Thought</h3>
+                        <button type="button" id="t3-p3-btn" onclick="toggleTTS('t3-p3-text', 't3-p3-btn')" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                    </div>
+                    <div id="t3-p3-text" class="text-sm text-slate-700 space-y-3 leading-relaxed bg-slate-50/70 p-4 rounded-lg border border-slate-100">
+                        <p>Does the language we speak shape how we perceive reality, categorize objects, and conceptualize time? This profound question lies at the heart of linguistic relativity, commonly known as the Sapir-Whorf hypothesis. Formulated in the early twentieth century by anthropologist Edward Sapir and his student Benjamin Lee Whorf, the strong version of the hypothesis posited that language strictly determines thought—implying that if a language lacks a specific grammatical structure or vocabulary term for a concept, its speakers are fundamentally incapable of thinking about it. This extreme view was largely dismissed by mid-century universalist linguists like Noam Chomsky, who argued that innate cognitive structures underlie all human languages.</p>
+                        <p>However, over the past thirty years, cognitive scientists have revived a nuanced "neo-Whorfian" perspective, demonstrating that while language does not imprison thought, it routinely guides attention, memory, and categorization. A striking example involves spatial orientation. In English, we use egocentric coordinates such as "left," "right," "front," and "back," which change depending on which direction a speaker is facing. By contrast, languages like Guugu Yimithirr, spoken by an Indigenous Australian community in Queensland, use absolute cardinal directions—north, south, east, and west—exclusively. A Guugu Yimithirr speaker does not say "there is an ant on your right leg," but rather "there is an ant on your southwest leg." Consequently, these speakers maintain an infallible, subconscious internal compass at all times.</p>
+                        <p>Grammatical gender provides another compelling window into cognitive framing. In languages with grammatical gender, such as Spanish or German, inanimate objects are routinely assigned masculine or female pronouns. Studies show that native speakers unconsciously attribute gender-stereotyped human characteristics to inanimate nouns. For instance, when asked to describe a bridge—a masculine noun in German (der Brücke) and a feminine noun in Spanish (la puente)—German speakers frequently use adjectives like "sturdy," "strong," and "towering," whereas Spanish speakers tend to choose words like "elegant," "fragile," and "peaceful."</p>
+                        <p>Ultimately, language is not merely a passive mirror reflecting objective reality, but an active lens that focuses our attention on specific dimensions of experience. As linguist Lera Boroditsky notes, the thousands of languages spoken across the globe represent thousands of distinct cognitive universes, offering a breathtaking testament to the flexibility of the human mind.</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold">Questions 9–12: Choose the correct letter, A, B, or C.</p>
+                        <div>9. What did the strong Sapir-Whorf hypothesis claim? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. Language strictly determines thought</option><option>B. All languages share identical grammar</option><option>C. Vocabulary has no impact on memory</option></select></div>
+                        <div>10. How do Guugu Yimithirr speakers describe spatial position? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. Using left and right</option><option>B. Using absolute cardinal directions</option><option>C. Using height and depth coordinates</option></select></div>
+                        <div>11. What did studies on grammatical gender reveal about speakers? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. They assign gender-stereotyped traits to inanimate nouns</option><option>B. They cannot learn languages without gender</option><option>C. They ignore adjectives entirely</option></select></div>
+                        <div>12. According to Lera Boroditsky, what do world languages represent? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. Imperfect communication tools</option><option>B. Thousands of distinct cognitive universes</option><option>C. A dying evolutionary artifact</option></select></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- WRITING SECTION (WITH VISUAL CHART) -->
+            <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-amber-50 text-amber-700 rounded-md mb-2">Section 3: Academic Writing</span>
+                    <h2 class="text-xl font-bold text-slate-900">IELTS Writing Tasks 1 &amp; 2</h2>
+                </div>
+                <div class="space-y-3 print-avoid-break">
+                    <h3 class="text-base font-bold text-slate-900">Writing Task 1 (Minimum 150 words — 20 minutes)</h3>
+                    <p class="text-sm text-slate-700">The chart below illustrates global electric vehicle (EV) sales (in millions) across three major regions from 2018 to 2024. Summarise the information by selecting and reporting main features, and make comparisons where relevant.</p>
+                    
+                    <!-- SVG Chart Visual -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col items-center">
+                        <p class="text-xs font-bold text-slate-600 uppercase mb-2">Global EV Sales by Region (2018–2024 in Millions)</p>
+                        <svg viewBox="0 0 600 260" class="w-full max-w-lg h-auto">
+                            <!-- Grid lines -->
+                            <line x1="50" y1="20" x2="580" y2="20" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="50" y1="60" x2="580" y2="60" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="50" y1="100" x2="580" y2="100" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="50" y1="140" x2="580" y2="140" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="50" y1="180" x2="580" y2="180" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="50" y1="220" x2="580" y2="220" stroke="#cbd5e1" stroke-width="2"/>
+                            
+                            <!-- Y-axis labels -->
+                            <text x="40" y="24" font-size="10" fill="#64748b" text-anchor="end">15M</text>
+                            <text x="40" y="64" font-size="10" fill="#64748b" text-anchor="end">12M</text>
+                            <text x="40" y="104" font-size="10" fill="#64748b" text-anchor="end">9M</text>
+                            <text x="40" y="144" font-size="10" fill="#64748b" text-anchor="end">6M</text>
+                            <text x="40" y="184" font-size="10" fill="#64748b" text-anchor="end">3M</text>
+                            <text x="40" y="224" font-size="10" fill="#64748b" text-anchor="end">0</text>
+
+                            <!-- Data lines & points: Asia-Pacific (Blue), Europe (Emerald), North America (Amber) -->
+                            <polyline fill="none" stroke="#2563eb" stroke-width="3" points="80,192 155,183 230,173 305,138 380,91 455,55 530,23"/>
+                            <polyline fill="none" stroke="#059669" stroke-width="3" points="80,205 155,200 230,183 305,164 380,147 455,130 530,119"/>
+                            <polyline fill="none" stroke="#d97706" stroke-width="3" points="80,210 155,208 230,204 305,193 380,179 455,160 530,143"/>
+
+                            <!-- X-axis labels -->
+                            <text x="80" y="240" font-size="10" fill="#64748b" text-anchor="middle">2018</text>
+                            <text x="155" y="240" font-size="10" fill="#64748b" text-anchor="middle">2019</text>
+                            <text x="230" y="240" font-size="10" fill="#64748b" text-anchor="middle">2020</text>
+                            <text x="305" y="240" font-size="10" fill="#64748b" text-anchor="middle">2021</text>
+                            <text x="380" y="240" font-size="10" fill="#64748b" text-anchor="middle">2022</text>
+                            <text x="455" y="240" font-size="10" fill="#64748b" text-anchor="middle">2023</text>
+                            <text x="530" y="240" font-size="10" fill="#64748b" text-anchor="middle">2024</text>
+                        </svg>
+                        <!-- Legend -->
+                        <div class="flex flex-wrap justify-center gap-4 mt-3 text-xs">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-blue-600 rounded-full inline-block"></span> Asia-Pacific</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-600 rounded-full inline-block"></span> Europe</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-600 rounded-full inline-block"></span> North America</div>
+                        </div>
+                    </div>
+
+                    <textarea id="t3-w1" rows="7" oninput="updateWordCount('t3-w1', 't3-w1-count')" placeholder="Write your Task 1 response here..." class="w-full p-3 text-sm bg-slate-50 border border-slate-300 rounded-lg"></textarea>
+                    <div class="text-right text-xs font-medium text-slate-500 no-print" id="t3-w1-count">0 words</div>
+                </div>
+                <div class="space-y-3 print-avoid-break border-t border-slate-200 pt-6">
+                    <h3 class="text-base font-bold text-slate-900">Writing Task 2 (Minimum 250 words — 40 minutes)</h3>
+                    <p class="text-sm text-slate-700">In many countries, an increasing number of people are choosing to live alone rather than with family or roommates. What are the causes of this trend, and what are the impacts on society?</p>
+                    <textarea id="t3-w2" rows="10" oninput="updateWordCount('t3-w2', 't3-w2-count')" placeholder="Write your Task 2 essay here..." class="w-full p-3 text-sm bg-slate-50 border border-slate-300 rounded-lg"></textarea>
+                    <div class="text-right text-xs font-medium text-slate-500 no-print" id="t3-w2-count">0 words</div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER & SCRIPTS                                                    -->
+    <!-- =================================================================== -->
+    <footer class="relative z-10 bg-slate-950 border-t border-slate-800 text-slate-400 py-6 px-4 mt-12 print-clean">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <!-- Linked Logo -->
+            <div class="flex items-center justify-center">
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" title="James Wynne English">
+                    <img 
+                        src="https://static.wixstatic.com/media/6ce7a7_e9543ef199f041e19b45784dc836abeb~mv2.png" 
+                        alt="James Wynne English Logo" 
+                        class="h-10 w-auto object-contain bg-white rounded px-2 py-1"
+                        onerror="this.onerror=null; this.src='https://placehold.co/160x40/f8fafc/1e293b?text=James+Wynne+English';"
+                    >
+                </a>
+            </div>
+
+            <!-- Contact Links -->
+            <div class="flex flex-wrap items-center justify-center gap-4 text-slate-300">
+                <a href="mailto:jwenglish@outlook.it" class="hover:text-brand-gold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-brand-gold"></i> email
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-globe text-brand-gold"></i> website
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i> whatsapp
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-slate-500 font-medium">
+                &copy; 2026 James Wynne
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* --- Text-to-Speech (TTS) Controls --- */
+        let currentUtterance = null;
+        let activeBtnId = null;
+
+        function toggleTTS(elementId, btnId) {
+            if (!('speechSynthesis' in window)) { alert('Your browser does not support Text-to-Speech.'); return; }
+            const btn = document.getElementById(btnId);
+            if (window.speechSynthesis.speaking && activeBtnId === btnId) {
+                window.speechSynthesis.cancel();
+                resetBtn(btn);
+                activeBtnId = null;
+                return;
+            }
+            window.speechSynthesis.cancel();
+            if (activeBtnId) {
+                const prevBtn = document.getElementById(activeBtnId);
+                if (prevBtn) resetBtn(prevBtn);
+            }
+            const textEl = document.getElementById(elementId);
+            const text = textEl ? textEl.innerText : '';
+            if (!text) return;
+
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.lang = 'en-GB';
+            currentUtterance.rate = 0.95;
+            currentUtterance.onend = () => { resetBtn(btn); activeBtnId = null; };
+            currentUtterance.onerror = () => { resetBtn(btn); activeBtnId = null; };
+
+            activeBtnId = btnId;
+            btn.innerHTML = '&#9632; Stop Audio';
+            btn.classList.replace('bg-blue-600', 'bg-red-600');
+            btn.classList.replace('hover:bg-blue-700', 'hover:bg-red-700');
+            window.speechSynthesis.speak(currentUtterance);
+        }
+
+        function resetBtn(btn) {
+            btn.innerHTML = '&#9658; Listen (TTS)';
+            btn.classList.replace('bg-red-600', 'bg-blue-600');
+            btn.classList.replace('hover:bg-red-700', 'hover:bg-blue-700');
+        }
+
+        function toggleTranscript(id, btnId) {
+            const el = document.getElementById(id);
+            const btn = document.getElementById(btnId);
+            el.classList.toggle('hidden');
+            btn.textContent = el.classList.contains('hidden') ? 'Show Transcript' : 'Hide Transcript';
+        }
+
+        function updateWordCount(textareaId, counterId) {
+            const text = document.getElementById(textareaId).value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById(counterId).textContent = words + ' words';
+        }
+
+        /* --- Optional 2h 40m (9,600s) Countdown Timer --- */
+        const TOTAL_EXAM_SECONDS = (2 * 3600) + (40 * 60); // 2 hours 40 minutes = 9600 seconds
+        let remainingSeconds = TOTAL_EXAM_SECONDS;
+        let timerInterval = null;
+        let timerEnabled = false;
+        let timerRunning = false;
+
+        function formatTime(secs) {
+            const hrs = Math.floor(secs / 3600);
+            const mins = Math.floor((secs % 3600) / 60);
+            const s = secs % 60;
+            return String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timer-display');
+            display.textContent = formatTime(remainingSeconds);
+            if (remainingSeconds <= 300 && remainingSeconds > 0) {
+                display.classList.remove('bg-slate-900', 'bg-red-700');
+                display.classList.add('bg-amber-600');
+            } else if (remainingSeconds === 0) {
+                display.classList.remove('bg-slate-900', 'bg-amber-600');
+                display.classList.add('bg-red-700');
+            } else {
+                display.classList.remove('bg-amber-600', 'bg-red-700');
+                display.classList.add('bg-slate-900');
+            }
+        }
+
+        function toggleTimerVisibility() {
+            timerEnabled = !timerEnabled;
+            const panel = document.getElementById('timer-controls-panel');
+            const label = document.getElementById('timer-toggle-label');
+            const dot = document.getElementById('timer-toggle-dot');
+            const toggleBtn = document.getElementById('timer-toggle-btn');
+
+            if (timerEnabled) {
+                panel.classList.remove('hidden');
+                label.textContent = 'Timer: On';
+                dot.classList.replace('bg-slate-400', 'bg-emerald-500');
+                toggleBtn.classList.replace('bg-slate-100', 'bg-blue-50');
+                toggleBtn.classList.replace('text-slate-700', 'text-blue-700');
+            } else {
+                panel.classList.add('hidden');
+                label.textContent = 'Timer: Off';
+                dot.classList.replace('bg-emerald-500', 'bg-slate-400');
+                toggleBtn.classList.replace('bg-blue-50', 'bg-slate-100');
+                toggleBtn.classList.replace('text-blue-700', 'text-slate-700');
+                if (timerRunning) {
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    const startBtn = document.getElementById('timer-start-btn');
+                    startBtn.textContent = 'Resume';
+                    startBtn.classList.replace('bg-amber-600', 'bg-emerald-600');
+                    startBtn.classList.replace('hover:bg-amber-700', 'hover:bg-emerald-700');
+                }
+            }
+        }
+
+        function startPauseTimer() {
+            const startBtn = document.getElementById('timer-start-btn');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                startBtn.textContent = 'Resume';
+                startBtn.classList.replace('bg-amber-600', 'bg-emerald-600');
+                startBtn.classList.replace('hover:bg-amber-700', 'hover:bg-emerald-700');
+            } else {
+                if (remainingSeconds <= 0) remainingSeconds = TOTAL_EXAM_SECONDS;
+                timerRunning = true;
+                startBtn.textContent = 'Pause';
+                startBtn.classList.replace('bg-emerald-600', 'bg-amber-600');
+                startBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-amber-700');
+                timerInterval = setInterval(() => {
+                    if (remainingSeconds > 0) {
+                        remainingSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        startBtn.textContent = 'Start';
+                        startBtn.classList.replace('bg-amber-600', 'bg-emerald-600');
+                        startBtn.classList.replace('hover:bg-amber-700', 'hover:bg-emerald-700');
+                        alert('Time is up! Your 2-hour and 40-minute IELTS simulation exam has concluded.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            remainingSeconds = TOTAL_EXAM_SECONDS;
+            updateTimerDisplay();
+            const startBtn = document.getElementById('timer-start-btn');
+            startBtn.textContent = 'Start';
+            startBtn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+            startBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        }
+    </script>
+</body>
+</html>

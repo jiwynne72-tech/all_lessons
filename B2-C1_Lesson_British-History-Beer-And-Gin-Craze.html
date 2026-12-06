@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wrong William, Right Pint: Why Britain Ran on Beer and Gin</title>
+  <link rel="icon" type="image/png" href="jw_trans.png">
+  <link rel="apple-touch-icon" href="jw_trans.png">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    :root {
+      --bg-dark: #0f131a;
+      --card-bg: rgba(24, 30, 42, 0.8);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --amber: #e29d48;
+      --amber-soft: rgba(226, 157, 72, 0.14);
+      --text-main: #eef1f6;
+      --text-muted: #a6b0c3;
+      --accent-teal: #58b8a8;
+      --accent-sky: #38bdf8;
+      --accent-green: #34d399;
+      --accent-red: #f87171;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 15% 10%, #1d2536 0%, #0f131a 55%, #090c11 100%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.68;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px 48px 20px;
+    }
+    .top-utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+    }
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-sky);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+    .home-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+    .level-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .level-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-right: 2px;
+    }
+    .easy-lesson-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
+    }
+    .easy-lesson-link:hover,
+    .easy-lesson-link.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-green);
+      color: #a7f3d0;
+    }
+    .mode-toggle-btn {
+      background: rgba(226, 157, 72, 0.18);
+      border: 1px solid rgba(226, 157, 72, 0.45);
+      color: var(--amber);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-toggle-btn:hover {
+      background: rgba(226, 157, 72, 0.3);
+    }
+    .easy-only {
+      display: none;
+    }
+    body.easy-mode .easy-only {
+      display: block;
+    }
+    body.easy-mode .hard-only {
+      display: none;
+    }
+    .easy-banner {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      margin-bottom: 14px;
+    }
+    header {
+      background: linear-gradient(135deg, rgba(34, 42, 58, 0.92), rgba(18, 23, 33, 0.96));
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--amber);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 22px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      color: var(--amber);
+      font-weight: 700;
+    }
+    .audio-btn {
+      background: rgba(88, 184, 168, 0.14);
+      border: 1px solid rgba(88, 184, 168, 0.35);
+      color: var(--accent-teal);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .audio-btn:hover {
+      background: rgba(88, 184, 168, 0.25);
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.22;
+      color: #ffffff;
+      font-weight: 800;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 1.02rem;
+      color: var(--text-muted);
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover {
+      color: #ffffff;
+      border-color: var(--amber);
+      background: var(--amber-soft);
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+    }
+    h2 {
+      margin: 0 0 16px 0;
+      font-size: 1.28rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .section-header-flex h2 {
+      margin-bottom: 0;
+    }
+    .verb-thumb {
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+    .step-badge {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(226, 157, 72, 0.35);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+    }
+    .reading-passage p {
+      margin: 0 0 14px 0;
+      color: #e2e8f0;
+      font-size: 1.02rem;
+    }
+    .reading-passage p:last-child {
+      margin-bottom: 0;
+    }
+    .callout-quote {
+      margin: 16px 0 0 0;
+      padding: 14px 18px;
+      background: rgba(226, 157, 72, 0.09);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.96rem;
+      color: #f3d9b5;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .vocab-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .vocab-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .vocab-term {
+      color: var(--accent-teal);
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+    .speak-mini {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 0.76rem;
+      cursor: pointer;
+    }
+    .speak-mini:hover {
+      border-color: var(--accent-teal);
+      color: #ffffff;
+    }
+    .vocab-desc {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    .vocab-ex {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--amber);
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      border-bottom: 1px solid var(--card-border);
+    }
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+      color: #dce2ec;
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+    .verb-pattern {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--amber);
+      margin-top: 4px;
+      font-weight: 500;
+    }
+    .quiz-item {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .quiz-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    .quiz-q {
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.93rem;
+      transition: all 0.18s ease;
+    }
+    .opt-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+    .opt-btn.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-green);
+      color: #ecfdf5;
+    }
+    .opt-btn.wrong {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: var(--accent-red);
+      color: #fef2f2;
+    }
+    .quiz-fb {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .reading-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .reading-list li {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 0.94rem;
+      color: #dce2ec;
+    }
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    input, textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.94rem;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    .submit-btn {
+      align-self: flex-start;
+      background: linear-gradient(135deg, var(--amber), #c97d28);
+      color: #140c02;
+      font-weight: 700;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .submit-btn:hover {
+      transform: translateY(-1px);
+    }
+    footer {
+      margin-top: 32px;
+      padding: 22px 16px;
+      border-top: 1px solid var(--card-border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    footer a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B2/C1">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="General / Self-Study">
+    <meta name="lesson-topic" content="Wrong William, Right Pint: British History of Beer &amp; the Gin Craze">
+    <meta name="description" content="Upper-intermediate/advanced cultural study guide examining how 17th-century politics, polluted water, and the Gin Craze shaped British pubs and idioms.">
+    <meta name="keywords" content="C1, British history, beer, Gin Craze, William of Orange, cultural idioms, reading comprehension">
+</head>
+<body>
+  <div class="container">
+    <div class="top-utility-bar">
+      <a href="index.html" class="home-link">&larr; Home (index.html)</a>
+      <div class="level-switcher">
+        <span class="level-label">Easier Versions:</span>
+        <a href="spell_pron.html?level=easy" class="easy-lesson-link">1. Spelling &amp; Pronunciation</a>
+        <a href="deja_vu.html?level=easy" class="easy-lesson-link">2. Déjà Vu</a>
+        <a href="days_planets.html?level=easy" class="easy-lesson-link">3. Days &amp; Planets</a>
+        <a href="beer.html?level=easy" class="easy-lesson-link active" onclick="selectEasyLevel(event, 'beer.html')">4. Beer &amp; Gin</a>
+        <button type="button" id="levelToggleBtn" class="mode-toggle-btn" onclick="toggleDifficulty()">Switch to Easier Version</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="header-top">
+        <div class="kicker">Student Study Guide &bull; British History &amp; Culture</div>
+        <button class="audio-btn" onclick="readArticle()">&#128266; Listen to Reading Passage</button>
+      </div>
+      <h1>Wrong William, Right Pint: Why Britain Ran on Beer and Gin</h1>
+      <p class="subtitle">How polluted rivers, a Dutch king in 1688, and cold northern winters shaped British drinking culture and the English language.</p>
+    </header>
+
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#reading">1. Reading</a>
+      <a class="nav-pill" href="#vocabulary">2. Key Vocabulary</a>
+      <a class="nav-pill" href="#verbs">3. Key Verbs</a>
+      <a class="nav-pill" href="#quiz">4. Comprehension Test</a>
+      <a class="nav-pill" href="#further-reading">5. Further Reading</a>
+      <a class="nav-pill" href="#feedback">6. Feedback / Request Lessons</a>
+    </nav>
+
+    <!-- 1. READING SECTION -->
+    <section id="reading" class="card">
+      <h2><span class="step-badge">Reading</span> Survival, Politics, and the Pint</h2>
+      <div class="easy-banner easy-only">
+        <strong>Easier Reading Mode Active:</strong> Shorter, clearer sentences with key ideas highlighted. Click <em>Switch to Harder Version</em> above at any time to return to the full text.
+      </div>
+      <div class="reading-passage" id="reading-text">
+        <div class="hard-only">
+          <p>Every country carries a food or drink stereotype. Italians are linked with espresso and pizza, while the British are famous for warm beer and gin. Like most cultural habits, Britain's relationship with alcohol did not begin as a lifestyle choice. In medieval and early modern towns, rivers such as the Thames served both as a water supply and an open sewer. Drinking plain water meant risking deadly diseases like cholera and typhoid. Brewing beer solved this problem because the process required boiling the water and adding hops, which killed harmful bacteria. As a result, almost everyone drank weak, low-alcohol "small beer" (around 1% to 2% alcohol) from breakfast until bedtime.</p>
+
+          <p>Britain's later shift toward strong spirits had nothing to do with William the Conqueror in 1066, who brought French vocabulary rather than Dutch gin. Instead, the story jumps six centuries forward to 1688, when the Dutch prince William of Orange became King William III of England. Locked in war with King Louis XIV of France, the English government heavily taxed and banned French brandy while breaking the monopoly of London's official distillers. To use up surplus English grain, Parliament encouraged domestic distilling. Local producers quickly copied Dutch <em>genever</em> and created cheap, unregulated gin.</p>
+
+          <p>By the 1720s, gin had become cheaper than beer, sparking a severe social crisis known as the Gin Craze. In poorer parts of London, roughly one in every four houses operated as an unlicensed gin shop, and some employers even paid part of their workers' wages in gin. Unscrupulous sellers flavored rough grain alcohol with turpentine or sulfuric acid to give it a fiery taste. In 1751, the artist William Hogarth highlighted the contrast in two famous engravings: <em>Beer Street</em>, showing healthy, prosperous citizens drinking traditional ale, and <em>Gin Lane</em>, depicting poverty and chaos. That same year, Parliament passed the Gin Act of 1751, banning distillers from selling directly to the public and bringing the crisis under control.</p>
+
+          <p>Geography also played a steady role. Across Europe, wine became the daily drink in sunny southern regions where grapes ripen easily, whereas colder northern climates relied on barley, oats, apples, and potatoes. Strong spirits provided compact calories that survived long winters and created an immediate, though temporary, sensation of warmth. Even after clean tap water, tea, and coffee arrived in the nineteenth century, the local pub remained Britain's community living room and left dozens of colorful idioms in everyday English.</p>
+        </div>
+
+        <div class="easy-only">
+          <p>Every country has famous food and drink habits. In old British towns, river water was dirty and carried dangerous diseases. Making beer meant boiling the water and adding hops, which killed bad germs. Because of this, almost everyone—even children—drank weak "small beer" (only 1% to 2% alcohol) all day instead of plain water.</p>
+
+          <p>Strong gin did not come with William the Conqueror in 1066. It became popular 600 years later in 1688, when the Dutch prince <strong>William of Orange</strong> became King William III of England. England was at war with France, so the government banned French brandy and encouraged British farmers to make spirits from extra grain. Soon, cheap <strong>gin</strong> was everywhere.</p>
+
+          <p>By the 1720s, gin was cheaper than beer and caused a big social problem called the <strong>Gin Craze</strong>. In poor areas of London, one in four houses sold cheap gin. In 1751, artist William Hogarth drew <em>Beer Street</em> (happy, healthy beer drinkers) and <em>Gin Lane</em> (poverty and disorder). That same year, Parliament passed the <strong>Gin Act of 1751</strong> to stop illegal street sales.</p>
+
+          <p>Climate mattered too. Warm southern Europe grew grapes for wine, while cold northern Europe used grain, apples, and potatoes. Even after clean tap water, tea, and coffee became common in the 1800s, the British pub stayed the center of social life and gave English many everyday idioms.</p>
+        </div>
+      </div>
+      <div class="callout-quote">
+        <strong>Famous 18th-century London gin-shop sign:</strong> <em>"Drunk for a penny, dead drunk for two pence, clean straw for nothing."</em>
+      </div>
+    </section>
+
+    <!-- 2. KEY VOCABULARY -->
+    <section id="vocabulary" class="card">
+      <h2><span class="step-badge">Vocabulary</span> Key Words &amp; Cultural Idioms</h2>
+      <div class="grid-2">
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Brewing (noun / gerund)</span>
+            <button class="speak-mini" onclick="speakWord('Brewing')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">The process of making beer by boiling water, malted grain, and hops.</div>
+          <div class="vocab-ex">"Brewing made dirty river water safe to drink in medieval cities."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Surplus (noun / adjective)</span>
+            <button class="speak-mini" onclick="speakWord('Surplus')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">An amount of something left over when requirements have been met; excess.</div>
+          <div class="vocab-ex">"Farmers used surplus grain to produce cheap domestic spirits."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Monopoly (noun)</span>
+            <button class="speak-mini" onclick="speakWord('Monopoly')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">Exclusive control over the supply or trade of a product or service.</div>
+          <div class="vocab-ex">"Breaking the London distillers' monopoly allowed anyone to make gin."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Unscrupulous (adjective)</span>
+            <button class="speak-mini" onclick="speakWord('Unscrupulous')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">Having or showing no moral principles; dishonest and unfair.</div>
+          <div class="vocab-ex">"Unscrupulous sellers mixed dangerous chemicals into back-alley gin."</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Not small beer (idiom)</span>
+            <button class="speak-mini" onclick="speakWord('Not small beer')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">Something important or impressive, coming from the weak beer drunk daily in the past.</div>
+          <div class="vocab-ex">"Passing that C1 exam on your first attempt is not small beer!"</div>
+        </div>
+
+        <div class="vocab-item">
+          <div class="vocab-header">
+            <span class="vocab-term">Dutch courage (idiom)</span>
+            <button class="speak-mini" onclick="speakWord('Dutch courage')">&#128266; Listen</button>
+          </div>
+          <div class="vocab-desc">Temporary confidence gained from drinking alcohol before doing something nerve-wracking.</div>
+          <div class="vocab-ex">"He had a quick drink for Dutch courage before giving his speech."</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. KEY VERBS -->
+    <section id="verbs" class="card">
+      <div class="section-header-flex">
+        <h2><span class="step-badge">Grammar &amp; Action</span> Key Verbs from the Text</h2>
+        <img src="beer-guide.jpg" alt="Britain beer and gin history study guide" class="verb-thumb">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Verb &amp; Forms</th>
+              <th>Clear Meaning (How It Works)</th>
+              <th>Example in Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>ban</strong> <button class="speak-mini" onclick="speakWord('ban')">&#128266;</button>
+                <span class="verb-pattern">Past: banned &bull; Participle: banned (regular; double 'n')</span>
+              </td>
+              <td><strong>To officially forbid or make something illegal.</strong> Used when a government or authority stops an activity or product.</td>
+              <td>England <strong>banned</strong> French brandy during the war with Louis XIV.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>spark</strong> <button class="speak-mini" onclick="speakWord('spark')">&#128266;</button>
+                <span class="verb-pattern">Past: sparked &bull; Participle: sparked (regular)</span>
+              </td>
+              <td><strong>To start a sudden, intense event or reaction.</strong> Like a tiny spark starting a fire, one cause triggers a big effect.</td>
+              <td>Cheap, unlicensed alcohol <strong>sparked</strong> the 18th-century Gin Craze.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>depict</strong> <button class="speak-mini" onclick="speakWord('depict')">&#128266;</button>
+                <span class="verb-pattern">Past: depicted &bull; Participle: depicted (regular)</span>
+              </td>
+              <td><strong>To show or describe something in a picture, film, or book.</strong> Often used for paintings, drawings, and stories.</td>
+              <td>Hogarth's engraving <strong>depicted</strong> the harsh reality of London poverty.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>ripen</strong> <button class="speak-mini" onclick="speakWord('ripen')">&#128266;</button>
+                <span class="verb-pattern">Past: ripened &bull; Participle: ripened (regular)</span>
+              </td>
+              <td><strong>To grow fully and become sweet and ready to pick or eat.</strong> Used for fruit, vegetables, and grain crops.</td>
+              <td>Grapes <strong>ripen</strong> reliably in warm Mediterranean sunshine.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>rein in</strong> <button class="speak-mini" onclick="speakWord('rein in')">&#128266;</button>
+                <span class="verb-pattern">Past: reined in &bull; Participle: reined in (phrasal verb)</span>
+              </td>
+              <td><strong>To control or limit something that is getting out of hand.</strong> Comes from pulling a horse's reins to slow it down.</td>
+              <td>The Gin Act of 1751 finally <strong>reined in</strong> unlicensed street sales.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. COMPREHENSION TEST -->
+    <section id="quiz" class="card">
+      <h2><span class="step-badge">Practice</span> Comprehension Test</h2>
+
+      <div class="quiz-item">
+        <div class="quiz-q">1. Why did medieval English people drink "small beer" instead of plain river water?</div>
+        <div class="quiz-options">
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q1', 'Not quite. Small beer only had 1% to 2% alcohol and was drunk for safety.')">A. Because they wanted to feel intoxicated at breakfast</button>
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q1', 'Correct! Boiling water and adding hops killed dangerous bacteria from polluted rivers.')">B. Because boiling water and adding hops killed harmful bacteria in polluted rivers</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q1', 'Incorrect. Clean tap water did not arrive until the 19th century.')">C. Because river water was reserved exclusively for the king</button>
+        </div>
+        <div class="quiz-fb" id="q1"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">2. Which historical ruler is directly connected to the rise of gin in England?</div>
+        <div class="quiz-options">
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q2', 'Wrong William! William the Conqueror invaded in 1066, six centuries too early.')">A. William the Conqueror (1066)</button>
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q2', 'Spot on! William of Orange (William III) taxed French brandy and encouraged domestic grain distilling.')">B. William of Orange / King William III (1688)</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q2', 'Incorrect. Hogarth was the artist who engraved Beer Street and Gin Lane.')">C. William Hogarth (1751)</button>
+        </div>
+        <div class="quiz-fb" id="q2"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">3. What was the main purpose of William Hogarth's 1751 prints "Beer Street" and "Gin Lane"?</div>
+        <div class="quiz-options">
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q3', 'Correct! He contrasted healthy ale drinkers with the social ruin caused by cheap, unregulated gin.')">A. To contrast healthy ale-drinking citizens with the poverty and chaos caused by cheap gin</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q3', 'Not quite. Hogarth supported regulating gin, not promoting it.')">B. To advertise a new brand of Dutch genever in London</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q3', 'Incorrect. His engravings focused on London street life and public health.')">C. To show farmers how to grow grapes in northern England</button>
+        </div>
+        <div class="quiz-fb" id="q3"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">4. What does the modern English idiom "not small beer" mean?</div>
+        <div class="quiz-options">
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q4', 'Incorrect. It is used figuratively for achievements or matters of importance.')">A. A drink served in a large glass</button>
+          <button class="opt-btn" onclick="checkQuiz(this, false, 'q4', 'Not quite. That describes Dutch courage.')">B. Feeling nervous before a presentation</button>
+          <button class="opt-btn" onclick="checkQuiz(this, true, 'q4', 'Correct! Something that is not small beer is significant and worth respecting.')">C. Something important, impressive, or not trivial</button>
+        </div>
+        <div class="quiz-fb" id="q4"></div>
+      </div>
+    </section>
+
+    <!-- 5. SUGGESTED FURTHER READING -->
+    <section id="further-reading" class="card">
+      <h2><span class="step-badge">Explore More</span> Suggested Further Reading</h2>
+      <ul class="reading-list">
+        <li><strong>The Ghost Map</strong> by Steven Johnson - A gripping non-fiction account of the 1854 London cholera outbreak, Dr. John Snow, and how contaminated water vs. local brewery beer helped solve a medical mystery.</li>
+        <li><strong>A History of the World in 6 Glasses</strong> by Tom Standage - Explores how beer, wine, spirits, coffee, tea, and cola shaped human civilization, trade routes, and social habits.</li>
+        <li><strong>Watching the English</strong> by Kate Fox - An entertaining anthropological guide to modern British pub etiquette, unwritten social rules, and humor.</li>
+      </ul>
+    </section>
+
+    <!-- 6. STUDENT FEEDBACK & TOPIC REQUEST FORM -->
+    <section id="feedback" class="card">
+      <h2><span class="step-badge">Your Voice</span> Feedback / Request Lessons</h2>
+      <p style="color: #cbd5e1; margin-bottom: 14px;">Share feedback about today's reading, or request a topic for a future video and worksheet directly from James.</p>
+      <form class="feedback-form" onsubmit="sendFeedback(event)">
+        <div class="form-row">
+          <input type="text" id="fb-name" placeholder="Your name (optional)">
+          <input type="text" id="fb-topic" placeholder="Subject or lesson request idea" required>
+        </div>
+        <textarea id="fb-message" rows="3" placeholder="Write your feedback or lesson request here..." required></textarea>
+        <button type="submit" class="submit-btn">Send to jwenglish@outlook.it</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">
+          <img src="jw_trans.png" alt="JW Consulting" style="height: 36px; width: auto;">
+        </a>
+        <div class="footer-links">
+          <a href="mailto:jwenglish@outlook.it">email</a>
+          <span>|</span>
+          <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">website</a>
+          <span>|</span>
+          <a href="https://wa.me/393515136723" target="_blank" rel="noopener">whatsapp</a>
+          <span>|</span>
+          <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="yt-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>youtube</span>
+          </a>
+        </div>
+        <div>&copy; 2026 JW Consulting</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setDifficulty(isEasy) {
+      document.body.classList.toggle('easy-mode', isEasy);
+      const btn = document.getElementById('levelToggleBtn');
+      if (btn) {
+        btn.textContent = isEasy ? 'Switch to Harder Version' : 'Switch to Easier Version';
+      }
+      const url = new URL(window.location.href);
+      if (isEasy) {
+        url.searchParams.set('level', 'easy');
+      } else {
+        url.searchParams.delete('level');
+      }
+      window.history.replaceState({}, '', url);
+    }
+
+    function toggleDifficulty() {
+      const isCurrentlyEasy = document.body.classList.contains('easy-mode');
+      setDifficulty(!isCurrentlyEasy);
+    }
+
+    function selectEasyLevel(e, page) {
+      if (window.location.pathname.endsWith(page)) {
+        e.preventDefault();
+        setDifficulty(true);
+      }
+    }
+
+    if (new URLSearchParams(window.location.search).get('level') === 'easy') {
+      setDifficulty(true);
+    }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function readArticle() {
+      const activeContainer = document.body.classList.contains('easy-mode')
+        ? document.querySelector('#reading-text .easy-only')
+        : document.querySelector('#reading-text .hard-only');
+      const text = activeContainer ? activeContainer.innerText : document.getElementById('reading-text').innerText;
+      speakWord(text);
+    }
+
+    function checkQuiz(btn, isCorrect, fbId, msg) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      const fb = document.getElementById(fbId);
+      fb.style.color = isCorrect ? '#34d399' : '#f87171';
+      fb.textContent = msg;
+    }
+
+    function sendFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('fb-name').value.trim() || 'Student';
+      const topic = document.getElementById('fb-topic').value.trim();
+      const message = document.getElementById('fb-message').value.trim();
+      const subject = encodeURIComponent('Feedback / Lesson Request: ' + topic);
+      const body = encodeURIComponent('From: ' + name + '\nPage: Wrong William, Right Pint (beer.html)\n\n' + message);
+      window.location.href = 'mailto:jwenglish@outlook.it?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>

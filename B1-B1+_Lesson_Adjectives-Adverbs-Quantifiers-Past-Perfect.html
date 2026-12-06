@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="lesson-level" content="B1/B1+">
+    <meta name="lesson-topics" content="Adjectives vs. Adverbs (Good vs. Well), Quantifiers (Much / A Lot Of / All Of), Past Perfect">
+    <title>James Wynne English — Lesson 3: Adjectives, Adverbs & Quantifiers</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Dedicated Print Stylesheet */
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: A4;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+                line-height: 1.5;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-clean {
+                box-shadow: none !important;
+                background-color: #ffffff !important;
+                border-color: #d1d5db !important;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            textarea,
+            select {
+                border: none !important;
+                border-bottom: 1px solid #9ca3af !important;
+                border-radius: 0 !important;
+                background-color: transparent !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+
+            textarea {
+                border: 1px solid #d1d5db !important;
+                border-radius: 4px !important;
+                padding: 6px !important;
+            }
+
+            .print-avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            a {
+                text-decoration: none !important;
+                color: #000000 !important;
+            }
+
+            footer {
+                position: static !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B1/B1+">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="General / Template">
+    <meta name="lesson-topic" content="Adjectives vs. Adverbs (Good/Well), Quantifiers &amp; Past Perfect">
+    <meta name="description" content="Lesson notes and interactive exercises on good vs. well, quantifiers (much, a lot of, all of), and Past Perfect.">
+    <meta name="keywords" content="good vs well, adjectives, adverbs, much, a lot of, all of, past perfect, had become">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- =================================================================== -->
+    <!-- HEADER SECTION                                                      -->
+    <!-- =================================================================== -->
+    <header class="bg-white border-b border-slate-200 print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Teacher Logo -->
+            <div class="flex items-center justify-center">
+                <img 
+                    src="https://static.wixstatic.com/media/6ce7a7_e9543ef199f041e19b45784dc836abeb~mv2.png" 
+                    alt="James Wynne English Logo" 
+                    class="h-14 sm:h-16 w-auto object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/220x64/f8fafc/1e293b?text=James+Wynne+English';"
+                >
+            </div>
+            <!-- Subtitle / Document Type -->
+            <div class="text-center sm:text-right">
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">Lesson Notes & Practice</p>
+                <p class="text-sm font-medium text-slate-600">Adjectives vs. Adverbs, Quantifiers & Past Perfect</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- STUDENT INFO & PRINT CONTROLS BAR                                   -->
+    <!-- =================================================================== -->
+    <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 print-clean">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                <!-- Student Name -->
+                <div class="sm:col-span-5">
+                    <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Student Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="student-name" 
+                        name="student-name" 
+                        placeholder="Enter student full name"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    >
+                </div>
+
+                <!-- Student Email -->
+                <div class="sm:col-span-5">
+                    <label for="student-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Student Email
+                    </label>
+                    <input 
+                        type="email" 
+                        id="student-email" 
+                        name="student-email" 
+                        placeholder="Enter student email address"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    >
+                </div>
+
+                <!-- Print Button (Hidden when printing) -->
+                <div class="sm:col-span-2 no-print">
+                    <button 
+                        type="button" 
+                        onclick="window.print()" 
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-sm font-medium rounded-lg shadow-sm transition-colors cursor-pointer"
+                        aria-label="Print this page"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span>Print</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                              -->
+    <!-- =================================================================== -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+            <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-blue-50 text-blue-700 rounded-md mb-2">Lesson 3</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">Adjectives vs. Adverbs, Quantifiers &amp; Narrative Past</h1>
+            <p class="text-sm text-slate-600">Distinguish <em>good</em> vs. <em>well</em>, apply quantifiers (<em>much</em>, <em>a lot of</em>, <em>all of</em>), and use the Past Perfect (<em>had + past participle</em>).</p>
+        </article>
+
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean print-avoid-break">
+            <h2 class="text-lg font-bold text-slate-900 mb-2">1. Adjectives vs. Adverbs (Good vs. Well)</h2>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200 mb-4">
+                <strong>Good</strong> (adjective) modifies nouns (<em>a good singer</em>). <strong>Well</strong> (adverb) modifies verbs (<em>sings well</em>) or means healthy (<em>feel well</em>).
+            </p>
+            <div class="space-y-2.5 text-sm" id="sec1">
+                <p>1. She plays the piano very <select id="q1" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="good">good</option><option value="well">well</option></select>.</p>
+                <p>2. This is a really <select id="q2" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="good">good</option><option value="well">well</option></select> book.</p>
+                <p>3. Did you sleep <select id="q3" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="good">good</option><option value="well">well</option></select> last night?</p>
+                <p>4. English is spoken very <select id="q4" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="good">good</option><option value="well">well</option></select>, though writing needs practice.</p>
+                <p>5. The presentation went <select id="q5" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="good">good</option><option value="well">well</option></select> and the feedback was <select id="q6" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="good">good</option><option value="well">well</option></select>.</p>
+            </div>
+            <button type="button" onclick="checkSec1()" class="mt-4 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg no-print cursor-pointer">Check Section 1</button>
+            <div id="feedback1" class="text-xs font-semibold mt-2"></div>
+        </article>
+
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean print-avoid-break">
+            <h2 class="text-lg font-bold text-slate-900 mb-2">2. Quantifiers: Much, A Lot Of &amp; All Of</h2>
+            <div class="space-y-2.5 text-sm">
+                <p>1. There isn't <select id="q7" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="much">much</option><option value="a lot of">a lot of</option></select> time left before the lesson ends.</p>
+                <p>2. Many hours were spent <select id="q8" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="much">much</option><option value="a lot of">a lot of</option></select> studying for the exam.</p>
+                <p>3. <select id="q9" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="All of">All of</option><option value="Much">Much</option></select> the students understood the grammar point.</p>
+                <p>4. There wasn't <select id="q10" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="much">much</option><option value="all of">all of</option></select> interest in the topic at first.</p>
+                <p>5. Everyone had <select id="q11" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="a lot of">a lot of</option><option value="much">much</option></select> pizza at the gathering yesterday.</p>
+                <p>6. <select id="q12" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="all of">all of</option><option value="much">much</option></select> the homework for tomorrow is finished.</p>
+            </div>
+            <button type="button" onclick="checkSec2()" class="mt-4 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg no-print cursor-pointer">Check Section 2</button>
+            <div id="feedback2" class="text-xs font-semibold mt-2"></div>
+        </article>
+
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean print-avoid-break">
+            <h2 class="text-lg font-bold text-slate-900 mb-2">3. Past Perfect (&ldquo;Had Become&rdquo;)</h2>
+            <div class="space-y-2.5 text-sm">
+                <p>1. By last year, it <select id="q13" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="had become">had become</option><option value="has become">has become</option></select> clear that English was essential.</p>
+                <p>2. By the time the lesson started, it <select id="q14" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="had become">had become</option><option value="became">became</option></select> dark outside.</p>
+                <p>3. She realized her fluency <select id="q15" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="had improved">had improved</option><option value="improves">improves</option></select> over the month.</p>
+                <p>4. Before moving to Milan, English <select id="q16" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="had become">had become</option><option value="becomes">becomes</option></select> a favourite subject.</p>
+                <p>5. They were tired because they <select id="q17" class="px-2.5 py-1 bg-slate-50 border border-slate-300 rounded"><option value="">--choose--</option><option value="had studied">had studied</option><option value="have studied">have studied</option></select> all afternoon.</p>
+            </div>
+            <button type="button" onclick="checkSec3()" class="mt-4 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold rounded-lg no-print cursor-pointer">Check Section 3</button>
+            <div id="feedback3" class="text-xs font-semibold mt-2"></div>
+        </article>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- ALWAYS-VISIBLE STICKY FOOTER SECTION                                -->
+    <!-- =================================================================== -->
+    <footer class="sticky bottom-0 z-10 bg-white/95 backdrop-blur-sm border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.03)] mt-auto print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            
+            <!-- Copyright -->
+            <p class="text-slate-400">&copy; James Wynne English. All rights reserved.</p>
+
+            <!-- Contact Links -->
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <!-- Email -->
+                <a href="mailto:jwenglish@outlook.it" class="hover:text-slate-800 transition-colors">
+                    email
+                </a>
+
+                <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+
+                <!-- Website -->
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors">
+                    website
+                </a>
+
+                <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current text-emerald-600 print:text-black" aria-hidden="true">
+                        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                    </svg>
+                    <span>whatsapp</span>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        function scoreMap(map, fbId, okMsg, errMsg) {
+            let c = 0, t = Object.keys(map).length;
+            for (const k in map) if (document.getElementById(k).value === map[k]) c++;
+            const fb = document.getElementById(fbId);
+            fb.textContent = c === t ? `${c}/${t} — ${okMsg}` : `${c}/${t} — ${errMsg}`;
+            fb.className = `text-xs font-semibold mt-2 ${c === t ? 'text-emerald-700' : 'text-red-700'}`;
+        }
+        function checkSec1() { scoreMap({q1:'well',q2:'good',q3:'well',q4:'well',q5:'well',q6:'good'}, 'feedback1', 'Great job!', 'Use "well" for actions/health and "good" for nouns.'); }
+        function checkSec2() { scoreMap({q7:'much',q8:'a lot of',q9:'All of',q10:'much',q11:'a lot of',q12:'all of'}, 'feedback2', 'Excellent!', 'Check countability and totals.'); }
+        function checkSec3() { scoreMap({q13:'had become',q14:'had become',q15:'had improved',q16:'had become',q17:'had studied'}, 'feedback3', 'Well done!', 'Use "had + past participle" for earlier past actions.'); }
+    </script>
+</body>
+</html>

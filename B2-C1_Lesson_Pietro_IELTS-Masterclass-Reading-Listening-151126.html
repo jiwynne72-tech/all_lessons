@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Wynne English — IELTS Masterclass &amp; Concept Notes</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Dedicated Print Stylesheet */
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: A4;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+                line-height: 1.5;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-clean {
+                box-shadow: none !important;
+                background-color: #ffffff !important;
+                border-color: #d1d5db !important;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            textarea {
+                border: none !important;
+                border-bottom: 1px solid #9ca3af !important;
+                border-radius: 0 !important;
+                background-color: transparent !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+
+            textarea {
+                border: 1px solid #d1d5db !important;
+                border-radius: 4px !important;
+                padding: 6px !important;
+            }
+
+            .print-avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            a {
+                text-decoration: none !important;
+                color: #000000 !important;
+            }
+
+            footer {
+                position: static !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B2/C1">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="Pietro">
+    <meta name="lesson-date" content="2026-11-15">
+    <meta name="lesson-topic" content="Pietro IELTS Masterclass: Reading Tactics, False Friends &amp; Listening">
+    <meta name="description" content="Bilingual Italian-English IELTS masterclass for Pietro (15/11/2026) covering Reading &#x27;Only One Chance&#x27; tactics, false friends, and 4-part Listening.">
+    <meta name="keywords" content="Pietro, 15/11/2026, IELTS Reading strategy, false friends, 4-part IELTS Listening, bilingual Italian-English">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- =================================================================== -->
+    <!-- HEADER SECTION                                                      -->
+    <!-- =================================================================== -->
+    <header class="bg-white border-b border-slate-200 print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Teacher Logo -->
+            <div class="flex items-center justify-center">
+                <img 
+                    src="https://static.wixstatic.com/media/6ce7a7_e9543ef199f041e19b45784dc836abeb~mv2.png" 
+                    alt="James Wynne English Logo" 
+                    class="h-14 sm:h-16 w-auto object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/220x64/f8fafc/1e293b?text=James+Wynne+English';"
+                >
+            </div>
+            <!-- Subtitle / Document Type -->
+            <div class="text-center sm:text-right">
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">IELTS Masterclass &amp; Concept Notes</p>
+                <p class="text-sm font-medium text-slate-600">Structured Lesson Material &amp; Interactive Exercises</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- STUDENT INFO & PRINT CONTROLS BAR                                   -->
+    <!-- =================================================================== -->
+    <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 print-clean">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                <!-- Student Name -->
+                <div class="sm:col-span-5">
+                    <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Student Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="student-name" 
+                        name="student-name" 
+                        placeholder="Enter student full name"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    >
+                </div>
+
+                <!-- Student Email -->
+                <div class="sm:col-span-5">
+                    <label for="student-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Student Email
+                    </label>
+                    <input 
+                        type="email" 
+                        id="student-email" 
+                        name="student-email" 
+                        placeholder="Enter student email address"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    >
+                </div>
+
+                <!-- Print Button (Hidden when printing) -->
+                <div class="sm:col-span-2 no-print">
+                    <button 
+                        type="button" 
+                        onclick="window.print()" 
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-sm font-medium rounded-lg shadow-sm transition-colors cursor-pointer"
+                        aria-label="Print this page"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span>Print</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                              -->
+    <!-- =================================================================== -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- SECTION 1: IELTS READING STRATEGY (ALL ITALIAN)                 -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-blue-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-blue-100 pb-4 mb-5">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-blue-100 text-blue-800 rounded-md mb-2">
+                    Sezione 1
+                </span>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+                    Strategia per la Prova di Lettura IELTS (Reading)
+                </h1>
+                <p class="text-sm text-slate-500 mt-1 italic">
+                    Principi fondamentali e tattiche operative per affrontare il test con successo.
+                </p>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="p-4 bg-blue-50/60 rounded-lg border border-blue-100 print-clean">
+                    <h3 class="font-bold text-blue-900 mb-1">1. La regola dell'unica opportunità ("Only One Chance")</h3>
+                    <p>Il tempo a disposizione è estremamente limitato (60 minuti per tre brani complessi e 40 quesiti). Non puoi permetterti di rileggere intere sezioni senza un obiettivo preciso. Ogni risposta richiede concentrazione immediata e assoluta.</p>
+                </div>
+
+                <div class="p-4 bg-blue-50/60 rounded-lg border border-blue-100 print-clean">
+                    <h3 class="font-bold text-blue-900 mb-1">2. Gestione degli ascolti e delle immagini</h3>
+                    <p>Quando analizzi grafici, tabelle o immagini associate alle domande, esaminali attentamente prima di leggere il testo. Se stai seguendo registrazioni o simulazioni, <strong>prendi appunti rapidi sui concetti chiave senza guardare il foglio - fallo "alla cieca" - non perderti nei dettagli superflui.</strong></p>
+                </div>
+
+                <div class="p-4 bg-blue-50/60 rounded-lg border border-blue-100 print-clean">
+                    <h3 class="font-bold text-blue-900 mb-1">3. Regola d'oro: Leggi la domanda con estrema attenzione!</h3>
+                    <p>Molti errori non dipendono da una scarsa conoscenza della lingua inglese, ma da una lettura frettolosa delle consegne (ad esempio, scrivere tre parole anziché due, o confondere richieste specifiche come "True/False/Not Given"). Sottolinea sempre le parole chiave nel testo della domanda.</p>
+                </div>
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 2: VOCABULARY & COMMON MISTAKES                         -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-amber-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-amber-100 pb-4 mb-6">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-amber-100 text-amber-900 rounded-md mb-2">
+                    Section 2
+                </span>
+                <h2 class="text-xl font-bold text-slate-900">
+                    Vocabulary Breakdown, False Friends &amp; Common Errors
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    Nuances between confusing pairs and frequent grammatical slip-ups to eliminate.
+                </p>
+            </div>
+
+            <div class="space-y-6">
+
+                <!-- Vocabulary Pairs -->
+                <div class="border border-amber-200 rounded-lg p-4 sm:p-5 bg-amber-50/30 print-clean print-avoid-break">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        Key Vocabulary &amp; Confusing Pairs
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-700">
+                        <p><strong>Simple vs. Simplistic:</strong> <em>Simple</em> means uncomplicated and easy to understand (positive/neutral). <em>Simplistic</em> means treating a complex issue as if it were trivial or overly basic (negative).</p>
+                        <p><strong>Discussion vs. Conversation:</strong> <em>Talk about</em> serves as an umbrella term for both. However, a <em>discussion</em> is typically more intense, analytical, or focused on solving a problem, whereas a <em>conversation</em> is a casual exchange of thoughts.</p>
+                        <p><strong>Restart vs. Start Again:</strong> <em>Restart</em> usually applies to mechanical systems, devices, or structured processes, while <em>start again</em> is broader and used for actions, stories, or attempts.</p>
+                        <p><strong>Comprehends vs. Includes:</strong> <em>Comprehends</em> relates to mental understanding or encompassing conceptually, whereas <em>includes</em> means containing elements as part of a larger whole.</p>
+                        <p><strong>Specific vs. Specifically:</strong> Adjective form (e.g., <em>a specific requirement</em>) versus adverbial form (e.g., <em>designed specifically for this task</em>).</p>
+                        <div class="mt-2 p-3 bg-white rounded border border-amber-200 text-xs text-amber-900 italic">
+                            <strong>Nota in italiano:</strong> Attenzione ai falsi amici! "Argument" in inglese non è una normale conversazione o chiacchierata, ma indica quasi sempre una discussione accesa o un litigio. Nelle tue opinioni, usa sinonimi semplici come "I think" o "To my mind" invece di formule troppo pesanti o calchi dall'italiano.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Mistakes -->
+                <div class="border border-red-200 rounded-lg p-4 sm:p-5 bg-red-50/30 print-clean print-avoid-break">
+                    <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                        Frequent Grammatical Errors to Avoid
+                    </h3>
+                    <div class="space-y-2.5 text-sm text-slate-700">
+                        <p>❌ <em>Listen the teacher</em> ➔ ✔️ <strong>Listen TO the teacher</strong> (Always follow 'listen' with 'to').</p>
+                        <p>❌ <em>Hear myself / myself hear</em> ➔ ✔️ <strong>Hear</strong> does not take a reflexive pronoun in English ("sentirsi" in Italian does not map reflexively here).</p>
+                        <p>❌ <em>Explain him the rule</em> ➔ ✔️ <strong>Explain the rule TO him</strong> (You explain something <em>to</em> someone).</p>
+                        <p>❌ <em>Pay attention about</em> ➔ ✔️ <strong>Pay attention TO</strong>.</p>
+                        <div class="mt-2 p-3 bg-white rounded border border-red-200 text-xs text-red-900 italic">
+                            <strong>Nota in italiano:</strong> Le preposizioni fisse (listen <i>to</i>, explain <i>to</i>, pay attention <i>to</i>) sono trappole mortali dovute alla traduzione letterale dall'italiano. Memorizzale come blocchi indivisibili.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 3: 4-PART IELTS LISTENING STRATEGY & CONCLUSION         -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-emerald-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-emerald-100 pb-4 mb-5">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-emerald-100 text-emerald-800 rounded-md mb-2">
+                    Section 3
+                </span>
+                <h2 class="text-xl font-bold text-slate-900">
+                    Mastering the 4-Part IELTS Listening Exam &amp; Image Analysis
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    Section-by-section breakdown, tactical tips, image description tasks, and extensive Italian guidance.
+                </p>
+            </div>
+
+            <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-4 bg-emerald-50/50 rounded-lg border border-emerald-100">
+                        <h3 class="font-bold text-emerald-900 mb-1">Part 1: Social Dialogue</h3>
+                        <p class="text-xs text-slate-600">A conversation between two speakers in an everyday social context (e.g., booking accommodation, inquiring about a course). Focus on names, numbers, dates, and spelling.</p>
+                    </div>
+                    <div class="p-4 bg-emerald-50/50 rounded-lg border border-emerald-100">
+                        <h3 class="font-bold text-emerald-900 mb-1">Part 2: Monologue (Social/Public)</h3>
+                        <p class="text-xs text-slate-600">A speech or talk set in an everyday context (e.g., a guide describing a museum or a public facility layout). Pay close attention to maps, matching, and map-labeling tasks.</p>
+                    </div>
+                    <div class="p-4 bg-emerald-50/50 rounded-lg border border-emerald-100">
+                        <h3 class="font-bold text-emerald-900 mb-1">Part 3: Academic Discussion</h3>
+                        <p class="text-xs text-slate-600">A conversation between up to four people in an educational or training setting (e.g., a student and a tutor discussing an assignment). Track who holds which opinion.</p>
+                    </div>
+                    <div class="p-4 bg-emerald-50/50 rounded-lg border border-emerald-100">
+                        <h3 class="font-bold text-emerald-900 mb-1">Part 4: Academic Lecture</h3>
+                        <p class="text-xs text-slate-600">A monolog on an academic subject delivered by a university lecturer. Vocabulary is advanced; anticipate signposting language ("moving on to", "however", "consequently").</p>
+                    </div>
+                </div>
+
+                <!-- IELTS Image Description & Map/Plan Tasks -->
+                <div class="mt-6 p-4 bg-emerald-50/60 rounded-lg border border-emerald-200">
+                    <h3 class="font-bold text-emerald-900 mb-2">Visual Tasks: Maps, Plans, and Courtroom Layouts</h3>
+                    <p class="text-xs sm:text-sm mb-4">
+                        In IELTS Listening (especially Parts 2 and 4), visual diagrams, maps, architectural floor plans, and courtroom layouts are frequently used for matching and labeling tasks. Below are two typical exam layout references analyzed during our lessons:[cite: 5, 6, 7]
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded border border-emerald-100">
+                            <p class="font-semibold text-xs text-emerald-800 mb-2 text-center">Figure 1: Facility Layout &amp; Rotational Options</p>
+                            <img src="https://static.wixstatic.com/media/6ce7a7_aa67a67928624d1c835a897449fab586~mv2.jpeg" alt="IELTS Listening Part 2 Facility Layout" class="w-full h-auto rounded shadow-sm object-contain max-h-64">
+                            <p class="text-xs text-slate-600 mt-2"><em>Tip:</em> Track directions ("turn clockwise", "adjacent to", "opposite the main entrance") while listening.</p>
+                        </div>
+                        <div class="bg-white p-3 rounded border border-emerald-100">
+                            <p class="font-semibold text-xs text-emerald-800 mb-2 text-center">Figure 2: Courtroom Floor Plan &amp; Positions</p>
+                            <img src="https://static.wixstatic.com/media/6ce7a7_7f701091cbdf4fe987b320e78e4cb7cc~mv2.jpeg" alt="IELTS Listening Part 4 Courtroom Layout" class="w-full h-auto rounded shadow-sm object-contain max-h-64">
+                            <p class="text-xs text-slate-600 mt-2"><em>Tip:</em> Note exact positions (e.g., judge's chambers, defendant's table, bailiff) before the audio starts.</p>
+                        </div>
+                    </div>
+
+                    <!-- Visual Simulation Questions / Exercises -->
+                    <div class="mt-5 pt-4 border-t border-emerald-200 space-y-4">
+                        <h4 class="font-bold text-emerald-900 text-sm">Visual Task Simulation Questions</h4>
+                        
+                        <!-- Question A (Figure 1 Simulation) -->
+                        <div class="p-3 bg-white rounded border border-emerald-100 text-xs sm:text-sm">
+                            <p class="font-semibold text-slate-900 mb-2">A. Facility Orientation (Figure 1)</p>
+                            <p class="leading-loose">
+                                Looking at the rotational diagrams above, if the arrow indicates clockwise movement from position C, the next layout configuration corresponds to letter 
+                                <select id="img-ex1" class="mx-1 px-2 py-1 bg-slate-50 border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-emerald-500">
+                                    <option value="">-- select --</option>
+                                    <option value="correct">D</option>
+                                    <option value="incorrect">C</option>
+                                    <option value="incorrect">F</option>
+                                </select>.
+                            </p>
+                        </div>
+
+                        <!-- Question B (Figure 2 Simulation) -->
+                        <div class="p-3 bg-white rounded border border-emerald-100 text-xs sm:text-sm">
+                            <p class="font-semibold text-slate-900 mb-2">B. Courtroom Layout &amp; Prepositions (Figure 2)</p>
+                            <p class="leading-loose">
+                                In the courtroom floor plan, the lawyer for the defence is seated 
+                                <select id="img-ex2" class="mx-1 px-2 py-1 bg-slate-50 border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-emerald-500">
+                                    <option value="">-- select --</option>
+                                    <option value="correct">at the defendant's table</option>
+                                    <option value="incorrect">in the judge's chambers</option>
+                                    <option value="incorrect">at the jury room</option>
+                                </select>
+                                alongside the defendant.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-4 bg-emerald-50/80 rounded-lg border border-emerald-200 text-emerald-950 mt-4">
+                    <h3 class="font-bold text-emerald-900 mb-2">Conclusion &amp; Guida Strategica in Italiano</h3>
+                    <p class="text-xs sm:text-sm leading-relaxed">
+                        Affrontare la sezione di ascolto dell'IELTS richiede una preparazione mentale rigorosa. Ricorda che l'audio viene riprodotto <strong>una sola volta</strong>. Non puoi permetterti di esitare su una risposta persa: se un quesito ti sfugge, lascialo immediatamente e sposta subito lo sguardo sulla domanda successiva per non perdere il filo. Sfrutta sempre i 30-45 secondi di pausa prima di ogni sezione per leggere anticipatamente le domande, sottolineare le parole chiave e anticipare il tipo di informazione richiesta (un nome, un numero, un aggettivo). La pratica costante con registrazioni reali e la familiarità con i tranelli dei distrattori (dove l'oratore si corregge in corsa dicendo "No, sorry, I meant...") faranno la differenza tra un punteggio mediocre e un eccellente band score.
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 4: INTERACTIVE EXERCISES WITH DROPDOWN MENUS            -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-purple-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-purple-100 pb-4 mb-6">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-purple-100 text-purple-800 rounded-md mb-2">
+                    Section 4
+                </span>
+                <h2 class="text-xl font-bold text-slate-900">
+                    Interactive Practice Exercises (IELTS General &amp; Notes Simulation)
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    Test your understanding using the dropdown menus below. Click "Check Answers" when finished.
+                </p>
+            </div>
+
+            <div class="space-y-6 text-sm text-slate-700">
+
+                <!-- Exercise 1 -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">1. Vocabulary Choice (Simple vs. Simplistic)</p>
+                    <p class="leading-loose">
+                        His explanation of the complex economic theory was far too 
+                        <select id="ex1-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">simplistic</option>
+                            <option value="incorrect">simple</option>
+                        </select>
+                        because it completely ignored international trade barriers and market dynamics.
+                    </p>
+                </div>
+
+                <!-- Exercise 2 -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">2. Fixing Common Preposition Errors (Listen)</p>
+                    <p class="leading-loose">
+                        During the lecture, you must always remember to 
+                        <select id="ex2-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">listen to</option>
+                            <option value="incorrect">listen</option>
+                        </select>
+                        the professor very carefully.
+                    </p>
+                </div>
+
+                <!-- Exercise 3 -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">3. Explanation Prepositions</p>
+                    <p class="leading-loose">
+                        Could you please 
+                        <select id="ex3-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">explain the grammar rule to</option>
+                            <option value="incorrect">explain me</option>
+                        </select>
+                        the new students?
+                    </p>
+                </div>
+
+                <!-- Exercise 4 -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">4. Discussion vs. Conversation</p>
+                    <p class="leading-loose">
+                        The board members had a tense and rigorous 
+                        <select id="ex4-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">discussion</option>
+                            <option value="incorrect">conversation</option>
+                        </select>
+                        regarding the upcoming company budget cuts.
+                    </p>
+                </div>
+
+                <!-- Exercise 5 -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">5. Specific vs. Specifically</p>
+                    <p class="leading-loose">
+                        This software package was designed 
+                        <select id="ex5-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">specifically</option>
+                            <option value="incorrect">specific</option>
+                        </select>
+                        for medical X-ray documentation standards.
+                    </p>
+                </div>
+
+                <!-- Exercise 6 (New IELTS General: Pay Attention) -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">6. IELTS Grammar Trap (Attention)</p>
+                    <p class="leading-loose">
+                        Candidates must always 
+                        <select id="ex6-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">pay attention to</option>
+                            <option value="incorrect">pay attention about</option>
+                        </select>
+                        the word count limit in writing tasks.
+                    </p>
+                </div>
+
+                <!-- Exercise 7 (New IELTS General: Restart vs Start Again) -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">7. Vocabulary Nuance (Systems &amp; Processes)</p>
+                    <p class="leading-loose">
+                        Due to a network glitch, the computer system had to 
+                        <select id="ex7-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">restart</option>
+                            <option value="incorrect">start again</option>
+                        </select>
+                        before the exam session could begin.
+                    </p>
+                </div>
+
+                <!-- Exercise 8 (New IELTS General: Comprehends vs Includes) -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">8. Vocabulary Nuance (Structure)</p>
+                    <p class="leading-loose">
+                        The syllabus 
+                        <select id="ex8-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">includes</option>
+                            <option value="incorrect">comprehends</option>
+                        </select>
+                        four distinct preparation modules for reading and listening.
+                    </p>
+                </div>
+
+                <!-- Exercise 9 (New IELTS General: Subject vs Object Pronouns) -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">9. Pronoun Mechanics</p>
+                    <p class="leading-loose">
+                        The instructor handed the practice test papers to John and 
+                        <select id="ex9-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">me</option>
+                            <option value="incorrect">I</option>
+                        </select>
+                        just before the timer started.
+                    </p>
+                </div>
+
+                <!-- Exercise 10 (New IELTS General: Comparatives & Superlatives) -->
+                <div class="p-4 bg-purple-50/40 rounded-lg border border-purple-100 print-clean">
+                    <p class="font-semibold text-slate-900 mb-3">10. Comparative Adjectives</p>
+                    <p class="leading-loose">
+                        Section 3 of the listening test is generally considered 
+                        <select id="ex10-q1" class="mx-1 px-2 py-1 bg-white border border-slate-300 rounded font-medium text-slate-800 focus:ring-2 focus:ring-purple-500">
+                            <option value="">-- select --</option>
+                            <option value="correct">more difficult than</option>
+                            <option value="incorrect">difficult than</option>
+                        </select>
+                        Section 1 due to the multiple speakers involved.
+                    </p>
+                </div>
+
+                <!-- Check Answers Button & Feedback -->
+                <div class="pt-2 flex flex-col sm:flex-row items-center gap-4 no-print">
+                    <button 
+                        type="button" 
+                        onclick="checkExercises()" 
+                        class="px-5 py-2.5 bg-purple-700 hover:bg-purple-800 text-white font-medium rounded-lg shadow-sm transition-colors cursor-pointer"
+                    >
+                        Check Answers
+                    </button>
+                    <div id="exercise-feedback" class="text-sm font-semibold text-slate-700"></div>
+                </div>
+
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- SECTION 5: STUDENT REFLECTION / NOTES AREA                      -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean print-avoid-break">
+            <div class="border-b border-slate-100 pb-3 mb-4">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md mb-2">
+                    Section 5
+                </span>
+                <h2 class="text-lg font-bold text-slate-900">
+                    Student Reflection &amp; Personal Notes
+                </h2>
+            </div>
+            <div>
+                <label for="student-notes" class="block text-sm font-medium text-slate-700 mb-2">
+                    Record your takeaways, vocabulary highlights, or questions for your next lesson:
+                </label>
+                <textarea 
+                    id="student-notes" 
+                    name="student-notes" 
+                    rows="4" 
+                    placeholder="Type your notes here..."
+                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                ></textarea>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- ALWAYS-VISIBLE STICKY FOOTER SECTION                                -->
+    <!-- =================================================================== -->
+    <footer class="sticky bottom-0 z-10 bg-white/95 backdrop-blur-sm border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.03)] mt-auto print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            
+            <!-- Copyright -->
+            <p class="text-slate-400">&copy; James Wynne English. All rights reserved.</p>
+
+            <!-- Contact Links -->
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <!-- Email -->
+                <a href="mailto:jwenglish@outlook.it" class="hover:text-slate-800 transition-colors">
+                    email
+                </a>
+
+                <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+
+                <!-- Website -->
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors">
+                    website
+                </a>
+
+                <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current text-emerald-600 print:text-black" aria-hidden="true">
+                        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                    </svg>
+                    <span>whatsapp</span>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Interactive Exercise Checker Script -->
+    <script>
+        function checkExercises() {
+            const selectors = ['img-ex1', 'img-ex2', 'ex1-q1', 'ex2-q1', 'ex3-q1', 'ex4-q1', 'ex5-q1', 'ex6-q1', 'ex7-q1', 'ex8-q1', 'ex9-q1', 'ex10-q1'];
+            let correctCount = 0;
+            let answeredCount = 0;
+
+            selectors.forEach(id => {
+                const el = document.getElementById(id);
+                if (el && el.value !== "") {
+                    answeredCount++;
+                    if (el.value === "correct") {
+                        correctCount++;
+                        el.style.borderColor = "#10b981";
+                        el.style.backgroundColor = "#ecfdf5";
+                    } else {
+                        el.style.borderColor = "#ef4444";
+                        el.style.backgroundColor = "#fef2f2";
+                    }
+                } else if (el) {
+                    el.style.borderColor = "#d1d5db";
+                    el.style.backgroundColor = "#ffffff";
+                }
+            });
+
+            const feedbackEl = document.getElementById('exercise-feedback');
+            const totalQ = selectors.length;
+            if (answeredCount < totalQ) {
+                feedbackEl.textContent = `Please answer all ${totalQ} questions. (${correctCount}/${totalQ} correct so far)`;
+                feedbackEl.className = "text-sm font-semibold text-amber-600";
+            } else if (correctCount === totalQ) {
+                feedbackEl.textContent = `Fantastic! All ${totalQ} answers are correct! 🎉`;
+                feedbackEl.className = "text-sm font-semibold text-emerald-600";
+            } else {
+                feedbackEl.textContent = `You got ${correctCount} out of ${totalQ} correct. Review the highlighted items and try again!`;
+                feedbackEl.className = "text-sm font-semibold text-red-600";
+            }
+        }
+    </script>
+</body>
+</html>

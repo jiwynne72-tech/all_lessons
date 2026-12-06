@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1ED4 2G21 – Inglese FSE SGI | Lesson 1 Plan &amp; Exercises</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      --card-bg: rgba(30, 41, 59, 0.76);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.12);
+      --green: #34d399;
+      --green-soft: rgba(52, 211, 153, 0.12);
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .brand-logo {
+      height: 64px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+    }
+
+    .course-meta h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .course-meta p {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.65rem;
+    }
+
+    .time-pill {
+      font-size: 0.8rem;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin: 1.35rem 0 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--text-main);
+    }
+
+    ul, ol {
+      margin-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    strong {
+      color: #ffffff;
+    }
+
+    /* Master Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    tr.break-row td {
+      background: rgba(251, 113, 133, 0.12);
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    /* Callout & Exercise Boxes */
+    .callout {
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .callout.gold {
+      border-left-color: var(--gold);
+    }
+
+    .callout.green {
+      border-left-color: var(--green);
+    }
+
+    .exercise-box {
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .exercise-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .exercise-title {
+      font-weight: 700;
+      color: var(--green);
+      font-size: 0.98rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .toggle-btn {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 0.3rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn:hover {
+      background: var(--green);
+      color: #0f172a;
+    }
+
+    .answer-key {
+      display: none;
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed rgba(148, 163, 184, 0.3);
+      color: #cbd5e1;
+      font-size: 0.92rem;
+    }
+
+    .answer-key.visible {
+      display: block;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.85rem;
+      margin: 0.85rem 0;
+    }
+
+    .example-pill {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      font-size: 0.92rem;
+    }
+
+    .tag-bad {
+      color: var(--rose);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .tag-good {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+
+    .break-banner {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px dashed rgba(251, 113, 133, 0.45);
+      color: var(--rose);
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .video-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .video-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .video-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .video-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding: 1.75rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+        padding: 0;
+      }
+      header, .card, footer, .exercise-box {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+        color: #111827;
+      }
+      h1, h2, strong {
+        color: #0f172a;
+      }
+      h3, .footer-links a {
+        color: #0284c7;
+      }
+      .answer-key {
+        display: block !important;
+      }
+      .toggle-btn {
+        display: none;
+      }
+    }
+  </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B1">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="SGI Formazione (B1ED4 2G21)">
+    <meta name="lesson-topic" content="SGI FSE Lesson 1 Plan &amp; Classroom Exercises">
+    <meta name="description" content="Enhanced 3-hour SGI Formazione Lesson 1 plan integrating structured classroom exercises and interactive drills.">
+    <meta name="keywords" content="B1ED4 2G21, SGI Formazione, FSE, Lesson 1, classroom exercises, stealth grammar audit">
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand-block">
+        <img
+          src="https://jiwynne72-tech.github.io/james/jw_trans.png"
+          alt="James Wynne Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div class="course-meta">
+          <h1>B1ED4 2G21 – Inglese FSE SGI</h1>
+          <p>Session 01: Diagnostic Icebreaker, Confidence &amp; Practical Exercises</p>
+        </div>
+      </div>
+      <div class="badge-group">
+        <span class="badge">Duration: 3 Hours (180m)</span>
+        <span class="badge">Target Level: B1 (Mixed)</span>
+        <span class="badge">2 × 10m Breaks</span>
+      </div>
+    </header>
+
+    <!-- MASTER SCHEDULE -->
+    <section class="card">
+      <h2>
+        <span>Master Schedule Overview</span>
+        <span class="time-pill">160m Active + 20m Rest</span>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Segment</th>
+              <th>Core Objective &amp; Activity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>00:00 – 00:30</strong></td>
+              <td>1. Warm Welcome &amp; The "Beyond Yes/No" Rule</td>
+              <td>Model natural intros + "Upgrade the Answer" live drill.</td>
+            </tr>
+            <tr>
+              <td><strong>00:30 – 01:00</strong></td>
+              <td>2. Introductions &amp; Stealth Grammar Audit</td>
+              <td>Peer chain intros + 3 diagnostic questions (Past Simple / Present Perfect / Past Perfect).</td>
+            </tr>
+            <tr class="break-row">
+              <td>01:00 – 01:10</td>
+              <td>BREAK 1 (10 Minutes)</td>
+              <td>Screen break / stretch / coffee.</td>
+            </tr>
+            <tr>
+              <td><strong>01:10 – 01:40</strong></td>
+              <td>3. The "Hidden English" Confidence Boost</td>
+              <td>Latin/French cognates + "True Friend or Trap?" 10-item team quiz.</td>
+            </tr>
+            <tr>
+              <td><strong>01:40 – 02:10</strong></td>
+              <td>4. Survival Basics Audit Under Pressure</td>
+              <td>Vowel trap spelling bee, numbers/dates dictation, and days chain game.</td>
+            </tr>
+            <tr class="break-row">
+              <td>02:10 – 02:20</td>
+              <td>BREAK 2 (10 Minutes)</td>
+              <td>Refreshment break.</td>
+            </tr>
+            <tr>
+              <td><strong>02:20 – 02:50</strong></td>
+              <td>5. Video Comprehension: "Gist Over Perfection"</td>
+              <td>Two-pass video viewing + Jigsaw listening worksheet.</td>
+            </tr>
+            <tr>
+              <td><strong>02:50 – 03:00</strong></td>
+              <td>6. Quick-Fire Chain &amp; Wrap-Up</td>
+              <td>"Either / Or" chain + Delayed Error Correction puzzle.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEGMENT 1 -->
+    <section class="card">
+      <h2>
+        <span>Segment 1: Warm Welcome &amp; The "Beyond Yes/No" Rule</span>
+        <span class="time-pill">00:00 – 00:30 (30m)</span>
+      </h2>
+      <h3>1. Opening Pitch &amp; Better Ways to Introduce Yourself (15 mins)</h3>
+      <div class="callout">
+        "My job is not to catch you making mistakes. My job is to get you talking. In real life, nobody cares if you drop a third-person 's' as long as your message is clear."
+      </div>
+      <p>Show these side-by-side examples on screen so students move beyond textbook robot introductions:</p>
+      <div class="example-grid">
+        <div class="example-pill">
+          <div class="tag-bad">Textbook / Basic</div>
+          "My name is Marco. I am 38 years old. I live in Turin. I work in a bank."
+        </div>
+        <div class="example-pill">
+          <div class="tag-good">Natural B1 Upgrade</div>
+          "Hi everyone, I'm Marco. I'm based in Turin and I work in finance. Outside work, I'm really into hiking."
+        </div>
+        <div class="example-pill">
+          <div class="tag-good">Adding Course Motivation</div>
+          "I'm Elena. By day I'm an office administrator, and I joined this course because I want to feel less nervous on English calls."
+        </div>
+      </div>
+
+      <h3>2. The "Ping-Pong" Rule: Answer + Detail + Return (15 mins)</h3>
+      <div class="example-grid">
+        <div class="example-pill">
+          <div class="tag-bad">Dead-End Answer</div>
+          <strong>Q:</strong> Do you like working from home?<br />
+          <strong>A:</strong> Yes.
+        </div>
+        <div class="example-pill">
+          <div class="tag-good">B1 Ping-Pong Formula</div>
+          <strong>Q:</strong> Do you like working from home?<br />
+          <strong>A:</strong> Yes, I do, because I save an hour of commuting every day. <em>What about you?</em>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-header">
+          <span class="exercise-title">Exercise 1A: "Rescue the Dead-End Answer" (Live Group Drill)</span>
+          <button class="toggle-btn" onclick="toggleAnswer('ans1')">Show Sample Upgrades</button>
+        </div>
+        <p>Read the flat answers below to individual students. Their job is to expand each one into a full B1 statement with <strong>one extra detail + a return question</strong>:</p>
+        <ol>
+          <li>"Do you drink coffee in the morning?" &rarr; <em>"Yes."</em></li>
+          <li>"Have you ever visited London?" &rarr; <em>"No."</em></li>
+          <li>"Do you prefer summer or winter?" &rarr; <em>"Summer."</em></li>
+          <li>"Are you busy at work this week?" &rarr; <em>"Yes, very."</em></li>
+          <li>"Do you watch TV series in English?" &rarr; <em>"Sometimes."</em></li>
+        </ol>
+        <div id="ans1" class="answer-key">
+          <strong>Sample B1 Upgrades:</strong><br />
+          1. "Yes, I always have an espresso as soon as I wake up, otherwise I can't function. How many coffees do you drink a day?"<br />
+          2. "No, I haven't been there yet, though it's at the top of my travel list. Have you ever been?"<br />
+          3. "I definitely prefer summer because the days are longer and I love going to the beach. Which season do you prefer?"<br />
+          4. "Yes, I am, because we have an important deadline on Friday. Is it a busy week for you too?"<br />
+          5. "Sometimes I watch them with English subtitles so I can pick up new expressions. What kind of shows do you like?"
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENT 2 -->
+    <section class="card">
+      <h2>
+        <span>Segment 2: Introductions &amp; Stealth Grammar Audit</span>
+        <span class="time-pill">00:30 – 01:00 (30m)</span>
+      </h2>
+      <h3>1. Student-to-Student Chain Introduction (15 mins)</h3>
+      <ol>
+        <li>You introduce yourself using the B1 upgrade model and ask <strong>Student 1</strong> two questions.</li>
+        <li><strong>Student 1</strong> answers in full sentences, introduces themselves, and asks <strong>Student 2</strong> two <em>new</em> questions.</li>
+        <li>Continue around the entire class so every student both answers and formulates questions.</li>
+      </ol>
+
+      <h3>2. Three Diagnostic Grammar Questions &amp; Target Examples (15 mins)</h3>
+      <div class="callout gold">
+        <p><strong>1. Past Simple (A2/B1 Baseline):</strong> "What did you do last weekend that was different from your normal routine?"</p>
+        <ul>
+          <li><em>Listen for irregular verbs:</em> "I <strong>went</strong> to the mountains and <strong>ate</strong> at a small trattoria" (vs. <em>"I go / I eat"</em>).</li>
+        </ul>
+        <p><strong>2. Present Perfect vs. Past Simple (Core B1):</strong> "Have you ever traveled somewhere where nobody spoke Italian or English? What happened?"</p>
+        <ul>
+          <li><em>Listen for tense switching:</em> "Yes, I <strong>have been</strong> to rural Japan. When I <strong>arrived</strong> at the station, I <strong>had to</strong> use gestures to buy a ticket."</li>
+        </ul>
+        <p><strong>3. Past Perfect (Upper B1 / B2 Ceiling):</strong> "Think about a time you arrived late for a train, a flight, or a meeting. What had already happened by the time you got there?"</p>
+        <ul>
+          <li><em>Listen for earlier past action:</em> "When I <strong>got</strong> to the platform, the train <strong>had already left</strong>" / "The meeting <strong>had already started</strong>."</li>
+        </ul>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-header">
+          <span class="exercise-title">Exercise 2A: Quick Tense-Check Mini-Prompts</span>
+          <button class="toggle-btn" onclick="toggleAnswer('ans2')">Show Target Answers</button>
+        </div>
+        <p>If a student struggles to think of a personal story, give them one of these quick prompts to complete out loud:</p>
+        <ol>
+          <li><em>(Past Simple)</em> Yesterday evening, after I finished work, I...</li>
+          <li><em>(Present Perfect)</em> In my life, the strangest food I have ever tried is...</li>
+          <li><em>(Past Perfect)</em> I opened my bag at the airport and realized I had forgotten...</li>
+        </ol>
+        <div id="ans2" class="answer-key">
+          <strong>Target Structures:</strong><br />
+          1. "...I <strong>cooked</strong> dinner / <strong>went</strong> for a walk / <strong>watched</strong> a film."<br />
+          2. "...is snails / raw fish. I <strong>tried</strong> it two years ago."<br />
+          3. "...I <strong>had forgotten</strong> my passport / charger at home."
+        </div>
+      </div>
+    </section>
+
+    <div class="break-banner">☕ BREAK 1 — 10 MINUTES (01:00 – 01:10)</div>
+
+    <!-- SEGMENT 3 -->
+    <section class="card">
+      <h2>
+        <span>Segment 3: The "Hidden English" Confidence Boost</span>
+        <span class="time-pill">01:10 – 01:40 (30m)</span>
+      </h2>
+      <h3>1. The Latin/French Vocabulary Hack (10 mins)</h3>
+      <p>Show Italians that everyday "simple" English is Germanic, while formal "B1/B2" English is almost identical to Italian:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Everyday Italian</th>
+              <th>Basic English</th>
+              <th>Formal Italian</th>
+              <th>B1/B2 English Twin</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Chiedere</td>
+              <td>Ask</td>
+              <td>Richiedere</td>
+              <td><strong>Require</strong></td>
+            </tr>
+            <tr>
+              <td>Aiutare</td>
+              <td>Help</td>
+              <td>Assistere</td>
+              <td><strong>Assist</strong></td>
+            </tr>
+            <tr>
+              <td>Capire</td>
+              <td>Understand</td>
+              <td>Comprendere</td>
+              <td><strong>Comprehend</strong></td>
+            </tr>
+            <tr>
+              <td>Scegliere</td>
+              <td>Choose</td>
+              <td>Selezionare</td>
+              <td><strong>Select</strong></td>
+            </tr>
+            <tr>
+              <td>Iniziare</td>
+              <td>Start</td>
+              <td>Cominciare</td>
+              <td><strong>Commence</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-header">
+          <span class="exercise-title">Exercise 3A: "True Friend or Trap?" 10-Sentence Challenge</span>
+          <button class="toggle-btn" onclick="toggleAnswer('ans3')">Show Answer Key</button>
+        </div>
+        <p>Put students in pairs. Read each sentence aloud and ask: <strong>Is the bold word used correctly (True Friend), or is it an Italian False Friend (Trap)?</strong></p>
+        <ol>
+          <li>"I am <strong>actually</strong> working on a new project at my company." (Meaning: <em>attualmente</em>)</li>
+          <li>"She is very <strong>sensible</strong>—she always cries during sad movies." (Meaning: <em>sensibile</em>)</li>
+          <li>"We need to <strong>educate</strong> our customers about cybersecurity."</li>
+          <li>"I went to the <strong>library</strong> to buy two new novels." (Meaning: <em>libreria</em>)</li>
+          <li>"If it rains tomorrow, we will <strong>eventually</strong> cancel the picnic." (Meaning: <em>eventualmente</em>)</li>
+          <li>"Our new manager is really <strong>sympathetic</strong>—everyone likes him and he tells great jokes." (Meaning: <em>simpatico</em>)</li>
+          <li>"Did you <strong>notice</strong> the email from HR this morning?"</li>
+          <li>"My boss <strong>pretends</strong> that we finish the entire report by 5 PM." (Meaning: <em>pretende</em>)</li>
+          <li>"We store all our extra boxes in the company <strong>magazine</strong>." (Meaning: <em>magazzino</em>)</li>
+          <li>"It is <strong>essential</strong> to confirm the meeting time in advance."</li>
+        </ol>
+        <div id="ans3" class="answer-key">
+          <strong>Answer Key:</strong><br />
+          1. <strong>TRAP:</strong> Use <em>currently / at the moment</em> (<em>actually</em> = in realtà).<br />
+          2. <strong>TRAP:</strong> Use <em>sensitive</em> (<em>sensible</em> = ragionevole).<br />
+          3. <strong>TRUE FRIEND:</strong> Correct! (<em>educate</em> = istruire/formare).<br />
+          4. <strong>TRAP:</strong> Use <em>bookshop / bookstore</em> (<em>library</em> = biblioteca).<br />
+          5. <strong>TRAP:</strong> Use <em>possibly / if necessary</em> (<em>eventually</em> = alla fine).<br />
+          6. <strong>TRAP:</strong> Use <em>nice / likeable / friendly</em> (<em>sympathetic</em> = comprensivo).<br />
+          7. <strong>TRUE FRIEND:</strong> Correct! (<em>notice</em> = notare).<br />
+          8. <strong>TRAP:</strong> Use <em>expects / demands</em> (<em>pretend</em> = fingere).<br />
+          9. <strong>TRAP:</strong> Use <em>warehouse / storeroom</em> (<em>magazine</em> = rivista).<br />
+          10. <strong>TRUE FRIEND:</strong> Correct! (<em>essential</em> = essenziale).
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENT 4 -->
+    <section class="card">
+      <h2>
+        <span>Segment 4: Survival Basics Audit Under Pressure</span>
+        <span class="time-pill">01:40 – 02:10 (30m)</span>
+      </h2>
+      <h3>1. The "Vowel Trap" Spelling Bee (10 mins)</h3>
+      <p>Focus on Italian letter traps: <strong>A (/eɪ/) vs. E (/iː/) vs. I (/aɪ/)</strong> and <strong>G (/dʒiː/) vs. J (/dʒeɪ/)</strong>.</p>
+      <div class="exercise-box">
+        <div class="exercise-header">
+          <span class="exercise-title">Exercise 4A: Secret Email &amp; Surname Dictation</span>
+          <button class="toggle-btn" onclick="toggleAnswer('ans4a')">Show Prompt Cards</button>
+        </div>
+        <p>Send one of these lines privately to 4 different students. They spell the tricky part aloud while classmates write it in the chat:</p>
+        <div id="ans4a" class="answer-key">
+          <ul>
+            <li><strong>Card 1:</strong> <code>g.giuliani@acorn-tech.eu</code> (Tests G, I, U, A, E)</li>
+            <li><strong>Card 2:</strong> <code>j.jenkins@jewellery-hub.co.uk</code> (Tests J, E, W, Y)</li>
+            <li><strong>Card 3:</strong> <code>h.hughes@queue-systems.org</code> (Tests H, U, G, Q, E)</li>
+            <li><strong>Card 4:</strong> <code>r.reynolds@rye-valley.com</code> (Tests R, E, Y, A)</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>2. Numbers, Years &amp; Money Dictation (10 mins)</h3>
+      <div class="exercise-box">
+        <div class="exercise-header">
+          <span class="exercise-title">Exercise 4B: Live Audio Number Dictation</span>
+          <button class="toggle-btn" onclick="toggleAnswer('ans4b')">Show Read-Aloud Script</button>
+        </div>
+        <p>Read these 5 items once at natural speed and have students type the exact figures in chat:</p>
+        <div id="ans4b" class="answer-key">
+          <ol>
+            <li><strong>€1,450.90</strong> &rarr; Read as: <em>"Fourteen hundred and fifty euros, ninety cents."</em></li>
+            <li><strong>1984 / 2016</strong> &rarr; Read as: <em>"Nineteen eighty-four, and twenty sixteen."</em></li>
+            <li><strong>15.5% vs. 50.5%</strong> &rarr; Read as: <em>"Fifteen point five percent, compared to fifty point five percent."</em></li>
+            <li><strong>0774-882-903</strong> &rarr; Read as: <em>"Oh, double seven, four — double eight, two — nine, oh, three."</em></li>
+            <li><strong>350,000</strong> &rarr; Read as: <em>"Three hundred and fifty thousand."</em></li>
+          </ol>
+        </div>
+      </div>
+
+      <h3>3. Days &amp; Months Lightning Chain (10 mins)</h3>
+      <p>Drill pronunciation of <strong>Tuesday</strong> (/ˈtjuːzdeɪ/) vs. <strong>Thursday</strong> (/ˈθɜːzdeɪ/) and silent 'd' in <strong>Wednesday</strong> (/ˈwenzdeɪ/).</p>
+      <ul>
+        <li><strong>Chain Example:</strong> Teacher says <em>"Thursday"</em> &rarr; Student 1 says: <em>"On Thursdays I usually finish work at six and go to the gym. <strong>August!</strong>"</em> &rarr; Student 2 says: <em>"In August most Italian factories close for Ferragosto. <strong>Wednesday!</strong>"</em></li>
+      </ul>
+    </section>
+
+    <div class="break-banner">☕ BREAK 2 — 10 MINUTES (02:10 – 02:20)</div>
+
+    <!-- SEGMENT 5 -->
+    <section class="card">
+      <h2>
+        <span>Segment 5: Video Comprehension — "Gist Over Perfection"</span>
+        <span class="time-pill">02:20 – 02:50 (30m)</span>
+      </h2>
+      <div class="callout">
+        <strong>The Psychological Trick:</strong> In Italian, you miss 30% of words in noisy scenes and your brain fills the gaps automatically. In English, you hear 70% and panic about the 30% you missed. Trust the 70%!
+      </div>
+
+      <div class="video-links">
+        <div class="video-card">
+          <a href="https://www.youtube.com/results?search_query=The+Office+Fire+Drill+scene" target="_blank" rel="noopener noreferrer">
+            1. Comedy &amp; Body Language: "The Office – Fire Drill" &nearr;
+          </a>
+          <p><strong>Round 1 (No Subtitles):</strong> Watch once and answer the 3 gist questions below.<br />
+          <strong>Round 2 (English Subtitles):</strong> Re-watch to connect fast speech to familiar words.</p>
+        </div>
+        <div class="video-card">
+          <a href="https://www.youtube.com/results?search_query=BBC+Learning+English+6+Minute+English" target="_blank" rel="noopener noreferrer">
+            2. Workplace / Topical B1: "BBC 6 Minute English" &nearr;
+          </a>
+          <p><strong>Jigsaw Listening:</strong> Assign each student one specific listening task before pressing play, then reconstruct the report together.</p>
+        </div>
+      </div>
+
+      <div class="exercise-box">
+        <div class="exercise-header">
+          <span class="exercise-title">Exercise 5A: Active Viewing Worksheet</span>
+          <button class="toggle-btn" onclick="toggleAnswer('ans5')">Show Viewing Prompts</button>
+        </div>
+        <p>Give students these targeted prompts <strong>before</strong> starting the video so they listen with purpose:</p>
+        <div id="ans5" class="answer-key">
+          <strong>Clip 1 Gist Questions (No Subtitles):</strong>
+          <ol>
+            <li>Why does Dwight start the fake fire? <em>(Nobody listened to his safety presentation).</em></li>
+            <li>Name three chaotic things employees do when they panic. <em>(Throw a projector through a window, steal snacks from the vending machine, climb into the ceiling).</em></li>
+            <li>How does the scene end? <em>(Stanley collapses from stress and Michael tries to revive him).</em></li>
+          </ol>
+          <strong>Clip 2 Jigsaw Roles (BBC 6 Minute English):</strong>
+          <ul>
+            <li><strong>Group A (The Hook):</strong> What is the presenter's quiz question at the start, and what are the three options?</li>
+            <li><strong>Group B (The Numbers):</strong> Write down any statistic, year, or percentage mentioned.</li>
+            <li><strong>Group C (Vocabulary Spotters):</strong> Catch two new English expressions explained at the end of the episode.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEGMENT 6 -->
+    <section class="card">
+      <h2>
+        <span>Segment 6: Quick-Fire Chain &amp; Wrap-Up</span>
+        <span class="time-pill">02:50 – 03:00 (10m)</span>
+      </h2>
+      <h3>1. "Either / Or" Rapid Chain (6 mins)</h3>
+      <p>Student 1 chooses an option, explains <em>why</em> in one full sentence, and throws a new choice to Student 2:</p>
+      <ul>
+        <li><strong>Example:</strong> <em>"I would choose mountains over the beach because I hate sand and I love cool fresh air. Marco: read the book or watch the movie?"</em></li>
+        <li><strong>Prompt Bank:</strong> Coffee or tea? &bull; City break or countryside? &bull; Morning flight or night flight? &bull; Work 4 days × 10 hours or 5 days × 8 hours? &bull; Never use social media again or never watch TV again?</li>
+      </ul>
+
+      <div class="exercise-box">
+        <div class="exercise-header">
+          <span class="exercise-title">Exercise 6A: Delayed Error Correction Puzzle (4 mins)</span>
+          <button class="toggle-btn" onclick="toggleAnswer('ans6')">Show Typical Italian-B1 Fixes</button>
+        </div>
+        <p>Put 4 anonymous sentences you heard during the class on screen and let the group fix them together:</p>
+        <div id="ans6" class="answer-key">
+          <ol>
+            <li><em>"I have 35 years."</em> &rarr; <strong>"I am 35 (years old)."</strong></li>
+            <li><em>"I'm agree with you."</em> &rarr; <strong>"I agree with you."</strong></li>
+            <li><em>"Yesterday I have seen a good film."</em> &rarr; <strong>"Yesterday I saw a good film."</strong></li>
+            <li><em>"In Italy people is very friendly."</em> &rarr; <strong>"In Italy people are very friendly."</strong></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-links">
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer">web</a>
+        <a href="mailto:jwenglish@outlook.it">mail</a>
+        <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer">whatsapp</a>
+      </div>
+      <div>&copy; 2026 James Wynne</div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('visible');
+      }
+    }
+  </script>
+</body>
+</html>

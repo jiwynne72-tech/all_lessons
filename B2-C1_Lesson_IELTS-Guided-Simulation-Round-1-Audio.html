@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Wynne English: IELTS Simulation Test &amp; Strategy Guide - Round 1</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Dedicated Print Stylesheet */
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: A4;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10pt;
+                line-height: 1.45;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-clean {
+                box-shadow: none !important;
+                background-color: #ffffff !important;
+                border-color: #d1d5db !important;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            select,
+            textarea {
+                border: none !important;
+                border-bottom: 1px solid #9ca3af !important;
+                border-radius: 0 !important;
+                background-color: transparent !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+
+            textarea {
+                border: 1px solid #d1d5db !important;
+                border-radius: 4px !important;
+                padding: 6px !important;
+            }
+
+            .print-avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            details {
+                display: block !important;
+            }
+
+            details > summary {
+                display: none !important;
+            }
+
+            a {
+                text-decoration: none !important;
+                color: #000000 !important;
+            }
+
+            footer {
+                position: static !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B2/C1">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="IELTS Prep">
+    <meta name="lesson-topic" content="IELTS Academic Guided Simulation — Round 1 (With TTS Audio)">
+    <meta name="description" content="Audio-enabled edition of IELTS Guided Simulation Round 1 featuring built-in Web Speech TTS playback buttons for listening extracts.">
+    <meta name="keywords" content="IELTS Academic, Round 1, TTS audio, listening simulation, reading, writing">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- =================================================================== -->
+    <!-- HEADER SECTION                                                      -->
+    <!-- =================================================================== -->
+    <header class="bg-white border-b border-slate-200 print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Teacher Logo -->
+            <div class="flex items-center justify-center">
+                <img 
+                    src="https://static.wixstatic.com/media/6ce7a7_e9543ef199f041e19b45784dc836abeb~mv2.png" 
+                    alt="James Wynne English Logo" 
+                    class="h-14 sm:h-16 w-auto object-contain"
+                    onerror="this.onerror=null; this.src='https://placehold.co/220x64/f8fafc/1e293b?text=James+Wynne+English';"
+                >
+            </div>
+            <!-- Subtitle / Document Type -->
+            <div class="text-center sm:text-right">
+                <p class="text-xs font-semibold uppercase tracking-wider text-blue-600">IELTS Academic Simulation &amp; Strategy Pack</p>
+                <p class="text-sm font-medium text-slate-600">Round 1: Core Exam Mechanics, Traps &amp; Reusable Frameworks</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- STUDENT INFO & PRINT CONTROLS BAR                                   -->
+    <!-- =================================================================== -->
+    <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6 print-clean">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                <!-- Student Name -->
+                <div class="sm:col-span-5">
+                    <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Student Name
+                    </label>
+                    <input 
+                        type="text" 
+                        id="student-name" 
+                        name="student-name" 
+                        placeholder="Enter student full name"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    >
+                </div>
+
+                <!-- Student Email -->
+                <div class="sm:col-span-5">
+                    <label for="student-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                        Student Email
+                    </label>
+                    <input 
+                        type="email" 
+                        id="student-email" 
+                        name="student-email" 
+                        placeholder="Enter student email address"
+                        class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    >
+                </div>
+
+                <!-- Print Button (Hidden when printing) -->
+                <div class="sm:col-span-2 no-print">
+                    <button 
+                        type="button" 
+                        onclick="window.print()" 
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white text-sm font-medium rounded-lg shadow-sm transition-colors cursor-pointer"
+                        aria-label="Print this page"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span>Print</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                              -->
+    <!-- =================================================================== -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- OVERVIEW & HOW TO USE THIS PACK                                 -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-slate-100 pb-4 mb-4">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md mb-2">
+                    STUDY ROADMAP &amp; EXAM ARCHITECTURE
+                </span>
+                <h1 class="text-xl sm:text-2xl font-bold text-slate-900">
+                    IELTS Simulation Round 1: Diagnostic Practice &amp; Survival Toolkit
+                </h1>
+                <p class="text-sm text-slate-500 mt-1">
+                    Designed as a long-term reference manual and skill-building workbook across all four IELTS papers.
+                </p>
+            </div>
+            <div class="text-sm text-slate-700 space-y-2 leading-relaxed">
+                <p>
+                    Passing IELTS is not simply a test of general English; it is a test of <strong>exam technique, time management, and structural awareness</strong>. Every section below pairs concrete rules and examiner traps with targeted practice tasks. Treat the Writing idea banks and Speaking sentence frames as modular building blocks that you can customize with your own personal examples and vocabulary.
+                </p>
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 1: LISTENING                                             -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-blue-50 text-blue-700 rounded-md mb-2">
+                    PAPER 1: LISTENING (30 MINUTES + 10 MINUTES TRANSFER)
+                </span>
+                <h2 class="text-xl font-bold text-slate-900">
+                    Listening: Rules, Traps &amp; Section-by-Section Simulation
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    4 Parts (40 Questions) moving from everyday transactional dialogue to academic monologues.
+                </p>
+            </div>
+
+            <!-- Golden Rules & Tricks (Streamlined Italian) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="border border-slate-200 rounded-lg p-4 bg-slate-50/70 print-clean print-avoid-break">
+                    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-2 text-blue-800">Regole Base (Guida Rapida)</h3>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+                        <li><strong>Usa i 30 secondi per leggere avanti:</strong> Non ricontrollare le risposte vecchie. Leggi le domande successive e indovina cosa manca (un numero, un nome, un plurale?).</li>
+                        <li><strong>Rispetta il limite di parole:</strong> Se c'&egrave; scritto <em>"NO MORE THAN TWO WORDS"</em>, tre parole danno <strong>zero punti</strong>.</li>
+                        <li><strong>Scrivi in STAMPATELLO:</strong> Usa sempre le lettere maiuscole sul foglio risposte per evitare errori con nomi propri e mesi.</li>
+                        <li><strong>Ordine cronologico:</strong> Le risposte arrivano nell'audio nello stesso identico ordine delle domande.</li>
+                    </ul>
+                </div>
+
+                <div class="border border-slate-200 rounded-lg p-4 bg-amber-50/50 print-clean print-avoid-break">
+                    <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-2 text-amber-900">Trucchi &amp; Trappole dell'Esame</h3>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+                        <li><strong>Il cambio di idea (U-Turn):</strong> Spesso chi parla dice una cosa e subito si corregge (<em>"Tuesday... oh sorry, Thursday"</em>). Non fermarti alla prima parola che senti.</li>
+                        <li><strong>Scelta multipla (A, B, C):</strong> Sentirai parole di tutte e tre le opzioni. La risposta giusta &egrave; quasi sempre un <strong>sinonimo</strong>; le opzioni che ripetono le parole identiche dell'audio sono spesso trappole.</li>
+                        <li><strong>Suoni simili:</strong> Fai attenzione a <em>15 vs. 50</em>, allo zero letto <em>"oh"</em> e alle doppie nello spelling (<em>double-L</em>).</li>
+                        <li><strong>Parole guida nella Parte 4:</strong> Frasi come <em>"Turning now to..."</em> o <em>"Crucially..."</em> avvisano che sta arrivando la risposta successiva.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Listening Simulation Practice -->
+            <div class="border border-slate-200 rounded-lg p-4 sm:p-6 bg-white print-clean">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-base font-bold text-slate-900">Simulation Drill: Part 1 &amp; Part 4 Transcript Analysis</h3>
+                    <span class="text-xs font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">Questions 1-8</span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 mb-4">
+                    <strong>Instructions:</strong> Read the simulated audio transcript extracts below as if listening in real time. Complete the notes using <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer. Watch out for distractors and paraphrasing.
+                </p>
+
+                <!-- Extract A: Part 1 -->
+                <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200 text-xs sm:text-sm text-slate-700 mb-4 space-y-2 print-clean">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><p class="font-semibold text-slate-900">Extract A (Part 1: Community Sports Centre Membership Enquiry)</p><button type="button" data-tts-btn onclick="toggleTTS(this, 'r1-listen-a')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 rounded-md shadow-xs transition-colors cursor-pointer" aria-label="Listen audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg><span>Listen</span></button></div><div id="r1-listen-a" class="space-y-2">
+                    <p><strong>Receptionist:</strong> Good morning, Riverside Sports Complex. How can I help?</p>
+                    <p><strong>Caller:</strong> Hi, I'd like to register for the evening swimming pass. My surname is <em>Kowalski</em>, that's K-O-W-A-L-S-K-I, first name <em>Elena</em>. I live at 42... actually, I just moved last week, so put down <strong>118</strong> Meadowbrook Lane, postcode <strong>CB4 9RT</strong>.</p>
+                    <p><strong>Receptionist:</strong> Got it. Our off-peak pass is &pound;35 a month, while the full evening pass is &pound;48, though there is a one-off registration fee of &pound;12 unless you join before Friday. Since today is Wednesday, that fee is waived. Which start date suits you?</p>
+                    <p><strong>Caller:</strong> Let's start on the <strong>1st of October</strong> rather than this Monday, as I'm away for work.</p>
+                </div></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-sm">
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">1. Street Address: ______ Meadowbrook Lane</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">2. Postcode:</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">3. Total payable today: &pound; ______</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">4. Membership start date:</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                </div>
+
+                <!-- Extract B: Part 4 -->
+                <div class="p-3.5 bg-slate-50 rounded-lg border border-slate-200 text-xs sm:text-sm text-slate-700 mb-4 space-y-2 print-clean">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1"><p class="font-semibold text-slate-900">Extract B (Part 4: Academic Lecture on Urban Microclimates)</p><button type="button" data-tts-btn onclick="toggleTTS(this, 'r1-listen-b')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 rounded-md shadow-xs transition-colors cursor-pointer" aria-label="Listen audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg><span>Listen</span></button></div><div id="r1-listen-b" class="space-y-2">
+                    <p><strong>Lecturer:</strong> While many assume that city centres are warmer solely due to vehicle exhaust, research from the 1990s proved that the primary driver of the <em>urban heat island</em> effect is actually <strong>heat absorption</strong> by dark asphalt and concrete surfaces. During daylight hours, these materials store solar radiation, releasing it slowly after sunset. Interestingly, introducing rooftop gardens does more than reduce indoor cooling costs; it also increases local <strong>humidity</strong> through plant transpiration, which stabilizes nighttime temperatures. However, planners must avoid planting dense tree canopies in narrow streets, as this can trap <strong>air pollution</strong> at pedestrian level.</p>
+                </div></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">5. Main cause of urban heat islands: ______ by building materials</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">6. Rooftop plants raise neighborhood ______</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">7. Dense trees in narrow streets can prevent ______ from escaping</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                    <div class="p-3 border border-slate-200 rounded-lg print-avoid-break">
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">8. Distractor Check: Why was vehicle exhaust mentioned?</label>
+                        <input type="text" placeholder="Your answer" class="w-full px-2.5 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded">
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 2: READING (PARTS 1, 2 & 3)                              -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 rounded-md mb-2">
+                    PAPER 2: ACADEMIC READING (60 MINUTES / NO EXTRA TRANSFER TIME)
+                </span>
+                <h2 class="text-xl font-bold text-slate-900">
+                    Reading Parts 1, 2 &amp; 3: Strategy Blueprint &amp; Simulation
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    3 Passages (40 Questions total). Strict Pacing Rule: <strong>15 mins (Part 1) + 20 mins (Part 2) + 25 mins (Part 3)</strong>.
+                </p>
+            </div>
+
+            <!-- Part-by-Part Rules (Streamlined Italian) -->
+            <div class="space-y-3 mb-6">
+                <!-- Part 1 -->
+                <div class="border border-slate-200 rounded-lg p-3.5 print-clean print-avoid-break">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        Reading Parte 1 (Testo Fattuale - Tempo: 15 Minuti)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong>Regola d'oro:</strong> Non leggere mai tutto il testo dall'inizio. Leggi prima le domande, cerchia le <strong>parole chiave</strong> (date, nomi, numeri), trova il punto nel testo e leggi solo 2 righe prima e dopo.
+                        <br><strong>True / False / Not Given:</strong> <strong>TRUE</strong> = dice la stessa cosa con altre parole; <strong>FALSE</strong> = dice l'opposto; <strong>NOT GIVEN</strong> = quell'informazione o paragone non c'&egrave; proprio nel testo.
+                    </p>
+                </div>
+
+                <!-- Part 2 -->
+                <div class="border border-slate-200 rounded-lg p-3.5 print-clean print-avoid-break">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                        Reading Parte 2 (Testo Semi-Accademico - Tempo: 20 Minuti)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong>Trucco pratico:</strong> Per capire l'idea principale di un paragrafo senza perdere tempo negli esempi, leggi solo le <strong>prime due frasi e l'ultima frase</strong>. Se devi completare delle frasi, controlla che la parola scelta abbia senso grammaticale e non superi il limite di parole indicato.
+                    </p>
+                </div>
+
+                <!-- Part 3 -->
+                <div class="border border-slate-200 rounded-lg p-3.5 print-clean print-avoid-break">
+                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2 mb-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>
+                        Reading Parte 3 (Testo Complesso / Opinioni - Tempo: 25 Minuti)
+                    </h3>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <strong>Trucco pratico:</strong> Fai attenzione alle parole di contrasto (<em>however, nevertheless, whereas</em>) che cambiano l'opinione dell'autore. Nelle domande <em>Yes / No / Not Given</em>, diffida delle parole assolute nella domanda (<em>all, never, completely</em>): se il testo usa toni prudenti (<em>some, often, partially</em>), la risposta &egrave; quasi sempre <strong>NO</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Simulated Reading Passage & Questions (Covering Parts 1, 2, 3 Question Types) -->
+            <div class="border border-slate-200 rounded-lg p-4 sm:p-6 bg-slate-50/60 print-clean">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h3 class="text-base font-bold text-slate-900">Simulation Passage: The Rise and Limits of Vertical Farming</h3><button type="button" data-tts-btn onclick="toggleTTS(this, 'r1-reading-passage')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 rounded-md shadow-xs transition-colors cursor-pointer" aria-label="Listen audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg><span>Listen</span></button></div>
+                <div id="r1-reading-passage" class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed bg-white p-4 rounded-lg border border-slate-200 mb-5 print-clean">
+                    <p><strong>Paragraph A (Part 1 Focus - Factual):</strong> Vertical farming, the practice of cultivating crops in vertically stacked layers inside controlled indoor environments, emerged commercially in the early 2010s. Unlike traditional agriculture, which relies on seasonal weather and extensive acreage, indoor farms utilize hydroponic or aeroponic nutrient solutions alongside LED lighting calibrated to specific photosynthetic wavelengths. Advocates note that leafy greens grown in such facilities require up to 95 percent less water than field-grown equivalents because moisture is recaptured through dehumidification systems.</p>
+                    <p><strong>Paragraph B (Part 2 Focus - Operational Challenges):</strong> Despite impressive water efficiency, economic viability remains a major hurdle for large-scale vertical operations. Artificial illumination consumes substantial electricity, making energy expenses the single largest operational cost. Consequently, most profitable facilities restrict production to high-margin, fast-growing crops such as basil, lettuce, and microgreens. Staple calorie crops like wheat or maize remain financially unfeasible indoors due to their extended growth cycles and high light requirements.</p>
+                    <p><strong>Paragraph C (Part 3 Focus - Writer's Stance):</strong> Some commentators boldly predict that vertical agriculture will entirely replace rural farming within three decades. Such claims, however, overlook both the thermodynamic reality of energy conversion and the irreplaceable ecological functions of healthy soil. While indoor farms offer an invaluable buffer against urban supply-chain disruptions and extreme droughts, they should be viewed as a targeted supplement to conventional farming rather than a wholesale substitute.</p>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                    <!-- Q1-3: T/F/NG (Part 1 Style) -->
+                    <div class="p-3.5 bg-white border border-slate-200 rounded-lg print-avoid-break">
+                        <p class="font-semibold text-slate-900 mb-2">Part 1 Drill: Write TRUE, FALSE, or NOT GIVEN</p>
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span>1. Vertical farms recycle water using dehumidifiers.</span>
+                                <input type="text" placeholder="TRUE / FALSE / NOT GIVEN" class="sm:w-48 px-2.5 py-1 bg-slate-50 border border-slate-300 rounded text-xs">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span>2. Hydroponic systems produce healthier vegetables than soil farming.</span>
+                                <input type="text" placeholder="TRUE / FALSE / NOT GIVEN" class="sm:w-48 px-2.5 py-1 bg-slate-50 border border-slate-300 rounded text-xs">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3-4: Matching / Sentence Completion (Part 2 Style) -->
+                    <div class="p-3.5 bg-white border border-slate-200 rounded-lg print-avoid-break">
+                        <p class="font-semibold text-slate-900 mb-2">Part 2 Drill: Complete with ONE WORD ONLY from Paragraph B</p>
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <div>
+                                <label class="block text-slate-700 mb-1">3. The biggest ongoing expense in vertical farms is __________.</label>
+                                <input type="text" placeholder="One word from Paragraph B" class="w-full sm:w-64 px-2.5 py-1 bg-slate-50 border border-slate-300 rounded text-xs">
+                            </div>
+                            <div>
+                                <label class="block text-slate-700 mb-1">4. Crops like wheat are unsuitable because their __________ cycles are too long.</label>
+                                <input type="text" placeholder="One word from Paragraph B" class="w-full sm:w-64 px-2.5 py-1 bg-slate-50 border border-slate-300 rounded text-xs">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5-6: Y/N/NG (Part 3 Style) -->
+                    <div class="p-3.5 bg-white border border-slate-200 rounded-lg print-avoid-break">
+                        <p class="font-semibold text-slate-900 mb-2">Part 3 Drill: Do these statements agree with the writer's claims? (YES / NO / NOT GIVEN)</p>
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span>5. Vertical farming will completely eliminate traditional agriculture within 30 years.</span>
+                                <input type="text" placeholder="YES / NO / NOT GIVEN" class="sm:w-48 px-2.5 py-1 bg-slate-50 border border-slate-300 rounded text-xs">
+                            </div>
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span>6. Indoor farms can help cities cope with sudden food supply interruptions.</span>
+                                <input type="text" placeholder="YES / NO / NOT GIVEN" class="sm:w-48 px-2.5 py-1 bg-slate-50 border border-slate-300 rounded text-xs">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 3: WRITING (TASK 1 & TASK 2 + UNIVERSAL IDEA BANK)       -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-purple-50 text-purple-700 rounded-md mb-2">
+                    PAPER 3: ACADEMIC WRITING (60 MINUTES TOTAL)
+                </span>
+                <h2 class="text-xl font-bold text-slate-900">
+                    Writing: Structural Blueprints &amp; Universal Idea Bank
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    Task 1 (20 mins, min. 150 words, 33% of score) + Task 2 (40 mins, min. 250 words, 67% of score).
+                </p>
+            </div>
+
+            <!-- Rules for Task 1 & Task 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div class="border border-slate-200 rounded-lg p-4 print-clean print-avoid-break">
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">Task 1 Rules (Charts, Graphs, Maps, Processes)</h3>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+                        <li><strong>4-Paragraph Formula:</strong> (1) Paraphrase the prompt; (2) <strong>Overview</strong> (the 2 most obvious big trends, NO numbers here); (3) Key Details Group A; (4) Key Details Group B.</li>
+                        <li><strong>No Overview = Band 5 Cap:</strong> Without a clear overview starting with <em>"Overall, it is clear that..."</em>, Task Achievement cannot exceed Band 5.</li>
+                        <li><strong>Never Give Opinions:</strong> Do not explain <em>why</em> a figure rose or fell unless the chart explicitly states it. Report only visible data.</li>
+                        <li><strong>Group Data:</strong> Never list every single year mechanically. Group highest vs. lowest or rising vs. falling trends.</li>
+                    </ul>
+                </div>
+
+                <div class="border border-slate-200 rounded-lg p-4 print-clean print-avoid-break">
+                    <h3 class="text-sm font-bold text-slate-900 mb-2">Task 2 Rules (Discursive Essay)</h3>
+                    <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 list-disc pl-4">
+                        <li><strong>4-Paragraph Formula:</strong> (1) Intro (Paraphrase + Clear Thesis); (2) Body 1 (Main Idea 1 + Explanation + Specific Example); (3) Body 2 (Main Idea 2 + Explanation + Specific Example); (4) Conclusion (Restate thesis + summarize main points).</li>
+                        <li><strong>Answer Every Part:</strong> If a prompt asks <em>"Discuss both views and give your own opinion"</em>, missing your own opinion drops your score heavily.</li>
+                        <li><strong>PEEL Paragraph Method:</strong> <strong>P</strong>oint (topic sentence) &rarr; <strong>E</strong>xplain (why/how) &rarr; <strong>E</strong>xample (concrete instance) &rarr; <strong>L</strong>ink back to the question.</li>
+                        <li><strong>Formal Register:</strong> Avoid contractions (<em>don't, isn't</em>), rhetorical questions, and emotional slang.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Universal Idea Bank (Modular / Expandable by Student) -->
+            <div class="border border-slate-200 rounded-lg p-4 sm:p-5 bg-purple-50/30 mb-6 print-clean">
+                <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-2 text-purple-900">
+                    Universal Task 2 Idea Bank (Modular Arguments You Can Adapt &amp; Expand)
+                </h3>
+                <p class="text-xs text-slate-600 mb-3">
+                    Almost 80% of IELTS essays fall into recurring themes. Memorize these core cause-and-effect chains and add your own concrete examples in the spaces provided:
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                    <div class="p-3 bg-white rounded border border-slate-200 print-avoid-break">
+                        <p class="font-bold text-slate-900">1. Technology &amp; Remote Work / Education</p>
+                        <p class="text-slate-600 mt-1"><strong>Pro:</strong> Eliminates geographical barriers, lowers commuting emissions, and increases schedule autonomy.</p>
+                        <p class="text-slate-600 mt-1"><strong>Con:</strong> Erodes face-to-face social cohesion, blurs work-life boundaries, and widens the digital divide.</p>
+                        <p class="text-purple-700 font-medium mt-1.5">+ Add your example: _______________________</p>
+                    </div>
+                    <div class="p-3 bg-white rounded border border-slate-200 print-avoid-break">
+                        <p class="font-bold text-slate-900">2. Environment &amp; Government Policy</p>
+                        <p class="text-slate-600 mt-1"><strong>Individual Action:</strong> Raises public awareness and shifts consumer demand toward sustainable goods.</p>
+                        <p class="text-slate-600 mt-1"><strong>State Regulation:</strong> Only legislation, carbon taxes, and green infrastructure subsidies can force large corporations to decarbonize.</p>
+                        <p class="text-purple-700 font-medium mt-1.5">+ Add your example: _______________________</p>
+                    </div>
+                    <div class="p-3 bg-white rounded border border-slate-200 print-avoid-break">
+                        <p class="font-bold text-slate-900">3. Urbanization &amp; Public Spending</p>
+                        <p class="text-slate-600 mt-1"><strong>Economic Growth:</strong> High population density drives innovation, specialized healthcare, and cultural hubs.</p>
+                        <p class="text-slate-600 mt-1"><strong>Strain:</strong> Overburdens public transit, inflates housing costs, and increases air/noise pollution.</p>
+                        <p class="text-purple-700 font-medium mt-1.5">+ Add your example: _______________________</p>
+                    </div>
+                    <div class="p-3 bg-white rounded border border-slate-200 print-avoid-break">
+                        <p class="font-bold text-slate-900">4. Health, Lifestyle &amp; Taxation</p>
+                        <p class="text-slate-600 mt-1"><strong>Preventive Measures:</strong> Subsidizing sports facilities and taxing ultra-processed foods reduces long-term strain on public hospitals.</p>
+                        <p class="text-slate-600 mt-1"><strong>Counter-view:</strong> Education campaigns preserve personal freedom better than punitive taxes on low-income households.</p>
+                        <p class="text-purple-700 font-medium mt-1.5">+ Add your example: _______________________</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Writing Simulation Prompt -->
+            <div class="border border-slate-200 rounded-lg p-4 sm:p-5 bg-white print-clean print-avoid-break">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h3 class="text-base font-bold text-slate-900">Simulation Prompt (Task 2 Practice)</h3><button type="button" data-tts-btn onclick="toggleTTS(this, 'r1-writing-prompt')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 rounded-md shadow-xs transition-colors cursor-pointer" aria-label="Listen audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg><span>Listen</span></button></div>
+                <div id="r1-writing-prompt" class="p-3.5 bg-slate-50 border-l-4 border-purple-600 rounded text-xs sm:text-sm text-slate-800 mb-3 print-clean">
+                    <p><strong>Prompt:</strong> <em>In many countries, governments spend substantial sums of money on public art and cultural institutions, while others argue that these funds should be redirected entirely to healthcare and public transport. Discuss both views and give your own opinion.</em></p>
+                </div>
+                <label for="writing-r1" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">
+                    Draft Your Introduction + One Body Paragraph (Target: 130-160 words using PEEL)
+                </label>
+                <textarea 
+                    id="writing-r1" 
+                    rows="6" 
+                    placeholder="Start with a paraphrase of the topic, state your clear thesis, and develop one body paragraph using Point -> Explain -> Example -> Link..."
+                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 transition-colors"
+                ></textarea>
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- MODULE 4: SPEAKING (INSTRUCTIONS IN ITALIAN + ENGLISH FRAMES)   -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+            <div class="border-b border-slate-100 pb-4 mb-6">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-md mb-2">
+                    PAPER 4: SPEAKING (11-14 MINUTES) - GUIDA IN ITALIANO + STRUTTURE INGLESI
+                </span>
+                <h2 class="text-xl font-bold text-slate-900">
+                    Speaking: Istruzioni Pratiche e Strutture Grammaticali Riutilizzabili
+                </h2>
+                <p class="text-sm text-slate-500 mt-1">
+                    Usa queste strutture come "binari" grammaticali sicuri: la forma della frase &egrave; gi&agrave; corretta, devi solo inserire i tuoi contenuti.
+                </p>
+            </div>
+
+            <!-- Italian Instructions -->
+            <div class="p-4 bg-emerald-50/60 border border-emerald-200 rounded-lg text-xs sm:text-sm text-slate-800 space-y-2 mb-6 print-clean print-avoid-break">
+                <p class="font-bold text-emerald-950">Regole Fondamentali per l'Esame Orale (Istruzioni in Italiano):</p>
+                <ul class="list-disc pl-5 space-y-1.5">
+                    <li><strong>Non rispondere mai solo "Yes" o "No":</strong> Nella Parte 1, usa sempre la regola <em>Risposta Diretta + Motivo + Esempio</em> (3-4 frasi in totale).</li>
+                    <li><strong>L'esaminatore valuta la lingua, non le tue idee:</strong> Non importa se inventi un esempio o un'opinione, purch&eacute; la struttura della frase sia fluida e grammaticalmente corretta.</li>
+                    <li><strong>Guadagna tempo in modo naturale:</strong> Se una domanda &egrave; difficile (soprattutto nella Parte 3), non restare in silenzio e non dire <em>"I don't know"</em>. Usa una frase ponte per prendere 3 secondi di tempo mentre pensi.</li>
+                    <li><strong>Varia i tempi verbali:</strong> Nella Parte 2 (il monologo di 2 minuti), racconta al passato (<em>Past Simple / Used to</em>), descrivi la situazione attuale al presente e chiudi con una riflessione al futuro o al condizionale (<em>Would / If</em>).</li>
+                </ul>
+            </div>
+
+            <!-- Generic English Sentence Frames -->
+            <div class="space-y-4">
+                <!-- Part 1 Frames -->
+                <div class="border border-slate-200 rounded-lg p-4 print-clean print-avoid-break">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h3 class="text-sm font-bold text-slate-900">Parte 1 (Domande Personali: Lavoro, Studio, Abitudini, Tempo Libero)</h3><button type="button" data-tts-btn onclick="toggleTTS(this, 'r1-speak-1')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 rounded-md shadow-xs transition-colors cursor-pointer" aria-label="Listen audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg><span>Listen</span></button></div>
+                    <p class="text-xs text-slate-500 mb-2">Completa le parti tra parentesi quadre con le tue informazioni:</p>
+                    <div id="r1-speak-1" data-tts-mode="english-only" class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded border border-slate-200 print-clean">
+                        <p><strong>Esprimere una preferenza + motivo:</strong><br>
+                        <em>"To be honest, I tend to prefer <strong>[X]</strong> rather than <strong>[Y]</strong>, mainly because it allows me to <strong>[verb + detail]</strong>."</em></p>
+                        <p><strong>Parlare di abitudini e frequenza:</strong><br>
+                        <em>"Whenever I have some spare time, I usually make a point of <strong>[verb-ing]</strong>, as I find it a great way to unwind after a busy week."</em></p>
+                        <p><strong>Confrontare passato e presente:</strong><br>
+                        <em>"In the past, I used to <strong>[base verb]</strong> quite regularly, whereas nowadays I'm much more into <strong>[noun / verb-ing]</strong>."</em></p>
+                    </div>
+                </div>
+
+                <!-- Part 2 Frames -->
+                <div class="border border-slate-200 rounded-lg p-4 print-clean print-avoid-break">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h3 class="text-sm font-bold text-slate-900">Parte 2 (Monologo di 2 Minuti - Cue Card)</h3><button type="button" data-tts-btn onclick="toggleTTS(this, 'r1-speak-2')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 rounded-md shadow-xs transition-colors cursor-pointer" aria-label="Listen audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg><span>Listen</span></button></div>
+                    <p class="text-xs text-slate-500 mb-2">Usa questi quattro passaggi per coprire tutti i 2 minuti senza bloccarti:</p>
+                    <div id="r1-speak-2" data-tts-mode="english-only" class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded border border-slate-200 print-clean">
+                        <p><strong>1. Apertura:</strong> <em>"I'd like to talk about <strong>[topic/person/event]</strong>, which has had a genuinely positive impact on my life."</em></p>
+                        <p><strong>2. Contesto (Quando e Dove):</strong> <em>"If I remember correctly, this took place around <strong>[time]</strong> when I was living/working in <strong>[place]</strong>."</em></p>
+                        <p><strong>3. Sviluppo / Dettagli:</strong> <em>"What stood out the most for me was the fact that <strong>[subject + verb]</strong>, which was completely unexpected at the time."</em></p>
+                        <p><strong>4. Conclusione / Riflessione finale:</strong> <em>"Looking back, I feel that experience taught me a great deal, and I would definitely recommend it to anyone interested in <strong>[topic]</strong>."</em></p>
+                    </div>
+                </div>
+
+                <!-- Part 3 Frames -->
+                <div class="border border-slate-200 rounded-lg p-4 print-clean print-avoid-break">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2"><h3 class="text-sm font-bold text-slate-900">Parte 3 (Discussione Astratta e Opinioni Generali)</h3><button type="button" data-tts-btn onclick="toggleTTS(this, 'r1-speak-3')" class="no-print inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white border border-blue-600 rounded-md shadow-xs transition-colors cursor-pointer" aria-label="Listen audio"><svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg><span>Listen</span></button></div>
+                    <p class="text-xs text-slate-500 mb-2">Strutture per prendere tempo, generalizzare e mostrare due punti di vista:</p>
+                    <div id="r1-speak-3" data-tts-mode="english-only" class="space-y-2 text-xs sm:text-sm text-slate-700 bg-slate-50 p-3 rounded border border-slate-200 print-clean">
+                        <p><strong>Prendere tempo in modo elegante:</strong><br>
+                        <em>"That's an interesting question, and not something I've given much thought to, though I suppose..."</em></p>
+                        <p><strong>Presentare due lati di un problema (Band 7+ structure):</strong><br>
+                        <em>"On the one hand, it's undeniable that <strong>[argument A]</strong>. On the other hand, we also have to take into account <strong>[argument B]</strong>."</em></p>
+                        <p><strong>Fare previsioni sul futuro:</strong><br>
+                        <em>"In the foreseeable future, I think it's quite likely that <strong>[subject]</strong> will become increasingly common, particularly among younger generations."</em></p>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- =============================================================== -->
+        <!-- ANSWER KEY & SELF-STUDY NOTES                                   -->
+        <!-- =============================================================== -->
+        <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean print-avoid-break">
+            <div class="border-b border-slate-100 pb-3 mb-4">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-slate-100 text-slate-700 rounded-md mb-2">
+                    SELF-CORRECTION &amp; REFERENCE KEY
+                </span>
+                <h2 class="text-lg font-bold text-slate-900">
+                    Round 1 Answer Key &amp; Personal Vocabulary Log
+                </h2>
+            </div>
+
+            <details class="mb-5 group border border-slate-200 rounded-lg p-3.5 bg-slate-50 print-clean" open>
+                <summary class="text-sm font-semibold text-slate-900 cursor-pointer select-none">
+                    Click to Show / Hide Round 1 Answer Key (Visible automatically when printed)
+                </summary>
+                <div class="mt-3 pt-3 border-t border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2">
+                    <p><strong>Listening Drill:</strong> 1. <code>118</code> (42 was corrected) | 2. <code>CB4 9RT</code> | 3. <code>48</code> (the &pound;12 fee is waived before Friday; caller wants evening pass) | 4. <code>1st October</code> / <code>October 1st</code> | 5. <code>heat absorption</code> | 6. <code>humidity</code> | 7. <code>air pollution</code> | 8. <code>Distractor: mentioned as a common false assumption, not the main cause.</code></p>
+                    <p><strong>Reading Drill:</strong> 1. <code>TRUE</code> (moisture is recaptured through dehumidification) | 2. <code>NOT GIVEN</code> (no nutritional/health comparison is made) | 3. <code>electricity</code> / <code>energy</code> (from Para B: "energy expenses the single largest operational cost" / "consumes substantial electricity") | 4. <code>growth</code> | 5. <code>NO</code> (writer says such claims overlook reality and it is a supplement, not a wholesale substitute) | 6. <code>YES</code> ("invaluable buffer against urban supply-chain disruptions").</p>
+                </div>
+            </details>
+
+            <div>
+                <label for="student-notes-r1" class="block text-sm font-medium text-slate-700 mb-2">
+                    My Custom Additions (Write your personal examples for Writing Task 2 &amp; Speaking Part 2 here)
+                </label>
+                <textarea 
+                    id="student-notes-r1" 
+                    name="student-notes-r1" 
+                    rows="4" 
+                    placeholder="Record useful collocations, personal examples, and areas to review before Round 2..."
+                    class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                ></textarea>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- ALWAYS-VISIBLE STICKY FOOTER SECTION                                -->
+    <!-- =================================================================== -->
+    <footer class="sticky bottom-0 z-10 bg-white/95 backdrop-blur-sm border-t border-slate-200 shadow-[0_-2px_10px_rgba(0,0,0,0.03)] mt-auto print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            
+            <!-- Copyright -->
+            <p class="text-slate-400">&copy; James Wynne English. All rights reserved.</p>
+
+            <!-- Contact Links -->
+            <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+                <!-- Email -->
+                <a href="mailto:jvenglish@outlook.it" class="hover:text-slate-800 transition-colors">
+                    email
+                </a>
+
+                <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+
+                <!-- Website -->
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-800 transition-colors">
+                    website
+                </a>
+
+                <span class="text-slate-300 select-none" aria-hidden="true">|</span>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-slate-800 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="w-3.5 h-3.5 fill-current text-emerald-600 print:text-black" aria-hidden="true">
+                        <path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+                    </svg>
+                    <span>whatsapp</span>
+                </a>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            let activeBtn = null;
+
+            function resetButton(btn) {
+                if (!btn) return;
+                btn.dataset.playing = "false";
+                btn.innerHTML = btn.dataset.defaultHtml;
+                btn.classList.remove("bg-red-600", "hover:bg-red-700", "text-white", "border-red-600");
+                btn.classList.add("bg-blue-600", "hover:bg-blue-700", "text-white", "border-blue-600");
+            }
+
+            window.toggleTTS = function(btn, targetId) {
+                if (!('speechSynthesis' in window)) {
+                    alert('Text-to-speech is not supported in this browser.');
+                    return;
+                }
+
+                const wasPlaying = btn.dataset.playing === "true";
+                window.speechSynthesis.cancel();
+
+                if (activeBtn) {
+                    resetButton(activeBtn);
+                    activeBtn = null;
+                }
+
+                if (wasPlaying) {
+                    return;
+                }
+
+                const targetEl = document.getElementById(targetId);
+                if (!targetEl) return;
+
+                let text = "";
+                const englishEm = targetEl.querySelectorAll('em');
+                if (targetEl.dataset.ttsMode === "english-only" && englishEm.length > 0) {
+                    text = Array.from(englishEm).map(el => el.innerText || el.textContent).join(" ... ");
+                } else {
+                    text = targetEl.innerText || targetEl.textContent || "";
+                }
+
+                text = text
+                    .replace(/Extract [AB] \([^)]+\)/g, '')
+                    .replace(/Paragraph [ABC] \([^)]+\):/g, '')
+                    .replace(/Section [123]:/g, '')
+                    .replace(/Prompt:/g, '')
+                    .replace(/\[(.*?)\]/g, '$1')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-GB';
+                utterance.rate = 0.94;
+
+                const voices = window.speechSynthesis.getVoices();
+                const preferredVoice =
+                    voices.find(v => v.lang === 'en-GB' && v.name.includes('Google')) ||
+                    voices.find(v => v.lang === 'en-GB') ||
+                    voices.find(v => v.lang.startsWith('en'));
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+
+                btn.dataset.playing = "true";
+                activeBtn = btn;
+                btn.classList.remove("bg-blue-600", "hover:bg-blue-700", "border-blue-600");
+                btn.classList.add("bg-red-600", "hover:bg-red-700", "border-red-600");
+                btn.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <rect x="6" y="6" width="12" height="12" rx="1.5"/>
+                    </svg>
+                    <span>Stop</span>
+                `;
+
+                utterance.onend = function() {
+                    resetButton(btn);
+                    if (activeBtn === btn) activeBtn = null;
+                };
+
+                utterance.onerror = function() {
+                    resetButton(btn);
+                    if (activeBtn === btn) activeBtn = null;
+                };
+
+                window.speechSynthesis.speak(utterance);
+            };
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+                window.speechSynthesis.onvoiceschanged = function() {
+                    window.speechSynthesis.getVoices();
+                };
+            }
+
+            window.addEventListener('beforeunload', function() {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                }
+            });
+
+            document.addEventListener('DOMContentLoaded', function() {
+                document.querySelectorAll('[data-tts-btn]').forEach(function(btn) {
+                    btn.dataset.defaultHtml = btn.innerHTML;
+                    btn.dataset.playing = "false";
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

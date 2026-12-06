@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>James Wynne English — IELTS Simulation Test (Version 2)</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-gold': '#d4af37',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        /* Dedicated Print Stylesheet */
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: A4;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10.5pt;
+                line-height: 1.45;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            .print-clean {
+                box-shadow: none !important;
+                background-color: #ffffff !important;
+                border-color: #d1d5db !important;
+            }
+
+            input[type="text"],
+            input[type="email"],
+            textarea,
+            select {
+                border: none !important;
+                border-bottom: 1px solid #9ca3af !important;
+                border-radius: 0 !important;
+                background-color: transparent !important;
+                padding-left: 0 !important;
+                padding-right: 0 !important;
+                box-shadow: none !important;
+                color: #000000 !important;
+            }
+
+            textarea {
+                border: 1px solid #d1d5db !important;
+                border-radius: 4px !important;
+                padding: 6px !important;
+            }
+
+            .print-avoid-break {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            a {
+                text-decoration: none !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B2/C1">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="IELTS Prep">
+    <meta name="lesson-topic" content="IELTS Academic Timed Simulation Test — Version 2">
+    <meta name="description" content="Timed (2h 40m) IELTS Academic full simulation test (Version 2) covering Listening, Reading Passages 1–3, and Writing Tasks 1–2.">
+    <meta name="keywords" content="IELTS Academic, Simulation Test 2, 2h 40m timer, listening TTS, reading passages, writing tasks">
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased">
+
+    <!-- =================================================================== -->
+    <!-- HEADER SECTION                                                      -->
+    <!-- =================================================================== -->
+    <header class="bg-white border-b border-slate-200 print-clean">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <!-- Teacher Logo -->
+            <div class="flex items-center justify-center">
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" title="James Wynne English">
+                    <img 
+                        src="https://static.wixstatic.com/media/6ce7a7_e9543ef199f041e19b45784dc836abeb~mv2.png" 
+                        alt="James Wynne English Logo" 
+                        class="h-14 sm:h-16 w-auto object-contain"
+                        onerror="this.onerror=null; this.src='https://placehold.co/220x64/f8fafc/1e293b?text=James+Wynne+English';"
+                    >
+                </a>
+            </div>
+            <!-- Subtitle -->
+            <div class="text-center sm:text-right">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">English Language Learning</p>
+                <p class="text-sm font-medium text-slate-600">IELTS Academic Simulation Test — Version 2</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- STUDENT INFO, TIMER & PRINT CONTROLS BAR                            -->
+    <!-- =================================================================== -->
+    <section class="max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 mt-6 sticky top-2 z-30">
+        <div class="bg-white/95 backdrop-blur-sm rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 print-clean space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                <div class="sm:col-span-5">
+                    <label for="student-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Student Name</label>
+                    <input type="text" id="student-name" name="student-name" placeholder="Enter your full name" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="sm:col-span-5">
+                    <label for="student-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1.5">Student Email</label>
+                    <input type="email" id="student-email" name="student-email" placeholder="Enter your email address" class="w-full px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div class="sm:col-span-2 no-print">
+                    <button type="button" onclick="window.print()" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium rounded-lg shadow-sm cursor-pointer transition">
+                        <span>Print</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Optional Exam Timer Bar (2h 40m = 160 minutes) -->
+            <div class="border-t border-slate-100 pt-3 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-3">
+                    <button type="button" id="timer-toggle-btn" onclick="toggleTimerVisibility()" class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition cursor-pointer">
+                        <span id="timer-toggle-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        <span id="timer-toggle-label">Timer: Off</span>
+                    </button>
+                    <span class="text-xs text-slate-400 hidden sm:inline">Standard IELTS Simulation Duration (2h 40m)</span>
+                </div>
+
+                <div id="timer-controls-panel" class="hidden flex items-center gap-2 sm:gap-3">
+                    <div id="timer-display" class="font-mono text-base sm:text-lg font-bold px-3 py-1 rounded-lg bg-slate-900 text-white tracking-wider">
+                        02:40:00
+                    </div>
+                    <button type="button" id="timer-start-btn" onclick="startPauseTimer()" class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition cursor-pointer">
+                        Start
+                    </button>
+                    <button type="button" onclick="resetTimer()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg transition cursor-pointer">
+                        Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT CONTAINER                                              -->
+    <!-- =================================================================== -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-8">
+        <section class="space-y-6">
+            <div class="bg-slate-900 text-white rounded-xl p-6 shadow-sm print-clean">
+                <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-blue-500/20 text-blue-200 rounded-md mb-2 uppercase tracking-wider">Full IELTS Academic Simulation</span>
+                <h1 class="text-2xl sm:text-3xl font-bold">Simulation Test 2</h1>
+                <p class="text-sm text-slate-300 mt-1">Listening, Academic Reading (Passages 1–3), and Academic Writing (Tasks 1 &amp; 2)</p>
+            </div>
+
+            <!-- LISTENING SECTION -->
+            <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean">
+                <div class="border-b border-slate-100 pb-4 mb-5">
+                    <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-indigo-50 text-indigo-700 rounded-md mb-2">Section 1: Listening</span>
+                    <h2 class="text-xl font-bold text-slate-900">IELTS Listening Simulation</h2>
+                    <p class="text-sm text-slate-500 mt-1">Click <strong>Listen (TTS)</strong> to hear the audio lecture. Answer the questions below as you listen.</p>
+                    <div class="flex flex-wrap items-center gap-2 no-print my-3">
+                        <button type="button" id="t2-l-btn" onclick="toggleTTS('t2-l-text', 't2-l-btn')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                        <button type="button" id="t2-t-btn" onclick="toggleTranscript('t2-l-text', 't2-t-btn')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg cursor-pointer">Show Transcript</button>
+                    </div>
+                </div>
+                <div id="t2-l-text" class="hidden bg-slate-50 border border-slate-200 rounded-lg p-4 mb-6 text-sm text-slate-700 space-y-3 leading-relaxed">
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Audio Transcript</p>
+                    <p><strong>Part 1: Urban Acoustic Ecology and Noise Pollution.</strong> Good afternoon, architecture and environmental science students. Today we are examining a frequently overlooked dimension of urban sustainability: acoustic ecology, or the study of how soundscapes shape both human well-being and urban wildlife. While municipalities rigorously monitor airborne particulate matter and water quality, chronic environmental noise remains one of the most pervasive pollutants in modern cities. According to the World Health Organization, prolonged exposure to traffic, rail, and industrial noise above fifty-five decibels triggers sustained cortisol release, sleep fragmentation, hypertension, and impaired cognitive development in school-aged children.</p>
+                    <p><strong>Part 2: Architectural Soundscaping and Acoustic Materials.</strong> Historically, urban planners addressed noise exclusively through defensive barriers—such as erecting concrete sound walls along motorways. Modern acoustic engineering, however, takes a far more holistic approach known as soundscaping. Rather than merely blocking unwanted decibels, designers actively curate positive acoustic environments. For instance, porous asphalt road surfaces reduce tire-pavement friction noise by up to four decibels, while vegetated green roofs and vertical living walls absorb high-frequency reflections between glass-and-steel skyscrapers. Incorporating moving water features—such as cascading fountains in public plazas—introduces natural broadband sound that psychoacoustically masks distant traffic hum, lowering perceived stress levels among pedestrians.</p>
+                    <p><strong>Part 3: Bioacoustics and Avian Adaptation in Megacities.</strong> Urban noise also exerts profound evolutionary pressure on wildlife, particularly songbirds that rely on vocalizations to defend territories and attract mates. Bioacoustic studies in London, Berlin, and Tokyo have revealed remarkable behavioral plasticity: urban great tits and blackbirds now sing at noticeably higher minimum frequencies than their rural counterparts in order to prevent their calls from being drowned out by low-frequency vehicular rumble. Furthermore, some nocturnal-foraging species have shifted their dawn chorus several hours earlier, singing before rush-hour traffic peaks. Yet vocal adaptation carries energetic costs and cannot compensate indefinitely for extreme noise levels. As cities densify, integrating quiet zones, pedestrianized superblocks, and electric public transit fleets will be essential to preserving both ecological biodiversity and human serenity. Next Tuesday, we will conduct field recordings in the central botanical gardens using directional parabolic microphones. Thank you.</p>
+                </div>
+
+                <div class="space-y-4 text-sm">
+                    <p class="font-semibold text-slate-900">Questions 1–5: Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>1. Chronic noise above <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-24"> decibels triggers sustained cortisol release.</div>
+                        <div>2. Porous <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> road surfaces reduce tire-pavement friction noise.</div>
+                        <div>3. Vertical living walls absorb high-frequency <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> between skyscrapers.</div>
+                        <div>4. Urban songbirds sing at higher minimum <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> than rural birds.</div>
+                        <div>5. Field recordings next Tuesday will use directional <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> microphones.</div>
+                    </div>
+                    <p class="font-semibold text-slate-900 pt-3">Questions 6–10: Choose the correct letter, A, B, or C.</p>
+                    <div class="space-y-3">
+                        <div>
+                            <p class="font-medium">6. How did urban planners historically deal with traffic noise?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. By banning private cars in city centres</option><option>B. By building defensive concrete sound walls</option><option>C. By planting dense bamboo forests</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">7. How do cascading fountains improve public plazas?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. They absorb carbon dioxide from traffic</option><option>B. They cool down asphalt temperatures</option><option>C. Their natural sound masks distant traffic hum</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">8. Why do urban blackbirds sing at higher pitches?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. To avoid being drowned out by low-frequency traffic</option><option>B. Because warmer city temperatures alter their vocal cords</option><option>C. To mimic emergency vehicle sirens</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">9. What behavioral shift has been observed in some urban bird species?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. Singing their dawn chorus hours earlier</option><option>B. Migrating south during summer months</option><option>C. Nesting exclusively underground</option></select>
+                        </div>
+                        <div>
+                            <p class="font-medium">10. Which measure is recommended to preserve urban serenity as cities grow?</p>
+                            <select class="mt-1 border border-slate-300 rounded px-2 py-1 text-sm"><option value="">Select...</option><option>A. Expanding multi-lane ring roads</option><option>B. Introducing electric public transit fleets and superblocks</option><option>C. Removing water features from city squares</option></select>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- READING SECTION -->
+            <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-emerald-50 text-emerald-700 rounded-md mb-2">Section 2: Academic Reading</span>
+                    <h2 class="text-xl font-bold text-slate-900">IELTS Reading Passages (1–3)</h2>
+                </div>
+
+                <!-- Passage 1 -->
+                <div class="space-y-4 border-b border-slate-200 pb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900">Passage 1: The Global History of Cartography and the Longitude Problem</h3>
+                        <button type="button" id="t2-p1-btn" onclick="toggleTTS('t2-p1-text', 't2-p1-btn')" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                    </div>
+                    <div id="t2-p1-text" class="text-sm text-slate-700 space-y-3 leading-relaxed bg-slate-50/70 p-4 rounded-lg border border-slate-100">
+                        <p>For centuries, transoceanic navigation was an exercise in calculated guesswork that routinely ended in shipwreck and loss of life. While mariners had long mastered the calculation of latitude—their north-south position relative to the equator—by measuring the angle of the sun at noon or the North Star at night using an astrolabe or sextant, determining longitude—their east-west position—remained an intractable scientific challenge until the late eighteenth century.</p>
+                        <p>Because the Earth rotates 360 degrees every twenty-four hours, each hour of time difference between two locations corresponds to fifteen degrees of longitude. Consequently, knowing one's longitude at sea required knowing the exact time at a fixed reference point, such as the Royal Observatory in Greenwich, simultaneously with the local solar time aboard ship. However, the pendulum clocks of the seventeenth century were rendered completely useless on rolling, pitching wooden vessels, where fluctuating temperatures and humidity caused metal components to expand, contract, and rust.</p>
+                        <p>Following the catastrophic Scilly naval disaster of 1707, in which four British warships ran aground due to navigational miscalculation, the British Parliament passed the Longitude Act of 1714, offering a monumental prize of twenty thousand pounds to anyone who could devise a practical method for determining longitude within half a degree. Leading astronomers, including Sir Isaac Newton and Edmond Halley, assumed the solution lay in celestial mechanics—specifically, plotting the complex motions of the moon against background stars, a method known as lunar distances.</p>
+                        <p>Ultimately, the breakthrough came not from an academic astronomer, but from a self-educated Yorkshire carpenter and clockmaker named John Harrison. Over three decades, Harrison engineered a series of increasingly compact marine timekeepers, culminating in his famous H4 sea watch in 1759. By utilizing bimetallic strips to compensate for temperature shifts and low-friction diamond bearings that required no lubrication, H4 lost only five seconds during an eighty-one-day transatlantic voyage to Jamaica, forever transforming maritime cartography and global trade.</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold">Questions 1–4: Do the following statements agree with Passage 1? (TRUE / FALSE / NOT GIVEN)</p>
+                        <div>1. Sailors could determine their latitude using the angle of the sun or North Star. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                        <div>2. Pendulum clocks performed accurately during calm ocean crossings. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                        <div>3. Isaac Newton believed that clockmakers would solve the longitude problem first. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                        <div>4. John Harrison’s H4 timepiece lost only five seconds on a voyage to Jamaica. <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>TRUE</option><option>FALSE</option><option>NOT GIVEN</option></select></div>
+                    </div>
+                </div>
+
+                <!-- Passage 2 -->
+                <div class="space-y-4 border-b border-slate-200 pb-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900">Passage 2: Mycorrhizal Networks and Forest Communication</h3>
+                        <button type="button" id="t2-p2-btn" onclick="toggleTTS('t2-p2-text', 't2-p2-btn')" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                    </div>
+                    <div id="t2-p2-text" class="text-sm text-slate-700 space-y-3 leading-relaxed bg-slate-50/70 p-4 rounded-lg border border-slate-100">
+                        <p>Beneath the soil of every temperate and boreal forest lies an intricate, microscopic web of fungal filaments that links the root systems of individual trees into a single subterranean community. Colloquially dubbed the "Wood Wide Web" by forest ecologists, these mycorrhizal networks represent a classic symbiotic mutualism. Fungi lack chlorophyll and cannot photosynthesize; in exchange for carbon-rich sugars produced by trees in the sunlit canopy, fungal hyphae extend a tree's effective root surface area by orders of magnitude, scavenging scarce water, phosphorus, and nitrogen from the soil.</p>
+                        <p>Groundbreaking isotope-tracing experiments pioneered by forest ecologist Suzanne Simard demonstrated that these fungal conduits do far more than facilitate nutrient uptake—they enable direct resource redistribution and biochemical signaling between trees, even across different species. During summer months, sunlit birch trees transfer surplus carbon through shared fungal threads to shaded Douglas fir seedlings struggling in the dim understory. Conversely, in autumn after deciduous birches shed their leaves, evergreen firs reciprocate by sending carbon back to the dormant birches.</p>
+                        <p>Large, ancient "mother trees" serve as central hubs within these networks, connected to hundreds of younger saplings. When an aging mother tree is damaged by drought or insect attack, it pulses carbon and defensive chemical warnings into the fungal network, prompting neighboring trees to upregulate protective enzymes before pests arrive. Understanding these underground alliances has profound implications for modern forestry, suggesting that clear-cutting ancient hub trees destabilizes entire woodland ecosystems and impairs forest regeneration.</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold">Questions 5–8: Complete the summary using ONE WORD from the passage for each answer.</p>
+                        <p>Underground fungal filaments connect tree roots in a mutualistic relationship called <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> networks. Because fungi cannot photosynthesize, trees supply them with carbon-rich <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28">. Ancient <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> trees act as central hubs that nourish younger saplings. When attacked by insects, damaged trees transmit chemical <input type="text" class="border-b border-slate-400 px-2 py-0.5 w-28"> to neighbors.</p>
+                    </div>
+                </div>
+
+                <!-- Passage 3 -->
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <h3 class="text-lg font-bold text-slate-900">Passage 3: Behavioral Economics and the Architecture of Choice</h3>
+                        <button type="button" id="t2-p3-btn" onclick="toggleTTS('t2-p3-text', 't2-p3-btn')" class="no-print inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-sm cursor-pointer">&#9658; Listen (TTS)</button>
+                    </div>
+                    <div id="t2-p3-text" class="text-sm text-slate-700 space-y-3 leading-relaxed bg-slate-50/70 p-4 rounded-lg border border-slate-100">
+                        <p>Classical economic theory rested for over a century on the idealized model of *Homo economicus*—a hyper-rational decision-maker endowed with unlimited cognitive bandwidth, perfect self-control, and an unwavering capacity to maximize utility. Yet everyday human behavior routinely contradicts this assumption: people procrastinate on retirement savings, overpay for gym memberships they rarely use, and make impulsive purchases driven by framing rather than intrinsic value. Behavioral economics bridges psychology and economics to explain these systematic deviations from pure rationality.</p>
+                        <p>Central to this discipline is prospect theory, developed by psychologists Daniel Kahneman and Amos Tversky, which revealed the phenomenon of loss aversion: empirically, the psychological pain of losing a given sum of money is roughly twice as intense as the pleasure of gaining an equivalent amount. Because humans are acutely loss-averse, the way choices are presented—known as "choice architecture"—dramatically alters outcomes without restricting freedom of choice. Economists Richard Thaler and Cass Sunstein termed subtle interventions in choice architecture "nudges."</p>
+                        <p>One of the most potent nudges is the strategic design of default options. In countries where organ donation requires citizens to actively opt in, participation rates typically hover below twenty percent; in nations with presumed-consent opt-out defaults, participation routinely exceeds ninety percent. Similarly, automatically enrolling employees into workplace pension schemes while preserving their right to opt out has boosted retirement savings across millions of households. Critics caution that poorly governed nudges risk sliding into covert manipulation, underscoring the ethical necessity for transparency whenever institutions design the environments in which citizens choose.</p>
+                    </div>
+                    <div class="space-y-2 text-sm">
+                        <p class="font-semibold">Questions 9–12: Choose the correct letter, A, B, or C.</p>
+                        <div>9. What did classical economic theory assume about human decision-makers? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. They are hyper-rational and maximize utility</option><option>B. They rely primarily on emotional impulses</option><option>C. They ignore financial incentives entirely</option></select></div>
+                        <div>10. What does loss aversion demonstrate according to Kahneman and Tversky? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. Gains feel twice as powerful as losses</option><option>B. Losses hurt roughly twice as much as equivalent gains please</option><option>C. People prefer uncertain gambles over guaranteed rewards</option></select></div>
+                        <div>11. Why do opt-out organ donation policies achieve over ninety percent participation? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. Citizens are fined if they decline</option><option>B. Strategic default options harness human inertia</option><option>C. Hospitals offer cash payments to donors</option></select></div>
+                        <div>12. What ethical concern do critics raise regarding behavioral nudges? <select class="border border-slate-300 rounded px-2 py-0.5 ml-2"><option value="">Select...</option><option>A. They are too expensive to implement</option><option>B. They could become covert manipulation without transparency</option><option>C. They eliminate all consumer choice</option></select></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- WRITING SECTION (WITH STACKED / GROUPED BAR CHART SVG) -->
+            <article class="bg-white rounded-xl shadow-sm border border-slate-200 p-5 sm:p-8 print-clean space-y-8">
+                <div class="border-b border-slate-100 pb-4">
+                    <span class="inline-block px-2.5 py-1 text-xs font-semibold bg-amber-50 text-amber-700 rounded-md mb-2">Section 3: Academic Writing</span>
+                    <h2 class="text-xl font-bold text-slate-900">IELTS Writing Tasks 1 &amp; 2</h2>
+                </div>
+                <div class="space-y-3 print-avoid-break">
+                    <h3 class="text-base font-bold text-slate-900">Writing Task 1 (Minimum 150 words — 20 minutes)</h3>
+                    <p class="text-sm text-slate-700">The chart below compares the percentage of electricity generated from renewable sources across four European nations in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p>
+                    
+                    <!-- SVG Grouped Bar Chart Visual -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 flex flex-col items-center">
+                        <p class="text-xs font-bold text-slate-600 uppercase mb-2">Share of Electricity from Renewable Sources (2015 vs. 2025, %)</p>
+                        <svg viewBox="0 0 560 250" class="w-full max-w-lg h-auto">
+                            <!-- Grid lines -->
+                            <line x1="65" y1="20" x2="530" y2="20" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="65" y1="56" x2="530" y2="56" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="65" y1="92" x2="530" y2="92" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="65" y1="128" x2="530" y2="128" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="65" y1="164" x2="530" y2="164" stroke="#e2e8f0" stroke-width="1"/>
+                            <line x1="65" y1="200" x2="530" y2="200" stroke="#cbd5e1" stroke-width="2"/>
+                            
+                            <!-- Y-axis labels (0% to 100%, 1.8px per %) -->
+                            <text x="55" y="24" font-size="10" fill="#64748b" text-anchor="end">100%</text>
+                            <text x="55" y="60" font-size="10" fill="#64748b" text-anchor="end">80%</text>
+                            <text x="55" y="96" font-size="10" fill="#64748b" text-anchor="end">60%</text>
+                            <text x="55" y="132" font-size="10" fill="#64748b" text-anchor="end">40%</text>
+                            <text x="55" y="168" font-size="10" fill="#64748b" text-anchor="end">20%</text>
+                            <text x="55" y="204" font-size="10" fill="#64748b" text-anchor="end">0%</text>
+
+                            <!-- Denmark: 2015 (56% -> h=100.8, y=99.2), 2025 (88% -> h=158.4, y=41.6) -->
+                            <rect x="95" y="99" width="32" height="101" fill="#94a3b8" rx="3"/>
+                            <rect x="131" y="42" width="32" height="158" fill="#0d9488" rx="3"/>
+
+                            <!-- Germany: 2015 (30% -> h=54, y=146), 2025 (62% -> h=111.6, y=88.4) -->
+                            <rect x="205" y="146" width="32" height="54" fill="#94a3b8" rx="3"/>
+                            <rect x="241" y="88" width="32" height="112" fill="#0d9488" rx="3"/>
+
+                            <!-- Spain: 2015 (37% -> h=66.6, y=133.4), 2025 (68% -> h=122.4, y=77.6) -->
+                            <rect x="315" y="133" width="32" height="67" fill="#94a3b8" rx="3"/>
+                            <rect x="351" y="78" width="32" height="122" fill="#0d9488" rx="3"/>
+
+                            <!-- Italy: 2015 (33% -> h=59.4, y=140.6), 2025 (52% -> h=93.6, y=106.4) -->
+                            <rect x="425" y="141" width="32" height="59" fill="#94a3b8" rx="3"/>
+                            <rect x="461" y="106" width="32" height="94" fill="#0d9488" rx="3"/>
+
+                            <!-- X-axis labels -->
+                            <text x="129" y="220" font-size="10" fill="#64748b" text-anchor="middle">Denmark</text>
+                            <text x="239" y="220" font-size="10" fill="#64748b" text-anchor="middle">Germany</text>
+                            <text x="349" y="220" font-size="10" fill="#64748b" text-anchor="middle">Spain</text>
+                            <text x="459" y="220" font-size="10" fill="#64748b" text-anchor="middle">Italy</text>
+                        </svg>
+                        <!-- Legend -->
+                        <div class="flex justify-center gap-6 mt-2 text-xs">
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-slate-400 rounded-sm inline-block"></span> 2015</div>
+                            <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-teal-600 rounded-sm inline-block"></span> 2025</div>
+                        </div>
+                    </div>
+
+                    <textarea id="t2-w1" rows="7" oninput="updateWordCount('t2-w1', 't2-w1-count')" placeholder="Write your Task 1 response here..." class="w-full p-3 text-sm bg-slate-50 border border-slate-300 rounded-lg"></textarea>
+                    <div class="text-right text-xs font-medium text-slate-500 no-print" id="t2-w1-count">0 words</div>
+                </div>
+                <div class="space-y-3 print-avoid-break border-t border-slate-200 pt-6">
+                    <h3 class="text-base font-bold text-slate-900">Writing Task 2 (Minimum 250 words — 40 minutes)</h3>
+                    <p class="text-sm text-slate-700">Some people believe that governments should invest public funds primarily in expanding high-speed rail networks between cities, while others argue that improving local public transport within urban areas should take priority. Discuss both views and give your own opinion.</p>
+                    <textarea id="t2-w2" rows="10" oninput="updateWordCount('t2-w2', 't2-w2-count')" placeholder="Write your Task 2 essay here..." class="w-full p-3 text-sm bg-slate-50 border border-slate-300 rounded-lg"></textarea>
+                    <div class="text-right text-xs font-medium text-slate-500 no-print" id="t2-w2-count">0 words</div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- FOOTER & SCRIPTS                                                    -->
+    <!-- =================================================================== -->
+    <footer class="relative z-10 bg-slate-950 border-t border-slate-800 text-slate-400 py-6 px-4 mt-12 print-clean">
+        <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <!-- Linked Logo -->
+            <div class="flex items-center justify-center">
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" title="James Wynne English">
+                    <img 
+                        src="https://static.wixstatic.com/media/6ce7a7_e9543ef199f041e19b45784dc836abeb~mv2.png" 
+                        alt="James Wynne English Logo" 
+                        class="h-10 w-auto object-contain bg-white rounded px-2 py-1"
+                        onerror="this.onerror=null; this.src='https://placehold.co/160x40/f8fafc/1e293b?text=James+Wynne+English';"
+                    >
+                </a>
+            </div>
+
+            <!-- Contact Links -->
+            <div class="flex flex-wrap items-center justify-center gap-4 text-slate-300">
+                <a href="mailto:jwenglish@outlook.it" class="hover:text-brand-gold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-brand-gold"></i> email
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-globe text-brand-gold"></i> website
+                </a>
+                <span class="text-slate-700">|</span>
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="hover:text-brand-gold transition flex items-center gap-1.5">
+                    <i class="fa-brands fa-whatsapp text-emerald-400"></i> whatsapp
+                </a>
+            </div>
+
+            <!-- Copyright -->
+            <div class="text-slate-500 font-medium">
+                &copy; 2026 James Wynne
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /* --- Text-to-Speech (TTS) Controls --- */
+        let currentUtterance = null;
+        let activeBtnId = null;
+
+        function toggleTTS(elementId, btnId) {
+            if (!('speechSynthesis' in window)) { alert('Your browser does not support Text-to-Speech.'); return; }
+            const btn = document.getElementById(btnId);
+            if (window.speechSynthesis.speaking && activeBtnId === btnId) {
+                window.speechSynthesis.cancel();
+                resetBtn(btn);
+                activeBtnId = null;
+                return;
+            }
+            window.speechSynthesis.cancel();
+            if (activeBtnId) {
+                const prevBtn = document.getElementById(activeBtnId);
+                if (prevBtn) resetBtn(prevBtn);
+            }
+            const textEl = document.getElementById(elementId);
+            const text = textEl ? textEl.innerText : '';
+            if (!text) return;
+
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.lang = 'en-GB';
+            currentUtterance.rate = 0.95;
+            currentUtterance.onend = () => { resetBtn(btn); activeBtnId = null; };
+            currentUtterance.onerror = () => { resetBtn(btn); activeBtnId = null; };
+
+            activeBtnId = btnId;
+            btn.innerHTML = '&#9632; Stop Audio';
+            btn.classList.replace('bg-blue-600', 'bg-red-600');
+            btn.classList.replace('hover:bg-blue-700', 'hover:bg-red-700');
+            window.speechSynthesis.speak(currentUtterance);
+        }
+
+        function resetBtn(btn) {
+            btn.innerHTML = '&#9658; Listen (TTS)';
+            btn.classList.replace('bg-red-600', 'bg-blue-600');
+            btn.classList.replace('hover:bg-red-700', 'hover:bg-blue-700');
+        }
+
+        function toggleTranscript(id, btnId) {
+            const el = document.getElementById(id);
+            const btn = document.getElementById(btnId);
+            el.classList.toggle('hidden');
+            btn.textContent = el.classList.contains('hidden') ? 'Show Transcript' : 'Hide Transcript';
+        }
+
+        function updateWordCount(textareaId, counterId) {
+            const text = document.getElementById(textareaId).value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById(counterId).textContent = words + ' words';
+        }
+
+        /* --- Optional 2h 40m (9,600s) Countdown Timer --- */
+        const TOTAL_EXAM_SECONDS = (2 * 3600) + (40 * 60); // 2 hours 40 minutes = 9600 seconds
+        let remainingSeconds = TOTAL_EXAM_SECONDS;
+        let timerInterval = null;
+        let timerEnabled = false;
+        let timerRunning = false;
+
+        function formatTime(secs) {
+            const hrs = Math.floor(secs / 3600);
+            const mins = Math.floor((secs % 3600) / 60);
+            const s = secs % 60;
+            return String(hrs).padStart(2, '0') + ':' + String(mins).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        }
+
+        function updateTimerDisplay() {
+            const display = document.getElementById('timer-display');
+            display.textContent = formatTime(remainingSeconds);
+            if (remainingSeconds <= 300 && remainingSeconds > 0) {
+                display.classList.remove('bg-slate-900', 'bg-red-700');
+                display.classList.add('bg-amber-600');
+            } else if (remainingSeconds === 0) {
+                display.classList.remove('bg-slate-900', 'bg-amber-600');
+                display.classList.add('bg-red-700');
+            } else {
+                display.classList.remove('bg-amber-600', 'bg-red-700');
+                display.classList.add('bg-slate-900');
+            }
+        }
+
+        function toggleTimerVisibility() {
+            timerEnabled = !timerEnabled;
+            const panel = document.getElementById('timer-controls-panel');
+            const label = document.getElementById('timer-toggle-label');
+            const dot = document.getElementById('timer-toggle-dot');
+            const toggleBtn = document.getElementById('timer-toggle-btn');
+
+            if (timerEnabled) {
+                panel.classList.remove('hidden');
+                label.textContent = 'Timer: On';
+                dot.classList.replace('bg-slate-400', 'bg-emerald-500');
+                toggleBtn.classList.replace('bg-slate-100', 'bg-blue-50');
+                toggleBtn.classList.replace('text-slate-700', 'text-blue-700');
+            } else {
+                panel.classList.add('hidden');
+                label.textContent = 'Timer: Off';
+                dot.classList.replace('bg-emerald-500', 'bg-slate-400');
+                toggleBtn.classList.replace('bg-blue-50', 'bg-slate-100');
+                toggleBtn.classList.replace('text-blue-700', 'text-slate-700');
+                if (timerRunning) {
+                    clearInterval(timerInterval);
+                    timerRunning = false;
+                    const startBtn = document.getElementById('timer-start-btn');
+                    startBtn.textContent = 'Resume';
+                    startBtn.classList.replace('bg-amber-600', 'bg-emerald-600');
+                    startBtn.classList.replace('hover:bg-amber-700', 'hover:bg-emerald-700');
+                }
+            }
+        }
+
+        function startPauseTimer() {
+            const startBtn = document.getElementById('timer-start-btn');
+            if (timerRunning) {
+                clearInterval(timerInterval);
+                timerRunning = false;
+                startBtn.textContent = 'Resume';
+                startBtn.classList.replace('bg-amber-600', 'bg-emerald-600');
+                startBtn.classList.replace('hover:bg-amber-700', 'hover:bg-emerald-700');
+            } else {
+                if (remainingSeconds <= 0) remainingSeconds = TOTAL_EXAM_SECONDS;
+                timerRunning = true;
+                startBtn.textContent = 'Pause';
+                startBtn.classList.replace('bg-emerald-600', 'bg-amber-600');
+                startBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-amber-700');
+                timerInterval = setInterval(() => {
+                    if (remainingSeconds > 0) {
+                        remainingSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        timerRunning = false;
+                        startBtn.textContent = 'Start';
+                        startBtn.classList.replace('bg-amber-600', 'bg-emerald-600');
+                        startBtn.classList.replace('hover:bg-amber-700', 'hover:bg-emerald-700');
+                        alert('Time is up! Your 2-hour and 40-minute IELTS simulation exam has concluded.');
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            remainingSeconds = TOTAL_EXAM_SECONDS;
+            updateTimerDisplay();
+            const startBtn = document.getElementById('timer-start-btn');
+            startBtn.textContent = 'Start';
+            startBtn.classList.remove('bg-amber-600', 'hover:bg-amber-700');
+            startBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        }
+    </script>
+</body>
+</html>

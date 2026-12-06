@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>B1ED4 2G21 – Inglese FSE SGI | Lesson 1 Plan (Expanded)</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      --card-bg: rgba(30, 41, 59, 0.72);
+      --card-border: rgba(148, 163, 184, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --gold: #fbbf24;
+      --green: #34d399;
+      --rose: #fb7185;
+      --purple: #c084fc;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .brand-logo {
+      height: 64px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.4));
+    }
+
+    .course-meta h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .course-meta p {
+      color: var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 0.25rem;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    /* Cards & Sections */
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    h2 {
+      font-size: 1.25rem;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 0.65rem;
+    }
+
+    .time-pill {
+      font-size: 0.8rem;
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--text-main);
+    }
+
+    ul, ol {
+      margin-left: 1.4rem;
+      margin-bottom: 1rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    strong {
+      color: #ffffff;
+    }
+
+    /* Master Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    th {
+      color: var(--accent);
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.5);
+    }
+
+    tr.break-row td {
+      background: rgba(251, 113, 133, 0.12);
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    /* Callout Boxes */
+    .callout {
+      background: rgba(15, 23, 42, 0.55);
+      border-left: 4px solid var(--accent);
+      padding: 1rem 1.25rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1rem 0;
+    }
+
+    .callout.gold {
+      border-left-color: var(--gold);
+    }
+
+    .callout.green {
+      border-left-color: var(--green);
+    }
+
+    /* Highlighted Language Bank Boxes */
+    .phrase-box {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(30, 41, 59, 0.9));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-top: 1.5rem;
+      box-shadow: inset 0 0 20px rgba(56, 189, 248, 0.06);
+    }
+
+    .phrase-box.gold-box {
+      border-color: rgba(251, 191, 36, 0.4);
+      border-left-color: var(--gold);
+      box-shadow: inset 0 0 20px rgba(251, 191, 36, 0.06);
+    }
+
+    .phrase-box.green-box {
+      border-color: rgba(52, 211, 153, 0.4);
+      border-left-color: var(--green);
+      box-shadow: inset 0 0 20px rgba(52, 211, 153, 0.06);
+    }
+
+    .phrase-box.purple-box {
+      border-color: rgba(192, 132, 252, 0.4);
+      border-left-color: var(--purple);
+      box-shadow: inset 0 0 20px rgba(192, 132, 252, 0.06);
+    }
+
+    .phrase-box-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .phrase-box.gold-box .phrase-box-header {
+      color: var(--gold);
+    }
+
+    .phrase-box.green-box .phrase-box-header {
+      color: var(--green);
+    }
+
+    .phrase-box.purple-box .phrase-box-header {
+      color: var(--purple);
+    }
+
+    .phrase-category {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0.85rem 0 0.4rem;
+    }
+
+    .phrase-category:first-of-type {
+      margin-top: 0;
+    }
+
+    .phrase-box ul {
+      margin-bottom: 0.5rem;
+    }
+
+    .phrase-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .vocab-pill {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #e0f2fe;
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 0.15rem 0.2rem 0.15rem 0;
+    }
+
+    .break-banner {
+      background: rgba(251, 113, 133, 0.14);
+      border: 1px dashed rgba(251, 113, 133, 0.45);
+      color: var(--rose);
+      text-align: center;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.9rem;
+      border-radius: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .video-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+
+    .video-card {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .video-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 0.4rem;
+    }
+
+    .video-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 3rem;
+      padding: 1.75rem;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        color: #111827;
+        padding: 0;
+      }
+      header, .card, footer, .phrase-box {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        box-shadow: none;
+        color: #111827;
+      }
+      h1, h2, strong, .phrase-category {
+        color: #0f172a;
+      }
+      h3, .footer-links a, .phrase-box-header {
+        color: #0284c7;
+      }
+      .vocab-pill {
+        background: #f1f5f9;
+        color: #0f172a;
+        border-color: #94a3b8;
+      }
+    }
+  </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B1">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="SGI Formazione (B1ED4 2G21)">
+    <meta name="lesson-topic" content="SGI FSE Lesson 1 Plan (Expanded Teacher Script &amp; Activities)">
+    <meta name="description" content="Full expanded edition of SGI Formazione Lesson 1 with detailed teacher prompts, timing breakdowns, and extension tasks.">
+    <meta name="keywords" content="B1ED4 2G21, SGI Formazione, FSE, Lesson 1, expanded teacher guide, activities">
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand-block">
+        <img
+          src="https://jiwynne72-tech.github.io/james/jw_trans.png"
+          alt="James Wynne Logo"
+          class="brand-logo"
+          onerror="this.style.display='none'"
+        />
+        <div class="course-meta">
+          <h1>B1ED4 2G21 – Inglese FSE SGI</h1>
+          <p>Session 01: Diagnostic Icebreaker, Confidence &amp; Fluency Foundations</p>
+        </div>
+      </div>
+      <div class="badge-group">
+        <span class="badge">Duration: 3 Hours (180m)</span>
+        <span class="badge">Target Level: B1 (Mixed)</span>
+        <span class="badge">2 &times; 10m Breaks</span>
+      </div>
+    </header>
+
+    <!-- MASTER SCHEDULE -->
+    <section class="card">
+      <h2>
+        <span>Master Schedule Overview</span>
+        <span class="time-pill">160m Active + 20m Rest</span>
+      </h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Segment</th>
+              <th>Core Objective</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>00:00 – 00:30</strong></td>
+              <td>1. Warm Welcome &amp; The "Beyond Yes/No" Rule</td>
+              <td>Lower anxiety, establish the "Ping-Pong" full-sentence habit.</td>
+            </tr>
+            <tr>
+              <td><strong>00:30 – 01:00</strong></td>
+              <td>2. Introductions &amp; Stealth Grammar Audit</td>
+              <td>Peer-to-peer intros + 3 questions checking Past Simple, Present Perfect &amp; Past Perfect.</td>
+            </tr>
+            <tr class="break-row">
+              <td>01:00 – 01:10</td>
+              <td>BREAK 1 (10 Minutes)</td>
+              <td>Screen break / stretch / coffee.</td>
+            </tr>
+            <tr>
+              <td><strong>01:10 – 01:40</strong></td>
+              <td>3. The "Hidden English" Confidence Boost</td>
+              <td>Show Italians they already know thousands of B1/B2 cognates + False Friends quiz.</td>
+            </tr>
+            <tr>
+              <td><strong>01:40 – 02:10</strong></td>
+              <td>4. Survival Basics Audit Under Pressure</td>
+              <td>Fast games testing vowel spelling, numbers, years, prices, and days.</td>
+            </tr>
+            <tr class="break-row">
+              <td>02:10 – 02:20</td>
+              <td>BREAK 2 (10 Minutes)</td>
+              <td>Refreshment break.</td>
+            </tr>
+            <tr>
+              <td><strong>02:20 – 02:50</strong></td>
+              <td>5. Video Comprehension: "Gist Over Perfection"</td>
+              <td>Prove they understand real English without translating every word.</td>
+            </tr>
+            <tr>
+              <td><strong>02:50 – 03:00</strong></td>
+              <td>6. Quick-Fire Chain &amp; Wrap-Up</td>
+              <td>High-energy closing chain + gathering student topic requests.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SEGMENT 1 -->
+    <section class="card">
+      <h2>
+        <span>Segment 1: Warm Welcome &amp; The "Beyond Yes/No" Rule</span>
+        <span class="time-pill">00:00 – 00:30 (30m)</span>
+      </h2>
+      <h3>1. Opening Pitch (5 mins)</h3>
+      <div class="callout">
+        "My job is not to catch you making mistakes. My job is to get you talking. In real life, nobody cares if you drop a third-person 's' as long as your message is clear."
+      </div>
+      <h3>2. Better Ways to Introduce Yourself (10 mins)</h3>
+      <p>Upgrade them away from robotic textbook intros (<em>"My name is X, I am 35, I live in Y"</em>):</p>
+      <ul>
+        <li><strong>Natural &amp; Direct:</strong> "Hi everyone, I'm [Name]. I'm based in [City] and I work in [Sector]."</li>
+        <li><strong>Adding Personality:</strong> "I'm [Name]. By day I'm a [Job], but outside work I'm really into [Hobby]."</li>
+        <li><strong>Course Goal:</strong> "I joined this course because I want to feel more confident when [Specific Situation]."</li>
+      </ul>
+
+      <h3>3. The "Ping-Pong" Rule: Always Make a Full Statement (15 mins)</h3>
+      <p>Explain that a bare <em>"Yes"</em> or <em>"No"</em> sounds abrupt in English. Teach the <strong>Answer + Detail + Return</strong> formula:</p>
+      <ul>
+        <li><strong>Avoid:</strong> "Do you like coffee?" &rarr; <em>"Yes."</em></li>
+        <li><strong>Target B1:</strong> "Yes, I do. I actually drink three espressos before noon. How about you?"</li>
+      </ul>
+      <p><strong>Rapid-Fire Warm-Up Prompts (ban single-word answers):</strong></p>
+      <ul>
+        <li>Do you prefer working from home or in the office?</li>
+        <li>Are you a morning person or a night owl?</li>
+        <li>Have you ever watched a series in English without Italian subtitles?</li>
+      </ul>
+
+      <!-- HIGHLIGHTED BOX 1 -->
+      <div class="phrase-box">
+        <div class="phrase-box-header">&#128172; Segment 1 Language Bank: Words &amp; Sentences to Use</div>
+
+        <div class="phrase-category">Confidence &amp; Mindset Phrases (Teacher &amp; Student)</div>
+        <ul>
+          <li>"Don't worry about sounding 100% native&mdash;aim to be 100% understood."</li>
+          <li>"If you don't know the exact word, talk around it&mdash;that's a real B1 skill."</li>
+          <li>"Progress over perfection today."</li>
+          <li>"How do you say [word] in English?" / "Let me rephrase that..."</li>
+        </ul>
+
+        <div class="phrase-category">Expanded Natural Intro Frames</div>
+        <ul>
+          <li>"Hi, I'm [Name]. I live near [Town/City] and I spend most of my day [working in X / studying Y / managing Z]."</li>
+          <li>"I'm [Name]. My job is pretty [busy / technical / creative], and on weekends I love [activity]."</li>
+          <li>"I'm here because I freeze up when I have to [speak on calls / explain my work / travel], and I want to change that."</li>
+        </ul>
+
+        <div class="phrase-category">Ping-Pong ("Answer + Detail + Return") Examples</div>
+        <ul>
+          <li><strong>Q:</strong> "Are you a morning person?" &rarr; <strong>A:</strong> "Not really! I function much better after lunch, especially in winter. Are you an early bird?"</li>
+          <li><strong>Q:</strong> "Do you prefer working from home or in the office?" &rarr; <strong>A:</strong> "I like a mix of both&mdash;quiet focus at home, but human contact in the office. How do you find it?"</li>
+          <li><strong>Q:</strong> "Have you ever watched a series without subtitles?" &rarr; <strong>A:</strong> "I tried once with a comedy, and I caught about half of the jokes! Have you ever tried it?"</li>
+        </ul>
+
+        <div class="phrase-category">Extra Warm-Up Prompts &amp; Useful B1 Vocabulary</div>
+        <ul>
+          <li>"Do you usually check your phone first thing in the morning?" / "Are you more of a planner or a last-minute person?" / "Do you enjoy cooking, or do you prefer quick meals?"</li>
+          <li>
+            <span class="vocab-pill">I'm based in...</span>
+            <span class="vocab-pill">I'm really into...</span>
+            <span class="vocab-pill">Outside work</span>
+            <span class="vocab-pill">A mix of both</span>
+            <span class="vocab-pill">Early bird / Night owl</span>
+            <span class="vocab-pill">How about you?</span>
+            <span class="vocab-pill">What do you reckon?</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEGMENT 2 -->
+    <section class="card">
+      <h2>
+        <span>Segment 2: Introductions &amp; Stealth Grammar Audit</span>
+        <span class="time-pill">00:30 – 01:00 (30m)</span>
+      </h2>
+      <h3>1. Student-to-Student Chain Introduction (15 mins)</h3>
+      <p>Keep everyone alert by passing the mic peer-to-peer:</p>
+      <ol>
+        <li>You introduce yourself and ask <strong>Student 1</strong> two questions.</li>
+        <li><strong>Student 1</strong> answers in full sentences, introduces themselves, and asks <strong>Student 2</strong> two <em>new</em> questions.</li>
+        <li><strong>Student 2</strong> answers, introduces themselves, and nominates <strong>Student 3</strong>, continuing around the entire group.</li>
+      </ol>
+
+      <h3>2. Three Diagnostic Grammar Questions (15 mins)</h3>
+      <p>Weave these three questions into the chat to map their actual grammar control:</p>
+      <div class="callout gold">
+        <ol>
+          <li><strong>Past Simple (A2/B1 Baseline):</strong> "What did you do last weekend that was different from your usual routine?" <em>(Check irregular verbs: went, bought, saw, ate).</em></li>
+          <li><strong>Present Perfect vs. Past Simple (Core B1):</strong> "Have you ever traveled somewhere where nobody spoke Italian or English? What happened?" <em>(Check switch from "Have you ever..." to specific Past Simple storytelling).</em></li>
+          <li><strong>Past Perfect (Upper B1 / B2 Ceiling):</strong> "Think about a time you arrived late for a train, a flight, or a meeting. What had already happened by the time you got there?" <em>(Listen for: "The train had already left" / "They had started without me").</em></li>
+        </ol>
+      </div>
+
+      <!-- HIGHLIGHTED BOX 2 -->
+      <div class="phrase-box gold-box">
+        <div class="phrase-box-header">&#127919; Segment 2 Language Bank: Words &amp; Sentences to Use</div>
+
+        <div class="phrase-category">Chain-Passing Transitions</div>
+        <ul>
+          <li>"To answer your question... And my question for [Name] is..."</li>
+          <li>"That's interesting&mdash;I'm quite similar because... Over to you, [Name]..."</li>
+          <li>"Before I pass the mic to [Name], I'd love to know..."</li>
+        </ul>
+
+        <div class="phrase-category">Follow-Up Grammar Probes</div>
+        <ul>
+          <li><strong>Past Simple:</strong> "What was the highlight of your weekend? Did anything unexpected happen?"</li>
+          <li><strong>Present Perfect &rarr; Past Simple:</strong> "Have you ever had a travel mix-up&mdash;like missing a connection or getting lost? Tell me what went wrong."</li>
+          <li><strong>Past Perfect:</strong> "Think of a time you arrived late to something important. What had already happened before you walked in?"</li>
+        </ul>
+
+        <div class="phrase-category">Target Model Sentences &amp; Time Markers</div>
+        <ul>
+          <li><strong>Past Simple:</strong> "I <strong>met up</strong> with old friends," "We <strong>ended up</strong> staying in," "I <strong>didn't expect</strong> the traffic."</li>
+          <li><strong>Present Perfect + Past Simple Shift:</strong> "I've <strong>been</strong> to London twice, and the first time I <strong>got</strong> stuck on the Tube for an hour."</li>
+          <li><strong>Past Perfect:</strong> "By the time I <strong>got</strong> to the platform, the train <strong>had already pulled out</strong>." / "When I logged in, they <strong>had already discussed</strong> the main point."</li>
+          <li>
+            <span class="vocab-pill">Last weekend</span>
+            <span class="vocab-pill">Two days ago</span>
+            <span class="vocab-pill">Have you ever...?</span>
+            <span class="vocab-pill">So far</span>
+            <span class="vocab-pill">By the time...</span>
+            <span class="vocab-pill">Had already + p.p.</span>
+            <span class="vocab-pill">Ended up + -ing</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="break-banner">&#9749; BREAK 1 — 10 MINUTES (01:00 – 01:10)</div>
+
+    <!-- SEGMENT 3 -->
+    <section class="card">
+      <h2>
+        <span>Segment 3: The "Hidden English" Confidence Boost</span>
+        <span class="time-pill">01:10 – 01:40 (30m)</span>
+      </h2>
+      <h3>1. The Latin/French Vocabulary Hack (10 mins)</h3>
+      <p>Show them that roughly <strong>30% to 40% of English words</strong> come from Latin and French. Whenever an Italian speaker reaches for a more formal Italian synonym, they already know the B1/B2 English word:</p>
+      <ul>
+        <li><em>Chiedere</em> (Ask) &rarr; <em>Richiedere</em> = <strong>Require</strong></li>
+        <li><em>Aiutare</em> (Help) &rarr; <em>Assistere</em> = <strong>Assist</strong></li>
+        <li><em>Capire</em> (Understand) &rarr; <em>Comprendere</em> = <strong>Comprehend</strong></li>
+        <li><em>Scegliere</em> (Choose) &rarr; <em>Selezionare</em> = <strong>Select</strong></li>
+      </ul>
+      <div class="callout green">
+        <strong>Golden Rule for Italians:</strong> When stuck for a word, think of the formal Italian synonym and drop the final vowel (<em>importante &rarr; important</em>, <em>possibile &rarr; possible</em>, <em>decidere &rarr; decide</em>).
+      </div>
+
+      <h3>2. Group Quiz: "True Friend or False Friend?" (20 mins)</h3>
+      <p>Split into two teams or pairs. Call out a word and ask if it is safe to use or a trap:</p>
+      <ul>
+        <li><strong>Actually</strong> &mdash; Trap! Means <em>in realtà</em> (not <em>attualmente</em> / currently).</li>
+        <li><strong>Eventually</strong> &mdash; Trap! Means <em>alla fine</em> (not <em>eventualmente</em> / possibly).</li>
+        <li><strong>Sensible</strong> &mdash; Trap! Means <em>ragionevole</em> (not <em>sensibile</em> / sensitive).</li>
+        <li><strong>Sympathetic</strong> &mdash; Trap! Means <em>comprensivo</em> (not <em>simpatico</em> / nice, likeable).</li>
+        <li><strong>Library</strong> &mdash; Trap! Means <em>biblioteca</em> (not <em>libreria</em> / bookshop).</li>
+        <li><strong>Magazine</strong> &mdash; Trap! Means <em>rivista</em> (not <em>magazzino</em> / warehouse).</li>
+        <li><strong>Pretend</strong> &mdash; Trap! Means <em>fingere</em> (not <em>pretendere</em> / demand, expect).</li>
+        <li><strong>Notice</strong> &mdash; True friend! Means <em>notare / avviso</em>.</li>
+      </ul>
+
+      <!-- HIGHLIGHTED BOX 3 -->
+      <div class="phrase-box green-box">
+        <div class="phrase-box-header">&#128161; Segment 3 Language Bank: Words &amp; Sentences to Use</div>
+
+        <div class="phrase-category">More "Hidden English" Latin/French Bridges in Context</div>
+        <ul>
+          <li><em>Ottenere</em> &rarr; <strong>Obtain:</strong> "We need to obtain final approval before Friday."</li>
+          <li><em>Risolvere</em> &rarr; <strong>Resolve:</strong> "Customer support resolved the issue in ten minutes."</li>
+          <li><em>Evitare</em> &rarr; <strong>Avoid:</strong> "I always leave early to avoid rush-hour traffic."</li>
+          <li><em>Considerare</em> &rarr; <strong>Consider:</strong> "Have you considered working remotely?"</li>
+          <li><em>Migliorare</em> &rarr; <strong>Improve:</strong> "My listening has improved a lot this year."</li>
+          <li><em>Fornire</em> &rarr; <strong>Provide:</strong> "Could you provide a bit more background?"</li>
+        </ul>
+
+        <div class="phrase-category">Extra "True Friend vs. False Friend" Quiz Sentences</div>
+        <ul>
+          <li><strong>Actually</strong> (False Friend): "Actually, I'm not free on Friday." (<em>In realtà</em> &ne; <em>attualmente / currently</em>)</li>
+          <li><strong>Eventually</strong> (False Friend): "It rained all morning, but it cleared up eventually." (<em>Alla fine</em> &ne; <em>eventualmente / if necessary</em>)</li>
+          <li><strong>Sensible</strong> (False Friend): "Bringing a jacket was a very sensible decision." (<em>Ragionevole</em> &ne; <em>sensibile / sensitive</em>)</li>
+          <li><strong>Sympathetic</strong> (False Friend): "Our boss was very sympathetic about the train delay." (<em>Comprensivo</em> &ne; <em>simpatico / friendly, nice</em>)</li>
+          <li><strong>Pretend</strong> (False Friend): "He pretended to understand, even though he was lost." (<em>Fingere</em> &ne; <em>pretendere / expect, demand</em>)</li>
+          <li><strong>Argument</strong> (False Friend): "We had a heated argument about the budget." (<em>Litigio / discussione</em> &ne; <em>argomento / topic</em>)</li>
+          <li><strong>Accurate</strong> (True Friend): "Are these figures accurate?" (<em>Accurato / preciso</em>)</li>
+          <li><strong>Opportunity</strong> (True Friend): "This course is a great opportunity to practice." (<em>Opportunità</em>)</li>
+        </ul>
+
+        <div class="phrase-category">Team Quiz &amp; Vowel-Drop Quick Wins</div>
+        <ul>
+          <li>"We think that's a false friend&mdash;doesn't it actually mean...?" / "That's a safe cognate!"</li>
+          <li>
+            <span class="vocab-pill">Importante &rarr; Important</span>
+            <span class="vocab-pill">Possibile &rarr; Possible</span>
+            <span class="vocab-pill">Decidere &rarr; Decide</span>
+            <span class="vocab-pill">Confirmare &rarr; Confirm</span>
+            <span class="vocab-pill">Informazione &rarr; Information</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEGMENT 4 -->
+    <section class="card">
+      <h2>
+        <span>Segment 4: Survival Basics Audit Under Pressure</span>
+        <span class="time-pill">01:40 – 02:10 (30m)</span>
+      </h2>
+      <h3>1. The "Vowel Trap" Spelling Bee (10 mins)</h3>
+      <p>Target classic Italian letter confusions: <strong>A / E / I</strong>, <strong>G / J</strong>, and <strong>H / R / W / Y</strong>. Send each student a word in private chat to spell aloud while classmates write it down:</p>
+      <ul>
+        <li><strong>B-E-A-U-T-I-F-U-L</strong></li>
+        <li><strong>J-E-W-E-L-L-E-R-Y</strong></li>
+        <li><strong>Q-U-E-U-E</strong></li>
+        <li><strong>G-I-A-N-L-U-C-A</strong></li>
+        <li><strong>W-H-Y</strong></li>
+      </ul>
+
+      <h3>2. Numbers, Years &amp; Money Dictation (10 mins)</h3>
+      <p>Read these 4 items at natural speed and have students type them into the chat:</p>
+      <ol>
+        <li><strong>&euro;1,450.90</strong> (Checking <em>fourteen fifty</em> vs. <em>one thousand four hundred and fifty</em>).</li>
+        <li><strong>1984</strong> vs. <strong>2016</strong> (Two-digit year splits: <em>nineteen eighty-four</em>).</li>
+        <li><strong>15.5%</strong> vs. <strong>50.5%</strong> (Word stress on <em>-teen</em> vs. <em>-ty</em>).</li>
+        <li><strong>0774-882-903</strong> (Using <em>oh</em> vs. <em>zero</em> and <em>double eight</em>).</li>
+      </ol>
+
+      <h3>3. Days &amp; Months Lightning Chain (10 mins)</h3>
+      <p>Remind them that <strong>Days and Months ALWAYS use capital letters</strong> in English, and drill pronunciation of <strong>Tuesday</strong> vs. <strong>Thursday</strong> and <strong>Wednesday</strong> (/&#712;wenzde&#618;/).</p>
+      <p><strong>Chain Game:</strong> Student 1 names a day or month &rarr; Student 2 makes a full sentence about a habit, holiday, or event connected to it, then calls out a new day/month for Student 3.</p>
+
+      <!-- HIGHLIGHTED BOX 4 -->
+      <div class="phrase-box">
+        <div class="phrase-box-header">&#128290; Segment 4 Language Bank: Words &amp; Sentences to Use</div>
+
+        <div class="phrase-category">Clarifying &amp; Spelling Aloud Phrases</div>
+        <ul>
+          <li>"That's <strong>A</strong> as in Alpha / <strong>E</strong> as in Echo / <strong>I</strong> as in India."</li>
+          <li>"Sorry, could you repeat the last three letters?" / "Was that <strong>G</strong> or <strong>J</strong>?"</li>
+          <li>"Let me read that back to make sure I got it right..."</li>
+        </ul>
+
+        <div class="phrase-category">Extra Spelling Bee Words (Tricky Vowels &amp; Silent Letters)</div>
+        <ul>
+          <li><strong>S-C-H-E-D-U-L-E</strong> ("Do we have next week's schedule?")</li>
+          <li><strong>R-E-C-E-I-P-T</strong> ("Keep the receipt in case you need a refund.")</li>
+          <li><strong>C-O-L-L-E-A-G-U-E</strong> ("I'm grabbing coffee with a colleague.")</li>
+          <li><strong>N-E-I-G-H-B-O-U-R</strong> ("My neighbour plays the guitar.")</li>
+          <li><strong>W-E-D-N-E-S-D-A-Y</strong> ("See you next Wednesday afternoon.")</li>
+        </ul>
+
+        <div class="phrase-category">Extra Dictation Items (Prices, Years, Percentages &amp; Codes)</div>
+        <ul>
+          <li><strong>&euro;89.50</strong> (<em>"eighty-nine fifty"</em>) vs. <strong>&euro;1,205</strong> (<em>"one thousand two hundred and five"</em>)</li>
+          <li><strong>1999</strong> (<em>"nineteen ninety-nine"</em>) vs. <strong>2008</strong> (<em>"two thousand and eight"</em>) vs. <strong>2026</strong> (<em>"twenty twenty-six"</em>)</li>
+          <li><strong>13%</strong> (<em>"thirteen percent"</em>) vs. <strong>30%</strong> (<em>"thirty percent"</em>)</li>
+          <li><strong>+39 02 555-0194</strong> (<em>"plus thirty-nine, oh-two, double-five-five, oh-one-nine-four"</em>)</li>
+        </ul>
+
+        <div class="phrase-category">Days &amp; Months Chain Sentence Starters</div>
+        <ul>
+          <li>"On <strong>Monday</strong> mornings, I always start with..."</li>
+          <li>"By <strong>Thursday</strong> afternoon, my energy usually..."</li>
+          <li>"In <strong>August</strong>, almost everyone in Italy..."</li>
+          <li>"In <strong>December</strong>, my favourite tradition is..."</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="break-banner">&#9749; BREAK 2 — 10 MINUTES (02:10 – 02:20)</div>
+
+    <!-- SEGMENT 5 -->
+    <section class="card">
+      <h2>
+        <span>Segment 5: Video Comprehension — "Gist Over Perfection"</span>
+        <span class="time-pill">02:20 – 02:50 (30m)</span>
+      </h2>
+      <div class="callout">
+        <strong>The Psychological Trick:</strong> When watching TV in Italian, you miss 30% of words due to background noise and your brain fills the gaps automatically. In English, you hear 70% and panic about the 30% you missed. Train them to trust the 70%.
+      </div>
+
+      <div class="video-links">
+        <div class="video-card">
+          <a href="https://www.youtube.com/results?search_query=The+Office+Fire+Drill+scene" target="_blank" rel="noopener noreferrer">
+            1. Comedy &amp; Context: "The Office – Fire Drill" &nearr;
+          </a>
+          <p><strong>Round 1 (No Subtitles):</strong> Ask only two questions: <em>What is the emergency? How do people react?</em><br />
+          <strong>Round 2 (English Subtitles):</strong> Re-watch so they match spoken rhythm to words they already know.</p>
+        </div>
+        <div class="video-card">
+          <a href="https://www.youtube.com/results?search_query=BBC+Learning+English+6+Minute+English" target="_blank" rel="noopener noreferrer">
+            2. Real-World B1 Listening: "BBC 6 Minute English" &nearr;
+          </a>
+          <p><strong>Jigsaw Listening:</strong> Assign roles before playing: <em>Student A listens for numbers; Student B listens for the main problem; Student C listens for the solution.</em> Reconstruct the story together.</p>
+        </div>
+      </div>
+
+      <!-- HIGHLIGHTED BOX 5 -->
+      <div class="phrase-box purple-box">
+        <div class="phrase-box-header">&#127911; Segment 5 Language Bank: Words &amp; Sentences to Use</div>
+
+        <div class="phrase-category">Gist &amp; Coping Phrases for Learners</div>
+        <ul>
+          <li>"I didn't catch every single word, but the general idea is..."</li>
+          <li>"From their tone of voice and body language, I think they feel..."</li>
+          <li>"I recognized key words like [X] and [Y], so I guessed that..."</li>
+          <li>"They were speaking quite fast, so I focused on the main point."</li>
+        </ul>
+
+        <div class="phrase-category">Teacher Discussion Prompts (Round 1 &amp; Round 2)</div>
+        <ul>
+          <li><strong>No Subtitles:</strong> "What's the mood in the room&mdash;calm, chaotic, or tense?" / "Who seems in control, and who is panicking?"</li>
+          <li><strong>With English Subtitles:</strong> "Which phrase surprised you once you saw how it's spelled?" / "Did you realize you already knew most of those words?"</li>
+        </ul>
+
+        <div class="phrase-category">Jigsaw Listening Reporting Frames</div>
+        <ul>
+          <li><strong>Student A (Numbers &amp; Facts):</strong> "The key numbers or statistics I heard were..."</li>
+          <li><strong>Student B (Main Problem):</strong> "The main issue they are discussing is..."</li>
+          <li><strong>Student C (Solution / Takeaway):</strong> "The solution or advice they mention at the end is..."</li>
+          <li>
+            <span class="vocab-pill">Get the gist</span>
+            <span class="vocab-pill">Tone of voice</span>
+            <span class="vocab-pill">Body language</span>
+            <span class="vocab-pill">Key takeaway</span>
+            <span class="vocab-pill">In a nutshell</span>
+            <span class="vocab-pill">Basically</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SEGMENT 6 -->
+    <section class="card">
+      <h2>
+        <span>Segment 6: Quick-Fire Chain &amp; Wrap-Up</span>
+        <span class="time-pill">02:50 – 03:00 (10m)</span>
+      </h2>
+      <h3>1. "Either / Or" Rapid Chain (7 mins)</h3>
+      <p>Fast pace, zero overthinking. Student 1 chooses an option, explains <em>why</em> in one full sentence, and throws a new choice to Student 2:</p>
+      <ul>
+        <li>Coffee or tea?</li>
+        <li>Mountains or beach?</li>
+        <li>Read the book or watch the movie?</li>
+        <li>Travel 100 years into the past or 100 years into the future?</li>
+        <li>Give up social media forever or give up TV/streaming forever?</li>
+      </ul>
+
+      <h3>2. Positive Wrap-Up &amp; Course Wishlist (3 mins)</h3>
+      <ul>
+        <li>Praise 2–3 specific phrases or clever answers students produced during the 3 hours.</li>
+        <li><strong>Exit Ticket in Chat:</strong> <em>"Write one topic or real-life situation you definitely want to practice in this course."</em></li>
+      </ul>
+
+      <!-- HIGHLIGHTED BOX 6 -->
+      <div class="phrase-box green-box">
+        <div class="phrase-box-header">&#9889; Segment 6 Language Bank: Words &amp; Sentences to Use</div>
+
+        <div class="phrase-category">Full-Sentence Justification Frames ("Either / Or")</div>
+        <ul>
+          <li>"I'd definitely pick [Option A] because it's much more [practical / relaxing / exciting] for me."</li>
+          <li>"Without a doubt, [Option B]&mdash;I couldn't imagine doing [Option A] every single day."</li>
+          <li>"If I had to choose, I'd go with [Option A], mainly because..."</li>
+        </ul>
+
+        <div class="phrase-category">Extra Rapid-Fire "Either / Or" Prompts</div>
+        <ul>
+          <li>"Work with a small team or work completely solo?"</li>
+          <li>"Weekend city break or countryside escape?"</li>
+          <li>"Send a quick voice note or type a long message?"</li>
+          <li>"Always arrive 15 minutes early or always arrive right on time?"</li>
+          <li>"Learn a new language instantly or learn to play any instrument?"</li>
+        </ul>
+
+        <div class="phrase-category">Teacher Wrap-Up Praise &amp; Student Exit Ticket Frames</div>
+        <ul>
+          <li><strong>Teacher Praise:</strong> "I really liked how you kept speaking even when you paused to search for a word." / "Great natural use of [phrase/tense] earlier."</li>
+          <li><strong>Exit Ticket Examples (for students to copy/adapt):</strong> "I'd love to practice handling unexpected phone calls at work." / "Small talk during coffee breaks and travel situations." / "Sounding more natural when giving my opinion in meetings."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-links">
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer">web</a>
+        <a href="mailto:jwenglish@outlook.it">mail</a>
+        <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer">whatsapp</a>
+      </div>
+      <div>&copy; 2026 James Wynne</div>
+    </footer>
+  </div>
+</body>
+</html>

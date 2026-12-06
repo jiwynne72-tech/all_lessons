@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Déjà Vu: Why Does the Present Feel Like the Past?</title>
+  <link rel="icon" type="image/png" href="jw_trans.png" />
+  <link rel="apple-touch-icon" href="jw_trans.png" />
+  <style>
+    :root {
+      --bg-top: #090d16;
+      --bg-bottom: #111827;
+      --card: rgba(255, 255, 255, 0.055);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --accent-3: #34d399;
+      --warn: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #172554 0%, transparent 45%),
+                  radial-gradient(circle at 85% 20%, #311042 0%, transparent 40%),
+                  linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      color: var(--text-main);
+      line-height: 1.68;
+      min-height: 100vh;
+      padding: 1.75rem 1rem 3.5rem;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .top-utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.1rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+    }
+
+    .home-link:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .level-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .level-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--warn);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 0.15rem;
+    }
+
+    .easy-lesson-link {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: all 0.2s ease;
+    }
+
+    .easy-lesson-link:hover,
+    .easy-lesson-link.active {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-3);
+      color: #a7f3d0;
+    }
+
+    .mode-toggle-btn {
+      background: rgba(251, 191, 36, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: var(--warn);
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-toggle-btn:hover {
+      background: rgba(251, 191, 36, 0.28);
+    }
+
+    .easy-only {
+      display: none;
+    }
+
+    body.easy-mode .easy-only {
+      display: block;
+    }
+
+    body.easy-mode .hard-only {
+      display: none;
+    }
+
+    .easy-banner {
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #d1fae5;
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.9rem;
+    }
+
+    header {
+      padding: 2rem 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-top: 3px solid var(--accent);
+      border-radius: 20px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-bottom: 1.5rem;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .audio-btn {
+      background: rgba(167, 139, 250, 0.15);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: var(--accent-2);
+      padding: 0.4rem 0.85rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      background: rgba(167, 139, 250, 0.28);
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 4vw, 2.35rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-pill {
+      background: var(--card);
+      color: var(--text-muted);
+      border: 1px solid var(--card-border);
+      padding: 0.5rem 0.9rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .nav-pill:hover {
+      color: #ffffff;
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 1.65rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      margin-bottom: 1.35rem;
+    }
+
+    .step-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      margin-right: 0.5rem;
+      vertical-align: middle;
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #ffffff;
+    }
+
+    .section-header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .section-header-flex h2 {
+      margin-bottom: 0;
+    }
+
+    .verb-thumb {
+      width: 96px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .reading-passage p {
+      color: #e5e7eb;
+      margin-bottom: 1rem;
+      font-size: 1.01rem;
+    }
+
+    .reading-passage p:last-child {
+      margin-bottom: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      margin-top: 1.2rem;
+    }
+
+    .mini-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 1.15rem;
+    }
+
+    .mini-card h3 {
+      font-size: 1.02rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .mini-card p {
+      font-size: 0.91rem;
+      color: #d1d5db;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      background: rgba(167, 139, 250, 0.16);
+      color: var(--accent-2);
+    }
+
+    .vocab-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .vocab-table th,
+    .vocab-table td {
+      text-align: left;
+      padding: 0.85rem 0.75rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.94rem;
+      vertical-align: top;
+    }
+
+    .vocab-table th {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .vocab-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .verb-pattern {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--warn);
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    .speak-mini {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e5e7eb;
+      border-radius: 6px;
+      padding: 0.15rem 0.45rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+      margin-left: 0.35rem;
+    }
+
+    .speak-mini:hover {
+      border-color: var(--accent);
+    }
+
+    .quiz-item {
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .quiz-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .quiz-q {
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      color: #ffffff;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-main);
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.18s ease;
+    }
+
+    .opt-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .opt-btn.correct {
+      background: rgba(52, 211, 153, 0.18);
+      border-color: var(--accent-3);
+      color: #ecfdf5;
+    }
+
+    .opt-btn.wrong {
+      background: rgba(248, 113, 113, 0.18);
+      border-color: #f87171;
+      color: #fef2f2;
+    }
+
+    .feedback {
+      margin-top: 0.55rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .reading-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .reading-list li {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 12px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.93rem;
+      color: #d1d5db;
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+
+    input, textarea {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.93rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .submit-btn {
+      align-self: flex-start;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: #03101e;
+      font-weight: 700;
+      border: none;
+      padding: 0.7rem 1.25rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2.2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--card-border);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B1/B2">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="General / Self-Study">
+    <meta name="lesson-topic" content="Déjà Vu: Memory Glitches &amp; French-to-English Loanwords">
+    <meta name="description" content="Interactive study guide exploring the neuroscience of déjà vu, French loanwords in English, key verbs, and comprehension exercises.">
+    <meta name="keywords" content="deja vu, neuroscience, memory, French loanwords, TTS audio, vocabulary, comprehension">
+</head>
+<body>
+  <div class="container">
+    <div class="top-utility-bar">
+      <a href="index.html" class="home-link">&larr; Home (index.html)</a>
+      <div class="level-switcher">
+        <span class="level-label">Easier Versions:</span>
+        <a href="spell_pron.html?level=easy" class="easy-lesson-link">1. Spelling &amp; Pronunciation</a>
+        <a href="deja_vu.html?level=easy" class="easy-lesson-link active" onclick="selectEasyLevel(event, 'deja_vu.html')">2. Déjà Vu</a>
+        <a href="days_planets.html?level=easy" class="easy-lesson-link">3. Days &amp; Planets</a>
+        <a href="beer.html?level=easy" class="easy-lesson-link">4. Beer &amp; Gin</a>
+        <button type="button" id="levelToggleBtn" class="mode-toggle-btn" onclick="toggleDifficulty()">Switch to Harder Version</button>
+      </div>
+    </div>
+
+    <header>
+      <div class="header-top">
+        <div class="tag">Student Study Guide &bull; Psychology &amp; Language</div>
+        <button class="audio-btn" onclick="readArticle()">&#128266; Listen to Reading Passage</button>
+      </div>
+      <h1>Déjà Vu: Why Does the Present Feel Like the Past?</h1>
+      <p>Explore the neuroscience behind memory glitches, useful French-to-English loanwords, and interactive practice exercises.</p>
+    </header>
+
+    <nav class="nav-pills">
+      <a class="nav-pill" href="#reading">1. Reading</a>
+      <a class="nav-pill" href="#vocabulary">2. Key Vocabulary</a>
+      <a class="nav-pill" href="#verbs">3. Key Verbs</a>
+      <a class="nav-pill" href="#quiz">4. Comprehension Test</a>
+      <a class="nav-pill" href="#further-reading">5. Further Reading</a>
+      <a class="nav-pill" href="#feedback">6. Feedback / Request Lessons</a>
+    </nav>
+
+    <!-- 1. READING SECTION -->
+    <section id="reading" class="card">
+      <h2><span class="step-badge">Reading</span> Inside the Brain's Familiarity Glitch</h2>
+      <div class="easy-banner easy-only">
+        <strong>Easier Reading Mode Active:</strong> Shorter, clearer sentences with key ideas highlighted. Click <em>Switch to Harder Version</em> above at any time to return to the full text.
+      </div>
+      <div class="reading-passage" id="reading-text">
+        <div class="hard-only">
+          <p>Imagine sitting in a café with a friend when, without warning, an overwhelming sensation washes over you: you feel completely certain that you have lived this exact moment before. You recognize the angle of the afternoon light on the table, the rhythm of your friend's voice, and even the sentence they are about to speak next. This eerie yet harmless phenomenon is known in English as <em>déjà vu</em>, a phrase borrowed directly from French that literally translates to "already seen." Roughly two-thirds of all people report experiencing it at least once in their lives, most frequently during late adolescence and young adulthood.</p>
+
+          <p>For decades, people wondered whether déjà vu meant that a brand-new experience had accidentally slipped straight into long-term memory storage before being registered as new. Modern cognitive neuroscience points to a closely related explanation. Normally, stabilizing short-term impressions into long-term memories takes time and deep sleep. Déjà vu appears to occur when the temporal lobe sends a premature signal of familiarity before the brain has actually retrieved a matching memory from its archives. Using functional MRI brain scans, researchers such as Akira O'Connor discovered that the frontal regions of the brain become highly active during déjà vu, acting like an internal fact-checker that resolves the conflict between a false sense of familiarity and the absence of any real record.</p>
+
+          <p>Psychologists also highlight two everyday triggers for this sensation. The first is split perception: if your attention is briefly distracted while glancing at a new room and then snaps back a fraction of a second later, your brain processes the same scene twice in rapid succession, mistaking the first fleeting glance for an older memory. The second is Gestalt familiarity, which happens when a new room or conversation shares the exact spatial layout, lighting, or emotional atmosphere of a place you visited years ago. Rather than signaling a memory disorder, déjà vu is widely regarded by scientists as a healthy sign that your brain's memory-monitoring system is alert and working properly.</p>
+        </div>
+
+        <div class="easy-only">
+          <p>Imagine you are in a café with a friend. Suddenly, you feel 100% sure that you lived this exact moment in the past. You feel like you know the light on the table and what your friend will say next. In English, we call this feeling <strong>déjà vu</strong>. It is a French phrase that means "already seen." About two out of three people feel it at least once, mostly when they are teenagers or young adults.</p>
+
+          <p>Scientists used brain scans to study what happens during déjà vu. Normally, your brain needs time and sleep to save new memories. During déjà vu, one part of the brain sends a fast "I know this!" signal before checking your real memories. Then the front part of your brain checks the facts and realizes there is no real past memory.</p>
+
+          <p>Two common things can cause déjà vu. First, <strong>split perception</strong>: you look quickly at a room, get distracted for a split second, and look again. Your brain sees the room twice and thinks the first quick look was a memory from the past. Second, <strong>Gestalt familiarity</strong>: a new room has the same shape, furniture, or feeling as a place you visited years ago. Scientists say déjà vu is not a problem—it shows your brain's memory checker is healthy and active.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="mini-card">
+          <span class="badge">Memory Monitoring</span>
+          <h3>Frontal Lobe Fact-Check</h3>
+          <p>Your temporal lobe says "I know this," while your frontal lobe double-checks the archive and flags the false alarm.</p>
+        </div>
+        <div class="mini-card">
+          <span class="badge">Sensory Timing</span>
+          <h3>Split-Perception Delay</h3>
+          <p>Two rapid glances separated by a tiny distraction make the first glance feel like a distant memory.</p>
+        </div>
+        <div class="mini-card">
+          <span class="badge">Pattern Matching</span>
+          <h3>Gestalt Familiarity</h3>
+          <p>A new room mirrors the furniture layout or geometry of an old place you have forgotten.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KEY VOCABULARY -->
+    <section id="vocabulary" class="card">
+      <h2><span class="step-badge">Vocabulary</span> Key Words &amp; French Loanwords</h2>
+      <div style="overflow-x: auto;">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>Term / Phrase</th>
+              <th>Meaning</th>
+              <th>Example Sentence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Déjà vu</strong> <button class="speak-mini" onclick="speakWord('Déjà vu')">&#128266;</button></td>
+              <td>(French: "already seen") The sudden feeling that a current situation has already been experienced.</td>
+              <td>"Walking into the unfamiliar station gave me a sudden wave of <strong>déjà vu</strong>."</td>
+            </tr>
+            <tr>
+              <td><strong>Jamais vu</strong> <button class="speak-mini" onclick="speakWord('Jamais vu')">&#128266;</button></td>
+              <td>(French: "never seen") The opposite sensation, when a familiar word or face suddenly looks completely strange.</td>
+              <td>"After writing the word 'door' thirty times, I experienced <strong>jamais vu</strong>."</td>
+            </tr>
+            <tr>
+              <td><strong>Presque vu</strong> <button class="speak-mini" onclick="speakWord('Presque vu')">&#128266;</button></td>
+              <td>(French: "almost seen") The tip-of-the-tongue feeling of being on the verge of remembering something.</td>
+              <td>"I know the actor's name, it is right on the tip of my tongue; pure <strong>presque vu</strong>."</td>
+            </tr>
+            <tr>
+              <td><strong>Eerie (adjective)</strong> <button class="speak-mini" onclick="speakWord('Eerie')">&#128266;</button></td>
+              <td>Strange, mysterious, and slightly unsettling in a quiet way.</td>
+              <td>"There was an <strong>eerie</strong> silence in the empty hallway."</td>
+            </tr>
+            <tr>
+              <td><strong>Premature (adjective)</strong> <button class="speak-mini" onclick="speakWord('Premature')">&#128266;</button></td>
+              <td>Occurring or done too soon, before the proper or usual time.</td>
+              <td>"The brain fires a <strong>premature</strong> signal of familiarity before checking past records."</td>
+            </tr>
+            <tr>
+              <td><strong>Fleeting (adjective)</strong> <button class="speak-mini" onclick="speakWord('Fleeting')">&#128266;</button></td>
+              <td>Lasting for only a very short time; brief.</td>
+              <td>"A <strong>fleeting</strong> glance at the café window triggered the memory illusion."</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. KEY VERBS -->
+    <section id="verbs" class="card">
+      <div class="section-header-flex">
+        <h2><span class="step-badge">Grammar &amp; Action</span> Key Verbs from the Text</h2>
+        <img src="deja-vu-guide.jpg" alt="Déjà vu study guide" class="verb-thumb">
+      </div>
+      <div style="overflow-x: auto;">
+        <table class="vocab-table">
+          <thead>
+            <tr>
+              <th>Verb &amp; Forms</th>
+              <th>Clear Meaning (How It Works)</th>
+              <th>Example in Context</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <strong>retrieve</strong> <button class="speak-mini" onclick="speakWord('retrieve')">&#128266;</button>
+                <span class="verb-pattern">Past: retrieved &bull; Participle: retrieved (regular)</span>
+              </td>
+              <td><strong>To find and bring back stored information or a memory.</strong> Often used with files, data, or memories stored in the brain.</td>
+              <td>The brain tries to <strong>retrieve</strong> a matching record from long-term memory.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>trigger</strong> <button class="speak-mini" onclick="speakWord('trigger')">&#128266;</button>
+                <span class="verb-pattern">Past: triggered &bull; Participle: triggered (regular)</span>
+              </td>
+              <td><strong>To cause a reaction, feeling, or event to start suddenly.</strong> One small thing sets off a larger response.</td>
+              <td>A familiar room layout can <strong>trigger</strong> a strong sense of recognition.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>resolve</strong> <button class="speak-mini" onclick="speakWord('resolve')">&#128266;</button>
+                <span class="verb-pattern">Past: resolved &bull; Participle: resolved (regular)</span>
+              </td>
+              <td><strong>To settle or fix a problem, disagreement, or confusion.</strong> Shows that a conflict has reached a clear answer.</td>
+              <td>The frontal lobe works quickly to <strong>resolve</strong> the conflict between feeling and fact.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>glance</strong> <button class="speak-mini" onclick="speakWord('glance')">&#128266;</button>
+                <span class="verb-pattern">Past: glanced &bull; Participle: glanced (regular)</span>
+              </td>
+              <td><strong>To take a very fast, brief look at something.</strong> Usually followed by <em>at</em> (e.g., <em>glance at a clock</em>).</td>
+              <td>She <strong>glanced</strong> at the table before turning back to her friend.</td>
+            </tr>
+            <tr>
+              <td>
+                <strong>mistake</strong> <button class="speak-mini" onclick="speakWord('mistake')">&#128266;</button>
+                <span class="verb-pattern">Past: mistook &bull; Participle: mistaken (irregular)</span>
+              </td>
+              <td><strong>To confuse one thing with another by accident.</strong> Common pattern: <em>mistake A for B</em>.</td>
+              <td>Your mind can <strong>mistake</strong> a split-second perception for an older memory.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. COMPREHENSION TEST -->
+    <section id="quiz" class="card">
+      <h2><span class="step-badge">Practice</span> Comprehension Test</h2>
+
+      <div class="quiz-item">
+        <div class="quiz-q">1. Which French loanword describes looking at a familiar word or face and suddenly feeling it looks completely strange?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q1', 'Not quite. Déjà vu means already seen.')">A. Déjà vu</button>
+          <button class="opt-btn" onclick="checkAnswer(this, true, 'q1', 'Correct! Jamais vu (never seen) is the opposite sensation of déjà vu.')">B. Jamais vu</button>
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q1', 'Not quite. Presque vu is the tip-of-the-tongue feeling.')">C. Presque vu</button>
+        </div>
+        <div class="feedback" id="q1"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">2. According to modern neuroimaging studies, what are the frontal regions of the brain doing during déjà vu?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q2', 'Incorrect. Healthy young brains actually experience déjà vu more often.')">A. Shutting down permanent memory storage</button>
+          <button class="opt-btn" onclick="checkAnswer(this, true, 'q2', 'Spot on! The frontal lobe acts like a fact-checker, catching and correcting a false familiarity signal.')">B. Fact-checking and resolving a false signal of familiarity</button>
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q2', 'Incorrect. Deep sleep is normally required for full memory consolidation.')">C. Replaying dreams from childhood</button>
+        </div>
+        <div class="feedback" id="q2"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">3. How does "split perception" create a déjà vu sensation?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkAnswer(this, true, 'q3', 'Correct! Two rapid glances separated by a tiny distraction make the first glance feel like an older memory.')">A. Two rapid glances separated by a brief distraction make the first glance feel like a past memory</button>
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q3', 'Incorrect. That describes Gestalt familiarity.')">B. Entering a room with identical furniture to your childhood bedroom</button>
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q3', 'Incorrect. Déjà vu is a normal cognitive phenomenon.')">C. Sleeping for fewer than four hours</button>
+        </div>
+        <div class="feedback" id="q3"></div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">4. What does scientific research conclude about people who experience déjà vu occasionally?</div>
+        <div class="options">
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q4', 'Incorrect. It is most common in healthy young adults.')">A. It is an early sign of memory loss</button>
+          <button class="opt-btn" onclick="checkAnswer(this, true, 'q4', 'Correct! It indicates a healthy, active memory-monitoring system.')">B. It is a healthy sign that the brain's memory-monitoring system is working properly</button>
+          <button class="opt-btn" onclick="checkAnswer(this, false, 'q4', 'Not quite. Roughly two-thirds of people experience it.')">C. Only people who speak French experience it</button>
+        </div>
+        <div class="feedback" id="q4"></div>
+      </div>
+    </section>
+
+    <!-- 5. SUGGESTED FURTHER READING -->
+    <section id="further-reading" class="card">
+      <h2><span class="step-badge">Explore More</span> Suggested Further Reading</h2>
+      <ul class="reading-list">
+        <li><strong>The Déjà Vu Experience</strong> by Alan S. Brown - A clear, engaging scientific overview of cognitive theories, split perception, and familiarity illusions.</li>
+        <li><strong>Remember: The Science of Memory and the Art of Forgetting</strong> by Lisa Genova - Explains how human memory is formed, stored, and retrieved in accessible, everyday English.</li>
+        <li><strong>The Man Who Mistook His Wife for a Hat</strong> by Oliver Sacks - Classic neurological case studies exploring how perception and memory shape human reality.</li>
+      </ul>
+    </section>
+
+    <!-- 6. FEEDBACK / REQUEST LESSONS FORM -->
+    <section id="feedback" class="card">
+      <h2><span class="step-badge">Your Voice</span> Feedback / Request Lessons</h2>
+      <p style="color: #d1d5db; font-size: 0.94rem;">Have a question about today's reading or want to request a topic for a future lesson and video? Send your message directly to James.</p>
+      <form class="feedback-form" onsubmit="sendFeedback(event)">
+        <div class="form-row">
+          <input type="text" id="fb-name" placeholder="Your name (optional)">
+          <input type="text" id="fb-topic" placeholder="Subject or lesson request idea" required>
+        </div>
+        <textarea id="fb-message" rows="3" placeholder="Write your feedback or lesson request here..." required></textarea>
+        <button type="submit" class="submit-btn">Send to jwenglish@outlook.it</button>
+      </form>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">
+          <img src="jw_trans.png" alt="JW Consulting" style="height: 36px; width: auto;">
+        </a>
+        <div class="footer-links">
+          <a href="mailto:jwenglish@outlook.it">email</a>
+          <span>|</span>
+          <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">website</a>
+          <span>|</span>
+          <a href="https://wa.me/393515136723" target="_blank" rel="noopener">whatsapp</a>
+          <span>|</span>
+          <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener" class="yt-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+            </svg>
+            <span>youtube</span>
+          </a>
+        </div>
+        <div>&copy; 2026 JW Consulting</div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function setDifficulty(isEasy) {
+      document.body.classList.toggle('easy-mode', isEasy);
+      const btn = document.getElementById('levelToggleBtn');
+      if (btn) {
+        btn.textContent = isEasy ? 'Switch to Harder Version' : 'Switch to Easier Version';
+      }
+      const url = new URL(window.location.href);
+      if (isEasy) {
+        url.searchParams.set('level', 'easy');
+      } else {
+        url.searchParams.delete('level');
+      }
+      window.history.replaceState({}, '', url);
+    }
+
+    function toggleDifficulty() {
+      const isCurrentlyEasy = document.body.classList.contains('easy-mode');
+      setDifficulty(!isCurrentlyEasy);
+    }
+
+    function selectEasyLevel(e, page) {
+      if (window.location.pathname.endsWith(page)) {
+        e.preventDefault();
+        setDifficulty(true);
+      }
+    }
+
+    if (new URLSearchParams(window.location.search).get('level') === 'easy') {
+      setDifficulty(true);
+    }
+
+    function speakWord(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+
+    function readArticle() {
+      const activeContainer = document.body.classList.contains('easy-mode')
+        ? document.querySelector('#reading-text .easy-only')
+        : document.querySelector('#reading-text .hard-only');
+      const text = activeContainer ? activeContainer.innerText : document.getElementById('reading-text').innerText;
+      speakWord(text);
+    }
+
+    function checkAnswer(btn, isCorrect, feedbackId, message) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.opt-btn').forEach(b => {
+        b.classList.remove('correct', 'wrong');
+      });
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      const fb = document.getElementById(feedbackId);
+      fb.style.color = isCorrect ? '#34d399' : '#f87171';
+      fb.textContent = message;
+    }
+
+    function sendFeedback(e) {
+      e.preventDefault();
+      const name = document.getElementById('fb-name').value.trim() || 'Student';
+      const topic = document.getElementById('fb-topic').value.trim();
+      const message = document.getElementById('fb-message').value.trim();
+      const subject = encodeURIComponent('Feedback / Lesson Request: ' + topic);
+      const body = encodeURIComponent('From: ' + name + '\nPage: Déjà Vu (deja_vu.html)\n\n' + message);
+      window.location.href = 'mailto:jwenglish@outlook.it?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2 ED 5 - Trinity Online | 2-Hour Flexible Lesson Plan</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            navy: '#1e293b',
+                            teal: '#0d9488',
+                            tealLight: '#f0fdfa',
+                            amber: '#d97706',
+                            amberLight: '#fffbeb',
+                            indigo: '#4f46e5',
+                            indigoLight: '#eef2ff',
+                            rose: '#e11d48',
+                            roseLight: '#fff1f2'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B2">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="B2 ED 5 (Trinity Online)">
+    <meta name="lesson-date" content="2026-12-03">
+    <meta name="lesson-topic" content="B2 ED 5 Trinity Online: 2-Hour Flexible Speaking &amp; Writing Lesson Plan">
+    <meta name="description" content="2-hour flexible evening lesson plan (03/12/2026) targeting B2 communicative fluency for Trinity ISE II and GESE Grades 7–8.">
+    <meta name="keywords" content="B2, Trinity ISE II, GESE 7-8, 03/12/2026, 2-hour lesson plan, communicative fluency">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- Top Navigation / Header Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col md:flex-row items-center justify-between gap-4">
+            
+            <!-- Left: Logo & Course Title -->
+            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-3.5">
+                    <img 
+                        src="https://jiwynne72-tech.github.io/james/my%20logo%20en2.png" 
+                        alt="James Wynne English Logo" 
+                        class="h-11 w-auto object-contain rounded-lg"
+                        onerror="this.onerror=null; this.src='https://placehold.co/120x44/1e293b/ffffff?text=JW+English';"
+                    >
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800">
+                                CEFR B2 • Trinity Focus
+                            </span>
+                            <span class="text-xs text-slate-400 hidden sm:inline">120 Mins (Flexible)</span>
+                        </div>
+                        <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight mt-0.5">
+                            B2 ED 5 - Trinity Online <span class="font-normal text-slate-500 text-sm">(Lezione regolare)</span>
+                        </h1>
+                        <p class="text-xs text-slate-500 hidden sm:block">
+                            2-Hour Flexible Lesson Plan: Speaking &amp; Listening / Writing &amp; Talking
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: Live Controls (Screen-Share Toggle & Session Timer) -->
+            <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-end border-t md:border-t-0 pt-2 md:pt-0 border-slate-100">
+                
+                <!-- Screen Share / Teacher Notes Toggle -->
+                <button 
+                    id="toggleModeBtn" 
+                    onclick="toggleTeacherNotes()"
+                    class="flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all border border-slate-200 bg-slate-100 hover:bg-slate-200 text-slate-700 shadow-xs"
+                    title="Hide teacher notes and pacing guides when sharing your screen with students"
+                >
+                    <svg id="eyeIcon" class="w-4 h-4 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                    </svg>
+                    <span id="modeLabel">Teacher View</span>
+                </button>
+
+                <!-- Live 2-Hour Countdown Timer -->
+                <div class="flex items-center gap-1.5 bg-slate-900 text-white px-3 py-1.5 rounded-xl shadow-xs">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" id="timerDot"></span>
+                    <span id="timerDisplay" class="font-mono text-sm font-semibold tracking-wider">120:00</span>
+                    <button onclick="toggleTimer()" id="timerBtn" class="ml-1 p-1 hover:bg-slate-700 rounded-lg text-xs text-teal-300 font-medium transition">
+                        Start
+                    </button>
+                    <button onclick="resetTimer()" class="p-1 hover:bg-slate-700 rounded-lg text-xs text-slate-400 transition" title="Reset to 120 mins">
+                        ↺
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+        <!-- Lesson Philosophy & Progress Banner (Teacher Note friendly) -->
+        <section class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="space-y-1 max-w-3xl">
+                    <div class="flex items-center gap-2">
+                        <span class="text-lg">🎯</span>
+                        <h2 class="text-sm font-bold uppercase tracking-wider text-teal-700">Lesson Vibe &amp; Trinity Philosophy</h2>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        <strong>First Evening Session:</strong> Keep energy warm, conversational, and low-pressure. We are building authentic <span class="text-slate-900 font-medium">B2 communicative fluency</span>—asking follow-up questions, justifying opinions, active listening, and structuring arguments—so students naturally master <em>Trinity ISE II / GESE 7–8</em> mechanics without feeling like they are sitting a mock test.
+                    </p>
+                </div>
+
+                <!-- Interactive Progress Bar -->
+                <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200/80 min-w-[240px]">
+                    <div class="flex justify-between items-center text-xs font-semibold text-slate-600 mb-1.5">
+                        <span>Session Progress</span>
+                        <span id="progressText" class="text-teal-700">0 / 5 Stages</span>
+                    </div>
+                    <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="progressBar" class="bg-teal-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between text-[11px] text-slate-400 mt-1.5">
+                        <span>Target: 120 mins</span>
+                        <button onclick="toggleBreakBanner()" class="text-amber-600 hover:underline font-medium">+ Toggle 5m Break</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Optional Mid-Lesson Break Reminder -->
+            <div id="breakBanner" class="hidden mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-between text-xs text-amber-900">
+                <div class="flex items-center gap-2">
+                    <span class="text-base">☕</span>
+                    <span><strong>Suggested Screen Break (around 60 mins):</strong> Give students 5 minutes away from the camera after Stage 3 before diving into Reading/Writing.</span>
+                </div>
+                <button onclick="toggleBreakBanner()" class="text-amber-700 font-bold px-2 py-1 hover:bg-amber-100 rounded-lg">Dismiss</button>
+            </div>
+        </section>
+
+        <!-- Quick Stage Navigation Pills -->
+        <nav class="flex flex-wrap items-center gap-2" aria-label="Lesson Stages">
+            <a href="#stage-1" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-100/80 text-amber-900 hover:bg-amber-200 transition">1. Talking &amp; Icebreaker (20m)</a>
+            <a href="#stage-2" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-teal-100/80 text-teal-900 hover:bg-teal-200 transition">2. Interactive Speaking (30m)</a>
+            <a href="#stage-3" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-100/80 text-indigo-900 hover:bg-indigo-200 transition">3. Active Listening (25m)</a>
+            <a href="#stage-4" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-rose-100/80 text-rose-900 hover:bg-rose-200 transition">4. Writing Lab (30m)</a>
+            <a href="#stage-5" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-200/80 text-slate-800 hover:bg-slate-300 transition">5. Wrap-Up &amp; Topic Seed (15m)</a>
+        </nav>
+
+        <!-- STAGE 1: TALKING (WARM-UP & RAPPORT) -->
+        <article id="stage-1" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden transition-all">
+            <div class="border-b border-slate-100 bg-amber-50/50 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" onchange="updateProgress()" class="stage-check w-5 h-5 rounded-md text-teal-600 focus:ring-teal-500 border-slate-300 cursor-pointer">
+                    </label>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 uppercase tracking-wide">Talking</span>
+                            <span class="text-xs font-medium text-slate-500">00:00 – 00:20 (Flex: 15–25 mins)</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">Stage 1: "Two Truths &amp; A Bold Opinion" (Icebreaker)</h3>
+                    </div>
+                </div>
+                <span class="teacher-only inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-amber-200 text-amber-800">
+                    🎓 Trinity Link: Personalisation &amp; Spontaneous Interaction
+                </span>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Student-Facing Prompt Card (Great for Screen Sharing) -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">💬 On-Screen Prompt for Students</h4>
+                        <p class="text-sm font-medium text-slate-800 mb-3">
+                            Introduce yourself briefly, then share <strong>three statements</strong> about your life, hobbies, or worldview:
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-500 font-bold">1.</span>
+                                <span><strong>One true fact</strong> about a skill, hobby, or travel experience you have.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-500 font-bold">2.</span>
+                                <span><strong>One plausible fib</strong> (something untrue that sounds believable).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-amber-500 font-bold">3.</span>
+                                <span><strong>One "unpopular" or bold opinion</strong> on modern life (e.g., technology, work-life balance, food, cities vs. nature).</span>
+                            </li>
+                        </ul>
+                        <div class="mt-4 pt-3 border-t border-slate-200 flex flex-wrap gap-2">
+                            <span class="text-xs font-semibold text-slate-500 mr-1">Useful B2 Phrases:</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200 text-xs text-slate-700">"What makes you say that?"</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200 text-xs text-slate-700">"I see where you're coming from, though..."</span>
+                            <span class="px-2.5 py-1 bg-white rounded-lg border border-slate-200 text-xs text-slate-700">"Honestly, I'm not convinced because..."</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Notes & Flexibility Box -->
+                <div class="teacher-only bg-amber-50/40 rounded-xl p-4 border border-amber-200/70 space-y-3 text-xs text-slate-700">
+                    <h4 class="font-bold text-amber-900 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📋</span> Teacher Notes &amp; Flex Options
+                    </h4>
+                    <p><strong>Goal:</strong> Assess baseline fluency, grammar range, and confidence without correcting errors mid-flow. Jot down 3–4 nice B2 phrases or gentle upgrades for delayed feedback.</p>
+                    <p><strong>Group Rule:</strong> After each person speaks, at least <em>two classmates</em> must ask a follow-up question before guessing the fib.</p>
+                    <div class="p-2.5 bg-white rounded-lg border border-amber-200/80">
+                        <span class="font-bold text-amber-800 block mb-0.5">⚡ Flex-Time Adjustment:</span>
+                        If the class is lively and chatty, let this run to 25 mins—it sets the social safety for the whole course! If shy, model yours first to break the ice.
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- STAGE 2: SPEAKING (INTERACTIVE DILEMMAS) -->
+        <article id="stage-2" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden transition-all">
+            <div class="border-b border-slate-100 bg-teal-50/60 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" onchange="updateProgress()" class="stage-check w-5 h-5 rounded-md text-teal-600 focus:ring-teal-500 border-slate-300 cursor-pointer">
+                    </label>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-teal-100 text-teal-800 uppercase tracking-wide">Speaking</span>
+                            <span class="text-xs font-medium text-slate-500">00:20 – 00:50 (Flex: 25–35 mins)</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">Stage 2: "The Advice Clinic" – Real-World Dilemmas</h3>
+                    </div>
+                </div>
+                <span class="teacher-only inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-teal-200 text-teal-800">
+                    🎓 Trinity Link: Interactive Task (Turn-Taking &amp; Speculating)
+                </span>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-4">
+                    <p class="text-sm text-slate-600">
+                        Choose <strong>one or two scenarios</strong> below. Students work together (or in Breakout Rooms) to explore the problem, ask clarifying questions, and agree on practical advice.
+                    </p>
+
+                    <!-- Interactive Scenario Switcher -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 transition">
+                            <span class="text-xs font-bold text-teal-700 uppercase">Scenario A • Lifestyle &amp; Work</span>
+                            <h5 class="font-bold text-slate-900 text-sm mt-1">The "Digital Nomad" Offer</h5>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                "I've been offered a 1-year remote contract with great pay, meaning I could live anywhere. However, I'd have to leave my close-knit local team and work awkward evening hours. I'm torn!"
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 transition">
+                            <span class="text-xs font-bold text-teal-700 uppercase">Scenario B • Community &amp; Environment</span>
+                            <h5 class="font-bold text-slate-900 text-sm mt-1">The Neighborhood Green Space</h5>
+                            <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">
+                                "Our town council wants to turn an old, unused lot into either a free community garden or a modern co-working café with EV chargers. Both have pros and cons—what should we campaign for?"
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- B2 Language Toolkit -->
+                    <div class="bg-teal-50/50 rounded-xl p-3.5 border border-teal-100">
+                        <span class="text-xs font-bold text-teal-900 block mb-2">🛠️ B2 Language Toolkit (Modals, Conditionals &amp; Speculation):</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-700">
+                            <div class="bg-white px-3 py-1.5 rounded-lg border border-teal-100">• "Have you considered + <em>-ing</em>...?"</div>
+                            <div class="bg-white px-3 py-1.5 rounded-lg border border-teal-100">• "If I were in your shoes, I'd probably..."</div>
+                            <div class="bg-white px-3 py-1.5 rounded-lg border border-teal-100">• "On the one hand..., yet on the other..."</div>
+                            <div class="bg-white px-3 py-1.5 rounded-lg border border-teal-100">• "There's a strong chance that might lead to..."</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Notes -->
+                <div class="teacher-only bg-teal-50/40 rounded-xl p-4 border border-teal-200/70 space-y-3 text-xs text-slate-700">
+                    <h4 class="font-bold text-teal-900 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📋</span> Teacher Notes &amp; Flex Options
+                    </h4>
+                    <p><strong>Secret Trinity Prep:</strong> In the Trinity Interactive Task, students must <em>take responsibility</em> for the conversation by asking questions rather than waiting passively. Tell them: <em>"Don't give advice immediately—ask me 3 questions first to understand my situation!"</em></p>
+                    <p><strong>Roleplay Twist:</strong> You play the person with the dilemma for 5 minutes; students interrogate you! Then swap so pairs discuss Scenario B.</p>
+                    <div class="p-2.5 bg-white rounded-lg border border-teal-200/80">
+                        <span class="font-bold text-teal-800 block mb-0.5">⚡ Flex-Time Adjustment:</span>
+                        Small class (2–4 students)? Keep everyone in the main room. Larger class (5+ students)? Use 8-minute Breakout Rooms for Scenario B.
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- STAGE 3: LISTENING (NOTE-TAKING & GIST/DETAIL) -->
+        <article id="stage-3" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden transition-all">
+            <div class="border-b border-slate-100 bg-indigo-50/60 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" onchange="updateProgress()" class="stage-check w-5 h-5 rounded-md text-teal-600 focus:ring-teal-500 border-slate-300 cursor-pointer">
+                    </label>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 uppercase tracking-wide">Listening</span>
+                            <span class="text-xs font-medium text-slate-500">00:50 – 01:15 (Flex: 20–25 mins)</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">Stage 3: Live Mini-Talk &amp; Smart Note-Taking</h3>
+                    </div>
+                </div>
+                <span class="teacher-only inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-indigo-200 text-indigo-800">
+                    🎓 Trinity Link: ISE II Independent Listening (Gist + Key Facts)
+                </span>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700">🎧 Listening Challenge: "The 4-Day Work Week Experiment"</h4>
+                            <span class="text-xs bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded-md font-medium">2 Listens</span>
+                        </div>
+                        <p class="text-sm text-slate-700">
+                            Listen to a short 90-second talk about modern working habits. Keep a pen and paper (or digital notepad) ready!
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <span class="text-xs font-bold text-slate-900 block">1st Listen: The Big Picture</span>
+                                <p class="text-xs text-slate-600 mt-1">What is the speaker's overall attitude? Note down <strong>two benefits</strong> mentioned.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-slate-200">
+                                <span class="text-xs font-bold text-slate-900 block">2nd Listen: Specific Details</span>
+                                <p class="text-xs text-slate-600 mt-1">Note down: (1) What happened to productivity? (2) What is the main challenge for customer-facing businesses?</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Collapsible Teacher Read-Aloud Script (Hidden in Student View automatically!) -->
+                    <div class="teacher-only border border-indigo-200 rounded-xl overflow-hidden">
+                        <button onclick="toggleScript()" class="w-full px-4 py-2.5 bg-indigo-50 hover:bg-indigo-100/80 text-left text-xs font-bold text-indigo-900 flex items-center justify-between transition">
+                            <span>🎙️ Teacher Live Read-Aloud Script (Click to Show/Hide Script)</span>
+                            <span id="scriptChevron">▼</span>
+                        </button>
+                        <div id="listeningScript" class="hidden p-4 bg-white text-xs text-slate-700 leading-relaxed space-y-2 border-t border-indigo-100">
+                            <p class="italic text-slate-500">Read at a natural B2 conversational pace (~130 wpm), pausing briefly between paragraphs:</p>
+                            <p>"Over the past few years, dozens of companies across Europe have trialed a four-day working week—with no reduction in pay. Initially, critics worried that output would drop dramatically. Yet surprisingly, most trials showed that productivity either stayed the same or actually improved, largely because staff felt more focused and cut out unnecessary meetings.</p>
+                            <p>Beyond productivity, employees reported significantly lower burnout rates and better sleep, while companies noticed fewer sick days and higher staff retention. However, it isn't a magic solution for every sector. Industries like healthcare, hospitality, and retail—where customer-facing staff are needed seven days a week—face serious scheduling headaches and higher staffing costs. Ultimately, experts suggest that flexibility, rather than a rigid one-size-fits-all rule, is the real future of work."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Notes -->
+                <div class="teacher-only bg-indigo-50/40 rounded-xl p-4 border border-indigo-200/70 space-y-3 text-xs text-slate-700">
+                    <h4 class="font-bold text-indigo-900 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📋</span> Teacher Notes &amp; Flex Options
+                    </h4>
+                    <p><strong>Why Live Audio?</strong> In Trinity ISE II Listening, candidates listen to short recordings and report facts/opinions verbally. Reading this live (or playing a 2-min BBC/TED clip if preferred) avoids audio-sharing glitches on Day 1.</p>
+                    <p><strong>Debrief:</strong> Ask students to summarize their notes verbally in 30 seconds, then spark a quick 3-minute reaction: <em>"Would a 4-day week work in Italy?"</em></p>
+                    <div class="p-2.5 bg-white rounded-lg border border-indigo-200/80">
+                        <span class="font-bold text-indigo-800 block mb-0.5">⚡ Flex-Time Adjustment:</span>
+                        If running behind schedule, do a single listen with 3 targeted note-taking prompts and move smoothly into Writing.
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- STAGE 4: WRITING (COLLABORATIVE PARAGRAPH & ESSAY ARCHITECTURE) -->
+        <article id="stage-4" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden transition-all">
+            <div class="border-b border-slate-100 bg-rose-50/60 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" onchange="updateProgress()" class="stage-check w-5 h-5 rounded-md text-teal-600 focus:ring-teal-500 border-slate-300 cursor-pointer">
+                    </label>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800 uppercase tracking-wide">Writing</span>
+                            <span class="text-xs font-medium text-slate-500">01:15 – 01:45 (Flex: 20–35 mins)</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">Stage 4: Power Paragraphs &amp; Argument Building</h3>
+                    </div>
+                </div>
+                <span class="teacher-only inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-rose-200 text-rose-800">
+                    🎓 Trinity Link: ISE II Discursive Essay / Article Structure
+                </span>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700">✍️ Writing Prompt (Connected to our Discussion!)</h4>
+                        <p class="text-sm font-semibold text-slate-900">
+                            "Flexible working and digital technology have improved modern life far more than they have harmed it." Do you agree?
+                        </p>
+                        <p class="text-xs text-slate-600">
+                            Instead of writing a full lonely essay right now, let's build <strong>one high-scoring B2 body paragraph (70–90 words)</strong> using the <strong>P.E.E.L.</strong> formula:
+                        </p>
+
+                        <!-- PEEL Formula Cards -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                            <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                                <span class="text-xs font-extrabold text-rose-600">P • Point</span>
+                                <p class="text-[11px] text-slate-600 mt-0.5">Clear topic sentence stating your main idea.</p>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                                <span class="text-xs font-extrabold text-rose-600">E • Explain</span>
+                                <p class="text-[11px] text-slate-600 mt-0.5">Develop why or how this happens.</p>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                                <span class="text-xs font-extrabold text-rose-600">E • Example</span>
+                                <p class="text-[11px] text-slate-600 mt-0.5">Give a concrete, real-world illustration.</p>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-lg border border-rose-100">
+                                <span class="text-xs font-extrabold text-rose-600">L • Link</span>
+                                <p class="text-[11px] text-slate-600 mt-0.5">Connect back to the main question.</p>
+                            </div>
+                        </div>
+
+                        <!-- Cohesive Devices Bar -->
+                        <div class="pt-2 flex flex-wrap items-center gap-1.5">
+                            <span class="text-xs font-semibold text-slate-500 mr-1">B2 Linkers to Include:</span>
+                            <span class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-xs text-slate-700">Furthermore,</span>
+                            <span class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-xs text-slate-700">As a result,</span>
+                            <span class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-xs text-slate-700">For instance,</span>
+                            <span class="px-2 py-0.5 bg-white border border-slate-200 rounded-md text-xs text-slate-700">Nevertheless,</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Collaborative Scratchpad (Great for live screen-share co-editing!) -->
+                    <div class="border border-slate-200 rounded-xl p-3.5 bg-white">
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="liveScratchpad" class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+                                <span>📝</span> Live Class Co-Writing Scratchpad (Type together or paste chat examples)
+                            </label>
+                            <span id="wordCount" class="text-[11px] font-mono text-slate-400">0 words</span>
+                        </div>
+                        <textarea 
+                            id="liveScratchpad" 
+                            rows="3" 
+                            oninput="countWords()"
+                            placeholder="Type a collaborative opening sentence or paste a student's paragraph here to polish together..."
+                            class="w-full text-sm text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2.5 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white transition"
+                        ></textarea>
+                    </div>
+                </div>
+
+                <!-- Teacher Notes -->
+                <div class="teacher-only bg-rose-50/40 rounded-xl p-4 border border-rose-200/70 space-y-3 text-xs text-slate-700">
+                    <h4 class="font-bold text-rose-900 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📋</span> Teacher Notes &amp; Flex Options
+                    </h4>
+                    <p><strong>Low-Stress Approach:</strong> Writing in a 2-hour evening online class can drag if students sit in silence for 25 minutes. Instead, co-construct the <em>first sentence</em> together in the scratchpad, give them 8 minutes to write 1 paragraph in the Zoom/Teams chat, and upgrade 2–3 examples live!</p>
+                    <p><strong>Homework Bridge:</strong> The full 150–180 word essay (Introduction + 2 PEEL paragraphs + Conclusion) becomes their optional/regular homework.</p>
+                    <div class="p-2.5 bg-white rounded-lg border border-rose-200/80">
+                        <span class="font-bold text-rose-800 block mb-0.5">⚡ Flex-Time Adjustment:</span>
+                        Short on time (under 15 mins left)? Do the co-writing brainstorm orally together and assign the paragraph + essay for homework.
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <!-- STAGE 5: WRAP-UP & TRINITY TOPIC SEED -->
+        <article id="stage-5" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden transition-all">
+            <div class="border-b border-slate-100 bg-slate-100/80 px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <label class="flex items-center cursor-pointer">
+                        <input type="checkbox" onchange="updateProgress()" class="stage-check w-5 h-5 rounded-md text-teal-600 focus:ring-teal-500 border-slate-300 cursor-pointer">
+                    </label>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-800 uppercase tracking-wide">Talking &amp; Reflection</span>
+                            <span class="text-xs font-medium text-slate-500">01:45 – 02:00 (15 mins)</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-900 mt-0.5">Stage 5: "Language Upgrades" &amp; Planting the Topic Seed</h3>
+                    </div>
+                </div>
+                <span class="teacher-only inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-300 text-slate-700">
+                    🎓 Trinity Link: Topic Phase Preparation
+                </span>
+            </div>
+
+            <div class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">✨ 1. Positive Feedback &amp; Upgrades</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Review 3–4 great B2 expressions used during the evening and upgrade 2–3 common slips into natural, idiomatic English.
+                        </p>
+                    </div>
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">🌱 2. Next Lesson Seed: Your Passion</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Before next week, think of <strong>one topic you genuinely love talking about</strong> (not school/work!)—a niche hobby, a cultural trend, a travel philosophy, or a debate—and be ready to pitch why it's fascinating in 60 seconds!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="teacher-only bg-slate-100/70 rounded-xl p-4 border border-slate-200 space-y-2 text-xs text-slate-700">
+                    <h4 class="font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📋</span> Teacher Notes
+                    </h4>
+                    <p>This "60-second passion pitch" quietly plants the seed for the <strong>Trinity Topic Phase</strong> (where candidates lead a 4-minute discussion on a self-selected topic) while keeping it fun and personal!</p>
+                </div>
+            </div>
+        </article>
+
+    </main>
+
+    <!-- Compact, Sleek Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            
+            <div class="flex items-center gap-2">
+                <span class="font-semibold text-slate-700">B2 ED 5 - Trinity Online</span>
+                <span>•</span>
+                <span>James Wynne English</span>
+            </div>
+
+            <!-- Social & Contact Links with Logos -->
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
+                
+                <!-- Web -->
+                <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-slate-600 hover:text-teal-600 transition font-medium">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                    </svg>
+                    <span>web</span>
+                </a>
+
+                <!-- Email -->
+                <a href="mailto:jwenglish@outlook.it" class="flex items-center gap-1.5 text-slate-600 hover:text-teal-600 transition font-medium">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                    <span>email</span>
+                </a>
+
+                <!-- WhatsApp -->
+                <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-slate-600 hover:text-emerald-600 transition font-medium" title="00393515316723">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    <span>whatsapp</span>
+                </a>
+
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-slate-600 hover:text-blue-600 transition font-medium">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+                    </svg>
+                    <span>fb</span>
+                </a>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-slate-600 hover:text-sky-700 transition font-medium">
+                    <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    <span>linkedin</span>
+                </a>
+
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Logic -->
+    <script>
+        // 1. Toggle Teacher Notes vs. Screen-Share (Student) View
+        let teacherNotesVisible = true;
+        function toggleTeacherNotes() {
+            teacherNotesVisible = !teacherNotesVisible;
+            const teacherElements = document.querySelectorAll('.teacher-only');
+            const btn = document.getElementById('toggleModeBtn');
+            const label = document.getElementById('modeLabel');
+
+            teacherElements.forEach(el => {
+                if (teacherNotesVisible) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            if (teacherNotesVisible) {
+                label.textContent = 'Teacher View';
+                btn.classList.remove('bg-teal-600', 'text-white', 'border-teal-600');
+                btn.classList.add('bg-slate-100', 'text-slate-700', 'border-slate-200');
+            } else {
+                label.textContent = 'Screen-Share View';
+                btn.classList.remove('bg-slate-100', 'text-slate-700', 'border-slate-200');
+                btn.classList.add('bg-teal-600', 'text-white', 'border-teal-600');
+            }
+        }
+
+        // 2. Live 120-Minute Session Countdown Timer
+        let totalSeconds = 120 * 60;
+        let timerInterval = null;
+        let isRunning = false;
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('timerBtn');
+            const dot = document.getElementById('timerDot');
+            if (isRunning) {
+                clearInterval(timerInterval);
+                isRunning = false;
+                btn.textContent = 'Resume';
+                dot.classList.remove('bg-emerald-400', 'animate-pulse');
+                dot.classList.add('bg-amber-400');
+            } else {
+                isRunning = true;
+                btn.textContent = 'Pause';
+                dot.classList.remove('bg-amber-400');
+                dot.classList.add('bg-emerald-400', 'animate-pulse');
+                timerInterval = setInterval(() => {
+                    if (totalSeconds > 0) {
+                        totalSeconds--;
+                        updateTimerDisplay();
+                    } else {
+                        clearInterval(timerInterval);
+                        isRunning = false;
+                        btn.textContent = 'Done';
+                    }
+                }, 1000);
+            }
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            totalSeconds = 120 * 60;
+            updateTimerDisplay();
+            document.getElementById('timerBtn').textContent = 'Start';
+        }
+
+        // 3. Stage Completion Progress Tracker
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.stage-check');
+            const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
+            const total = checkboxes.length;
+            const percentage = (checked / total) * 100;
+
+            document.getElementById('progressBar').style.width = `${percentage}%`;
+            document.getElementById('progressText').textContent = `${checked} / ${total} Stages`;
+        }
+
+        // 4. Toggle Listening Script Accordion
+        function toggleScript() {
+            const script = document.getElementById('listeningScript');
+            const chevron = document.getElementById('scriptChevron');
+            script.classList.toggle('hidden');
+            chevron.textContent = script.classList.contains('hidden') ? '▼' : '▲';
+        }
+
+        // 5. Toggle Optional 5-Min Break Reminder
+        function toggleBreakBanner() {
+            document.getElementById('breakBanner').classList.toggle('hidden');
+        }
+
+        // 6. Live Scratchpad Word Counter
+        function countWords() {
+            const text = document.getElementById('liveScratchpad').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            document.getElementById('wordCount').textContent = `${words} word${words === 1 ? '' : 's'}`;
+        }
+    </script>
+</body>
+</html>

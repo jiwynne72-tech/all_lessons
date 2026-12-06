@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trinity College London ESOL: Teacher's Study & Exam Prep Guide (GESE & ISE)</title>
+  <!-- Load Google Font Inter for clean academic legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CSS VARIABLES & DESIGN TOKENS
+       ========================================================================== */
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-accent-light: #eef2ff;
+      --bg-teal-light: #f0fdfa;
+      --bg-amber-light: #fffbeb;
+      --bg-rose-light: #fff1f2;
+      
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      
+      --brand-primary: #1e3a8a;    /* Deep Academic Navy */
+      --brand-secondary: #0f766e;  /* Trinity Teal */
+      --brand-accent: #4338ca;     /* Indigo */
+      --brand-amber: #b45309;      /* Warning / Grammar Highlight */
+      --brand-rose: #be123c;       /* Pitfall / Alert */
+      
+      --border-light: #e2e8f0;
+      --border-medium: #cbd5e1;
+      
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.08), 0 4px 6px -4px rgba(15, 23, 42, 0.04);
+      
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+    }
+
+    /* ==========================================================================
+       RESET & BASE STYLES
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.65;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--brand-accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* ==========================================================================
+       HEADER & TOP NAVIGATION
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 4px solid #0d9488;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #e0e7ff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .app-header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .app-header p.subtitle {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      max-width: 760px;
+      margin-top: 0.4rem;
+    }
+
+    .print-btn {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.6rem 1rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .print-btn:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    /* Tab Navigation Bar */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .tab-btn {
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.65rem 1.15rem;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background-color: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background-color: #ffffff;
+      color: var(--brand-primary);
+      border-color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ==========================================================================
+       MAIN LAYOUT & TAB PANELS
+       ========================================================================== */
+    .main-container {
+      max-width: 1200px;
+      margin: 1.75rem auto 3.5rem;
+      padding: 0 1.25rem;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       CARDS, GRIDS & TYPOGRAPHY
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .tag-navy { background: #e0e7ff; color: #1e3a8a; }
+    .tag-teal { background: #ccfbf1; color: #0f766e; }
+    .tag-amber { background: #fef3c7; color: #b45309; }
+    .tag-rose { background: #ffe4e6; color: #be123c; }
+
+    h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    h3:first-child {
+      margin-top: 0;
+    }
+
+    p {
+      margin-bottom: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    ul, ol {
+      margin-left: 1.35rem;
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    li {
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ==========================================================================
+       TABLES
+       ========================================================================== */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text-primary);
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-bottom: 2px solid var(--border-medium);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafbfc;
+    }
+
+    /* ==========================================================================
+       CALLOUT BOXES, DIALOGUES & GRAMMAR HIGHLIGHTS
+       ========================================================================== */
+    .callout {
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      margin: 1rem 0;
+      border-left: 4px solid;
+    }
+
+    .callout-info {
+      background-color: var(--bg-accent-light);
+      border-left-color: var(--brand-accent);
+    }
+
+    .callout-teal {
+      background-color: var(--bg-teal-light);
+      border-left-color: var(--brand-secondary);
+    }
+
+    .callout-warn {
+      background-color: var(--bg-amber-light);
+      border-left-color: var(--brand-amber);
+    }
+
+    .callout-danger {
+      background-color: var(--bg-rose-light);
+      border-left-color: var(--brand-rose);
+    }
+
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
+    }
+
+    /* Dialogue Transcript Styling */
+    .dialogue-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .dialogue-header {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+      border-bottom: 1px dashed var(--border-medium);
+      padding-bottom: 0.4rem;
+    }
+
+    .turn {
+      margin-bottom: 0.65rem;
+      display: flex;
+      gap: 0.65rem;
+    }
+
+    .turn:last-child {
+      margin-bottom: 0;
+    }
+
+    .speaker {
+      font-weight: 700;
+      min-width: 85px;
+      font-size: 0.85rem;
+      padding-top: 0.1rem;
+    }
+
+    .speaker-examiner {
+      color: var(--brand-primary);
+    }
+
+    .speaker-student {
+      color: var(--brand-secondary);
+    }
+
+    .speech {
+      flex: 1;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    /* Grammar Highlight Pill inside dialogue */
+    .gram {
+      background-color: #fef3c7;
+      color: #92400e;
+      font-weight: 600;
+      padding: 0.05rem 0.35rem;
+      border-radius: 4px;
+      border-bottom: 2px solid #f59e0b;
+    }
+
+    .gram-note {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #0f766e;
+      font-weight: 600;
+      margin-left: 0.25rem;
+    }
+
+    /* Topic Form Mind-Map Visual */
+    .mindmap-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+
+    .mindmap-center {
+      grid-column: 1 / -1;
+      background: var(--brand-primary);
+      color: #ffffff;
+      text-align: center;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+    }
+
+    .mindmap-node {
+      background: #ffffff;
+      border: 1px solid var(--border-medium);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mindmap-node strong {
+      display: block;
+      color: var(--brand-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+    }
+
+    /* Sub-navigation anchor bar inside long tabs */
+    .subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #ffffff;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      margin-bottom: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subnav span {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      align-self: center;
+      margin-right: 0.25rem;
+    }
+
+    .subnav a {
+      font-size: 0.82rem;
+      background: #f1f5f9;
+      color: var(--text-primary);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-sm);
+      transition: background 0.15s;
+    }
+
+    .subnav a:hover {
+      background: #e2e8f0;
+      text-decoration: none;
+    }
+
+    /* Resource Link Cards */
+    .resource-card {
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      background: var(--bg-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .resource-card h4 {
+      font-size: 0.98rem;
+      color: var(--brand-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .resource-card p {
+      font-size: 0.86rem;
+      margin-bottom: 0;
+    }
+
+    .resource-link {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--brand-secondary);
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--radius-sm);
+      align-self: flex-start;
+      transition: opacity 0.2s;
+    }
+
+    .resource-link:hover {
+      opacity: 0.9;
+      text-decoration: none;
+    }
+
+    /* ==========================================================================
+       PRINT STYLES
+       ========================================================================== */
+    @media print {
+      body { background: #ffffff; font-size: 12pt; }
+      .app-header { background: #ffffff !important; color: #000000 !important; border-bottom: 2px solid #000000; padding: 0 0 1rem; }
+      .app-header p.subtitle { color: #333333 !important; }
+      .badge-pill { background: #eeeeee !important; color: #000000 !important; }
+      .nav-tabs, .print-btn, .subnav { display: none !important; }
+      .tab-panel { display: block !important; page-break-after: always; }
+      .card { box-shadow: none; border: 1px solid #cccccc; break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 1.15rem; }
+      .turn { flex-direction: column; gap: 0.15rem; }
+      .speaker { min-width: auto; }
+    }
+  </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="A1-C2">
+    <meta name="material-type" content="Notes">
+    <meta name="student-group" content="Teacher Reference">
+    <meta name="lesson-topic" content="Trinity College London ESOL: GESE &amp; ISE Teacher&#x27;s Reference Manual">
+    <meta name="description" content="Comprehensive ESOL teacher reference guide to Trinity GESE and ISE formats, CEFR mapping (A1–C2), grading criteria, and examiner expectations.">
+    <meta name="keywords" content="Trinity College London, GESE, ISE, CEFR mapping, grading scale, teacher study guide, exam prep">
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER & MAIN NAVIGATION TABS
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="header-top">
+        <div>
+          <span class="badge-pill">ESOL Educator Reference Manual</span>
+          <h1>Trinity College London: GESE &amp; ISE Teacher's Study Guide</h1>
+          <p class="subtitle">A comprehensive breakdown of exam formats, examiner expectations, target grammar checklists, classroom dialogues, and official preparation resources.</p>
+        </div>
+        <button class="print-btn" onclick="window.print()" title="Print or Save as PDF">Print / Save PDF</button>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Trinity Exam Sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">1. Overview &amp; Philosophy</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="gese">2. GESE Track (Speaking &amp; Listening)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="ise">3. ISE Track (Integrated 4 Skills)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="toolkit">4. Teacher's Toolkit &amp; Official Links</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+
+    <!-- ======================================================================
+         TAB 1: OVERVIEW & CORE PHILOSOPHY
+         ====================================================================== -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel">
+      
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">How Trinity Differs from Cambridge &amp; IELTS</h2>
+          <span class="tag tag-navy">Core Pedagogy</span>
+        </div>
+        <p>If you have previously prepared students for Cambridge Assessment English (KET, PET, FCE, CAE) or IELTS, Trinity College London requires a distinct shift in classroom strategy. Trinity exams are designed to replicate authentic, real-world communication rather than test-taking tricks.</p>
+        
+        <div class="grid-3">
+          <div class="callout callout-info">
+            <div class="callout-title">1. Candidate-Led Interaction</div>
+            <p style="margin-bottom:0; font-size:0.88rem;">In Cambridge speaking tests, the examiner asks questions and the candidate answers. In Trinity (from Grade 4 / ISE Foundation upward, and heavily from B1/B2), the candidate is explicitly graded on taking initiative, maintaining the flow, and asking the examiner questions back.</p>
+          </div>
+          <div class="callout callout-teal">
+            <div class="callout-title">2. Transparent Grammar Syllabi</div>
+            <p style="margin-bottom:0; font-size:0.88rem;">Trinity publishes an exact list of grammatical structures and language functions for every grade. Examiners carry a checklist and actively listen for those specific structures. A student can speak fluently, yet receive a lower mark if they avoid the target grammar of their grade.</p>
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">3. Personalization Over Scripts</div>
+            <p style="margin-bottom:0; font-size:0.88rem;">Every GESE and ISE speaking exam begins with a Topic chosen by the student. However, Trinity examiners are trained to interrupt memorized monologues immediately. Students must be prepared for spontaneous follow-up questions on their chosen subject.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Complete CEFR Mapping: GESE vs. ISE</h2>
+          <span class="tag tag-teal">Qualification Levels</span>
+        </div>
+        <p>Trinity offers two separate qualification suites. <strong>GESE</strong> assesses Speaking and Listening only across 12 finely graded steps. <strong>ISE</strong> assesses all four skills (Reading, Writing, Speaking, Listening) across 5 broad CEFR levels.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>CEFR Level</th>
+                <th>GESE Grade &amp; Stage</th>
+                <th>GESE Exam Duration</th>
+                <th>ISE Level (4 Skills)</th>
+                <th>Equivalent Cambridge / IELTS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pre-A1</strong></td>
+                <td>Grade 1 (Initial Stage)</td>
+                <td>5 minutes</td>
+                <td><em>Not applicable</em></td>
+                <td>Pre-A1 Starters</td>
+              </tr>
+              <tr>
+                <td><strong>A1</strong></td>
+                <td>Grade 2 (Initial Stage)</td>
+                <td>6 minutes</td>
+                <td><em>Not applicable</em></td>
+                <td>A1 Movers</td>
+              </tr>
+              <tr>
+                <td><strong>A2.1</strong></td>
+                <td>Grade 3 (Initial Stage)</td>
+                <td>7 minutes</td>
+                <td><em>Not applicable</em></td>
+                <td>A2 Flyers</td>
+              </tr>
+              <tr>
+                <td><strong>A2.2</strong></td>
+                <td>Grade 4 (Elementary Stage)</td>
+                <td>10 minutes</td>
+                <td><strong>ISE Foundation</strong></td>
+                <td>A2 Key (KET)</td>
+              </tr>
+              <tr>
+                <td><strong>B1.1</strong></td>
+                <td>Grade 5 (Elementary Stage)</td>
+                <td>10 minutes</td>
+                <td rowspan="2"><strong>ISE I</strong> (B1)</td>
+                <td rowspan="2">B1 Preliminary (PET) / IELTS 4.0 to 5.0</td>
+              </tr>
+              <tr>
+                <td><strong>B1.2</strong></td>
+                <td>Grade 6 (Elementary Stage)</td>
+                <td>10 minutes</td>
+              </tr>
+              <tr>
+                <td><strong>B2.1</strong></td>
+                <td>Grade 7 (Intermediate Stage)</td>
+                <td>15 minutes</td>
+                <td rowspan="3"><strong>ISE II</strong> (B2)</td>
+                <td rowspan="3">B2 First (FCE) / IELTS 5.5 to 6.5</td>
+              </tr>
+              <tr>
+                <td><strong>B2.2</strong></td>
+                <td>Grade 8 (Intermediate Stage)</td>
+                <td>15 minutes</td>
+              </tr>
+              <tr>
+                <td><strong>B2.3</strong></td>
+                <td>Grade 9 (Intermediate Stage)</td>
+                <td>15 minutes</td>
+              </tr>
+              <tr>
+                <td><strong>C1.1</strong></td>
+                <td>Grade 10 (Advanced Stage)</td>
+                <td>25 minutes</td>
+                <td rowspan="2"><strong>ISE III</strong> (C1)</td>
+                <td rowspan="2">C1 Advanced (CAE) / IELTS 7.0 to 8.0</td>
+              </tr>
+              <tr>
+                <td><strong>C1.2</strong></td>
+                <td>Grade 11 (Advanced Stage)</td>
+                <td>25 minutes</td>
+              </tr>
+              <tr>
+                <td><strong>C2</strong></td>
+                <td>Grade 12 (Advanced Stage)</td>
+                <td>25 minutes</td>
+                <td><strong>ISE IV</strong> (C2)</td>
+                <td>C2 Proficiency (CPE) / IELTS 8.5 to 9.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">How Trinity Grades Candidates (A, B, C, D Scale)</h2>
+          <span class="tag tag-amber">Assessment Criteria</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>GESE Holistic Grading</h3>
+            <p>In GESE, candidates do not receive separate numerical scores per phase. Instead, the examiner evaluates overall communicative effectiveness across the entire interview and awards a single letter grade:</p>
+            <ul>
+              <li><strong>Grade A (Distinction):</strong> Exceeds requirements; natural, fluent delivery with confident use of target grammar and lexis, and proactive turn-taking.</li>
+              <li><strong>Grade B (Merit):</strong> Comfortably meets all requirements; clear communication with minor hesitations or errors that do not impede understanding.</li>
+              <li><strong>Grade C (Pass):</strong> Meets minimum requirements; demonstrates sufficient control of the grade's language functions despite noticeable errors or reliance on examiner support.</li>
+              <li><strong>Grade D (Fail):</strong> Fails to demonstrate the required language functions, relies on memorized scripts, or breaks down in communication.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>ISE Modular Grading</h3>
+            <p>ISE is split into two independent modules that can be taken together or separately:</p>
+            <ul>
+              <li><strong>Module 1: Reading &amp; Writing (2 hours):</strong> Reading Tasks 1 and 2 are scored out of 30; Writing Tasks 3 and 4 are scored analytically (Task Fulfilment, Organisation, Language Control). Candidates receive a Pass, Merit, Distinction, or Fail for Reading and for Writing separately (both must be passed to pass the module).</li>
+              <li><strong>Module 2: Speaking &amp; Listening:</strong> Assessed on a 0 to 4 rubric across Communicative Effectiveness, Interactive Listening, Language Control, and Delivery, plus a separate score for the Independent Listening task.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 2: GESE TRACK (GRADED EXAMINATIONS IN SPOKEN ENGLISH)
+         ====================================================================== -->
+    <section id="tab-gese" class="tab-panel" role="tabpanel">
+      
+      <div class="subnav">
+        <span>Jump to:</span>
+        <a href="#gese-stages">Stages Overview</a>
+        <a href="#gese-topic">1. Topic Phase (Examples)</a>
+        <a href="#gese-interactive">2. Interactive Phase (B2-C2)</a>
+        <a href="#gese-conversation">3. Conversation Phase (Examples)</a>
+        <a href="#gese-listening">4. Listening Phase (C1-C2)</a>
+        <a href="#gese-grammar">Target Grammar Checklists</a>
+      </div>
+
+      <!-- GESE Stages Breakdown -->
+      <div id="gese-stages" class="card">
+        <div class="card-header">
+          <h2 class="card-title">GESE Structure Across the Four Stages</h2>
+          <span class="tag tag-navy">100% Speaking &amp; Listening</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Stage &amp; Grades</th>
+                <th>Exam Phases (In Order)</th>
+                <th>Key Candidate Responsibilities</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Initial Stage</strong><br>Grades 1–3 (Pre-A1 to A2.1)</td>
+                <td>1. Conversation only (5–7 mins)</td>
+                <td>Respond to basic greetings, identify objects/colors/numbers, answer simple personal questions, and follow basic imperatives.</td>
+              </tr>
+              <tr>
+                <td><strong>Elementary Stage</strong><br>Grades 4–6 (A2.2 to B1.2)</td>
+                <td>1. Topic Phase (up to 5 mins)<br>2. Conversation Phase (up to 5 mins)</td>
+                <td>Bring a completed <strong>Topic Form</strong> (mind-map with 4–6 points). Discuss the topic naturally, answer questions, and ask the examiner at least 1–2 relevant questions. Discuss 2 syllabus subject areas.</td>
+              </tr>
+              <tr>
+                <td><strong>Intermediate Stage</strong><br>Grades 7–9 (B2.1 to B2.3)</td>
+                <td>1. Topic Phase (up to 5 mins)<br>2. <strong>Interactive Phase</strong> (up to 4 mins)<br>3. Conversation Phase (up to 5 mins)</td>
+                <td>Discuss a more abstract or complex Topic (Topic Form optional at G7, not used at G8–9). Take control of the Interactive prompt by asking probing questions and offering advice/speculation. Discuss 2 subject areas.</td>
+              </tr>
+              <tr>
+                <td><strong>Advanced Stage</strong><br>Grades 10–12 (C1.1 to C2)</td>
+                <td>1. Topic Presentation (up to 5 mins)<br>2. Topic Discussion (up to 5 mins)<br>3. Interactive Phase (up to 5 mins)<br>4. <strong>Listening Phase</strong> (up to 3 mins)<br>5. Conversation Phase (up to 6 mins)</td>
+                <td>Deliver a formal discursive presentation with a handout/notes, defend arguments under examiner challenge, manage a complex Interactive scenario, deduce implicit meaning in 3 spoken passages, and debate 2 broad themes.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- PHASE 1: TOPIC PHASE -->
+      <div id="gese-topic" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Phase 1: The Topic Phase (Grades 4 to 12)</h2>
+          <span class="tag tag-teal">Classroom Examples</span>
+        </div>
+        <p>Before the exam, the student selects a personal interest, hobby, experience, or issue. At Grades 4 to 6 (and optionally Grade 7), the student brings an official <strong>Topic Form</strong> (a visual mind-map with 4 points for Grade 4, 5 points for Grade 5, and 6 points for Grade 6). The examiner chooses the order in which to ask about those points, preventing the student from reciting a memorized speech from start to finish.</p>
+
+        <h3>Sample Grade 5 (B1.1) Topic Form Mind-Map</h3>
+        <div class="mindmap-grid">
+          <div class="mindmap-center">TOPIC TITLE: Volunteering at an Animal Shelter (Grade 5 / B1.1)</div>
+          <div class="mindmap-node">
+            <strong>Point 1: Why I started</strong>
+            Focus: Reasons using <em>because / since</em> &amp; Past Simple.
+          </div>
+          <div class="mindmap-node">
+            <strong>Point 2: What I have done so far</strong>
+            Focus: <em>Present Perfect</em> (experiences &amp; duration with <em>for/since</em>).
+          </div>
+          <div class="mindmap-node">
+            <strong>Point 3: Dogs vs. Cats at the shelter</strong>
+            Focus: Comparatives, superlatives &amp; expressions of preference.
+          </div>
+          <div class="mindmap-node">
+            <strong>Point 4: My duties next summer</strong>
+            Focus: Future plans using <em>will</em> and <em>going to</em>.
+          </div>
+          <div class="mindmap-node">
+            <strong>Point 5: How many hours &amp; advice</strong>
+            Focus: Quantifiers (<em>a lot of, a few</em>) &amp; inviting examiner's opinion.
+          </div>
+        </div>
+
+        <div class="dialogue-box">
+          <div class="dialogue-header">Sample Dialogue: GESE Grade 5 (B1.1) Topic Phase (Highlighted Target Grammar)</div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">I see you've chosen volunteering at an animal shelter. Let's look at this point here: "What I have done so far." Tell me a bit about that.</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">Well, <span class="gram">I've worked</span> at the local shelter <span class="gram">for six months</span> now, and <span class="gram">I've already helped</span> over thirty dogs find new homes. Every Saturday morning, I clean the cages and take the puppies for walks.</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">That sounds rewarding! What is the hardest part of the job?</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech"><span class="gram">I prefer walking</span> the big dogs <span class="gram">to cleaning</span> the cat room, <span class="gram">because</span> some of the rescued cats are still scared and scratch. <span class="gram">Have you ever volunteered</span> with animals, or do you have any pets at home? <span class="gram-note">[Student initiates question!]</span></span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">I actually have two rescue cats! Now, looking at your next point, what are your plans for next summer?</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">Next July, <span class="gram">I'm going to organize</span> a charity run in the park. I think <span class="gram">we will raise</span> enough money to buy new winter blankets for the kennels.</span>
+          </div>
+        </div>
+
+        <div class="callout callout-danger">
+          <div class="callout-title">Teacher Pitfall Alert: Avoid "Factual Encyclopedia" Topics</div>
+          <p style="margin-bottom:0; font-size:0.88rem;">Never let students choose topics like "The History of Rome" or "Global Warming" at Grades 4 to 7. Those invite memorized Wikipedia monologues and limit grammar to the Past Simple or Present Simple. Choose personal, experience-based topics (e.g., "Learning to Surf", "My Part-Time Job", "Planning an Interrail Trip") that naturally trigger past, present, future, and hypothetical structures.</p>
+        </div>
+      </div>
+
+      <!-- PHASE 2: INTERACTIVE PHASE -->
+      <div id="gese-interactive" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Phase 2: The Interactive Phase (Grades 7 to 12 / B2 to C2)</h2>
+          <span class="tag tag-amber">Candidate-Controlled Roleplay</span>
+        </div>
+        <p>Starting at Grade 7 (B2.1), the examiner reads aloud a short, unresolved scenario (2 to 3 sentences). From that moment on, <strong>the student must take full control of the conversation</strong>. If the student stops asking questions, the examiner will sit silently and wait. The goal is to extract hidden details from the examiner and then offer advice, speculation, or solutions using grade-specific grammar.</p>
+
+        <div class="dialogue-box">
+          <div class="dialogue-header">Sample Dialogue: GESE Grade 7 (B2.1) Interactive Phase</div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner (Prompt):</span>
+            <span class="speech">"My teenage nephew wants to take a year off before going to university, and he's asked me for my opinion. I'm really not sure what to tell him."</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">That's a big decision! Before I give any advice, could you tell me what he actually plans to do during that gap year? <span class="gram-note">[Probing for info]</span></span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">Well, he says he wants to travel around South America, though he hasn't saved much money yet.</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">I see. How do his parents feel about it, and what subject is he planning to study at university? <span class="gram-note">[Follow-up questions]</span></span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">His parents are worried he'll lose his study habits. He has a place to study engineering.</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">If <span class="gram">I were</span> in your shoes, <span class="gram">I would suggest</span> a compromise. He <span class="gram">used to be</span> focused enough to get into engineering, so he's clearly responsible. However, if he travels without savings, he <span class="gram">might end up</span> running out of money. <span class="gram">Why doesn't he</span> work for six months first, and then travel for six months? That way, he <span class="gram">would gain</span> independence without worrying his parents.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 3: CONVERSATION PHASE -->
+      <div id="gese-conversation" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Phase 3: The Conversation Phase (All Grades)</h2>
+          <span class="tag tag-navy">Syllabus Subject Areas</span>
+        </div>
+        <p>The examiner selects <strong>two subjects</strong> from the published syllabus list for that specific grade and engages the student in a natural discussion. Students cannot choose which two subjects come up, so teachers must prepare all six subjects for the grade.</p>
+
+        <div class="grid-2">
+          <div class="callout callout-info">
+            <div class="callout-title">Published Subjects: Grade 5 (B1.1)</div>
+            <ol style="margin-bottom:0; font-size:0.88rem;">
+              <li>Festivals</li>
+              <li>Means of transport</li>
+              <li>Special occasions (e.g., birthday celebrations)</li>
+              <li>Entertainment (e.g., cinema, television, clubs)</li>
+              <li>Music</li>
+              <li>Recent personal experiences</li>
+            </ol>
+          </div>
+          <div class="callout callout-teal">
+            <div class="callout-title">Published Subjects: Grade 7 (B2.1)</div>
+            <ol style="margin-bottom:0; font-size:0.88rem;">
+              <li>Education</li>
+              <li>National customs</li>
+              <li>Village and city life</li>
+              <li>National and local produce and products</li>
+              <li>Early memories</li>
+              <li>Pollution and recycling</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="dialogue-box">
+          <div class="dialogue-header">Sample Dialogue: GESE Grade 7 (B2.1) Conversation Phase (Subject: Village and City Life)</div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">Let's talk about village and city life. Have you always lived in a large town, or have you ever experienced living in the countryside?</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">Actually, when I was younger, my family <span class="gram">used to spend</span> every summer in a tiny mountain village. Life there <span class="gram">was much quieter</span> than it is here in the city. There were no shopping malls, so we <span class="gram">would spend</span> hours hiking. Now that I'm older, though, I think if I <span class="gram">lived</span> in a village permanently, I <span class="gram">would feel</span> a bit isolated because of the lack of public transport. What about you? Do you prefer the pace of city life or rural areas?</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 4: LISTENING PHASE (GRADES 10-12) -->
+      <div id="gese-listening" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Phase 4: The Listening Phase (Grades 10 to 12 / C1 to C2)</h2>
+          <span class="tag tag-rose">Advanced Stage Only</span>
+        </div>
+        <p>At the Advanced Stage, the examiner reads aloud <strong>three short passages</strong> (two Type 1 passages where the student must complete/predict the ending, and one Type 2 passage where the student answers a question about implicit meaning, tone, or speaker attitude). No note-taking is allowed.</p>
+
+        <div class="dialogue-box">
+          <div class="dialogue-header">Sample C1 (Grade 10) Listening Tasks</div>
+          <p style="font-size:0.9rem;"><strong>Type 1 (Predict the Ending):</strong><br>
+          <em>Examiner reads:</em> "When the new digital museum archive was launched, historians predicted it would make physical visits to the gallery completely obsolete. Within six months, however, ticket sales at the physical entrance had actually doubled, because..."<br>
+          <em>Expected Student Completion:</em> "...seeing the artifacts online inspired people to come and experience the real objects in person."</p>
+          <hr style="border:0; border-top:1px dashed #cbd5e1; margin:0.75rem 0;">
+          <p style="font-size:0.9rem; margin-bottom:0;"><strong>Type 2 (Implicit Meaning / Attitude):</strong><br>
+          <em>Examiner reads:</em> "Oh, sure, building a six-lane highway right through the middle of the historic botanical gardens is bound to do wonders for the local bird population."<br>
+          <em>Examiner asks:</em> "How does the speaker feel about the highway project?"<br>
+          <em>Expected Student Answer:</em> "The speaker is being sarcastic; they strongly oppose the highway because it will destroy the wildlife habitat."</p>
+        </div>
+      </div>
+
+      <!-- TARGET GRAMMAR CHECKLISTS -->
+      <div id="gese-grammar" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Essential Target Grammar Checklists (B1 &amp; B2 Focus)</h2>
+          <span class="tag tag-amber">Examiner Scorecard</span>
+        </div>
+        <p>Examiners must hear a representative sample of these exact structures during the exam:</p>
+        <div class="grid-2">
+          <div class="callout callout-info">
+            <div class="callout-title">GESE Grade 5 (B1.1) Must-Have Grammar</div>
+            <ul style="margin-bottom:0; font-size:0.88rem;">
+              <li><strong>Present Perfect Tense:</strong> with <em>for, since, ever, never, just</em>.</li>
+              <li><strong>Future with <em>will</em>:</strong> referring to future predictions and plans (alongside <em>going to</em>).</li>
+              <li><strong>Expressions of Preference:</strong> <em>I prefer X to Y</em>, <em>I'd rather...</em></li>
+              <li><strong>Giving Reasons:</strong> clauses with <em>because</em> and <em>to</em> (infinitive of purpose).</li>
+              <li><strong>Quantifiers:</strong> <em>a lot of, much, many, a few, a little</em>.</li>
+            </ul>
+          </div>
+          <div class="callout callout-teal">
+            <div class="callout-title">GESE Grade 7 (B2.1) Must-Have Grammar</div>
+            <ul style="margin-bottom:0; font-size:0.88rem;">
+              <li><strong>Second Conditional:</strong> <em>If I were you, I would...</em> / hypothetical situations.</li>
+              <li><strong>Simple Passive:</strong> present and past (e.g., <em>It is produced locally</em>, <em>It was built in 1920</em>).</li>
+              <li><strong><em>Used to</em> &amp; <em>Would</em>:</strong> for past habits and states.</li>
+              <li><strong>Relative Clauses:</strong> defining and non-defining (<em>who, which, that, where</em>).</li>
+              <li><strong>Modals of Advice &amp; Deduction:</strong> <em>should, ought to, might, could, must be</em>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 3: ISE TRACK (INTEGRATED SKILLS IN ENGLISH)
+         ====================================================================== -->
+    <section id="tab-ise" class="tab-panel" role="tabpanel">
+      
+      <div class="subnav">
+        <span>Jump to:</span>
+        <a href="#ise-overview">ISE Levels &amp; Modules</a>
+        <a href="#ise-rw">Module 1: Reading &amp; Writing</a>
+        <a href="#ise-rw-example">Sample Reading-into-Writing Task</a>
+        <a href="#ise-sl">Module 2: Speaking &amp; Listening</a>
+        <a href="#ise-listening-example">Sample Independent Listening Task</a>
+      </div>
+
+      <div id="ise-overview" class="card">
+        <div class="card-header">
+          <h2 class="card-title">ISE Structure: ISE I (B1), ISE II (B2), and ISE III (C1)</h2>
+          <span class="tag tag-teal">Academic &amp; Visa Qualification</span>
+        </div>
+        <p>Unlike GESE, ISE evaluates all four language skills and is widely recognized by universities and immigration authorities (such as UKVI). It tests how well students can synthesize information from multiple sources and use it in writing and speech.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Module &amp; Component</th>
+                <th>ISE I (B1)</th>
+                <th>ISE II (B2)</th>
+                <th>ISE III (C1)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Module 1: Reading &amp; Writing</strong><br>(Total time: 2 hours)</td>
+                <td>
+                  <strong>Task 1:</strong> Long Reading (400 words, 15 Qs)<br>
+                  <strong>Task 2:</strong> Multi-text Reading (4 texts, 400 words total, 15 Qs)<br>
+                  <strong>Task 3:</strong> Reading into Writing (100–130 words)<br>
+                  <strong>Task 4:</strong> Extended Writing (100–130 words)
+                </td>
+                <td>
+                  <strong>Task 1:</strong> Long Reading (500 words, 15 Qs)<br>
+                  <strong>Task 2:</strong> Multi-text Reading (4 texts, 500 words total, 15 Qs)<br>
+                  <strong>Task 3:</strong> Reading into Writing (150–180 words)<br>
+                  <strong>Task 4:</strong> Extended Writing (150–180 words)
+                </td>
+                <td>
+                  <strong>Task 1:</strong> Long Reading (700 words, 15 Qs)<br>
+                  <strong>Task 2:</strong> Multi-text Reading (4 texts, 700 words total, 15 Qs)<br>
+                  <strong>Task 3:</strong> Reading into Writing (200–230 words)<br>
+                  <strong>Task 4:</strong> Extended Writing (200–230 words)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>Module 2: Speaking &amp; Listening</strong><br>(1-on-1 with Examiner)</td>
+                <td>
+                  1. Topic Task (4 mins)<br>
+                  2. Conversation Task (2 mins)<br>
+                  3. Independent Listening (2 audio tasks, ~12 mins)
+                </td>
+                <td>
+                  1. Topic Task (4 mins)<br>
+                  2. <strong>Collaborative Task</strong> (4 mins)<br>
+                  3. Conversation Task (2 mins)<br>
+                  4. Independent Listening (2 audio tasks, ~10 mins)
+                </td>
+                <td>
+                  1. Topic Presentation &amp; Discussion (8 mins)<br>
+                  2. <strong>Collaborative Task</strong> (4 mins)<br>
+                  3. Conversation Task (3 mins)<br>
+                  4. Independent Listening (1 long audio task, ~10 mins)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODULE 1: READING & WRITING -->
+      <div id="ise-rw" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Module 1: Reading &amp; Writing Breakdown</h2>
+          <span class="tag tag-navy">2-Hour Written Paper</span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>Task 1: Long Reading (15 Questions)</h3>
+            <p>A single 5-paragraph article. Questions 1 to 5 ask students to match headings to paragraphs (there is 1 extra heading). Questions 6 to 10 require selecting 5 true statements out of 8 options. Questions 11 to 15 require completing summary sentences using exact words from the text (1 to 3 words).</p>
+
+            <h3>Task 2: Multi-Text Reading (15 Questions)</h3>
+            <p>Four short texts (A, B, C, D) on a single theme, often including an infographic, chart, or social media post. Questions 16 to 20 match statements to texts A–D. Questions 21 to 25 select 5 true statements out of 8. Questions 26 to 30 complete summary notes using 1 to 3 words from the texts.</p>
+          </div>
+          <div>
+            <h3>Task 3: Reading into Writing</h3>
+            <p><strong>Crucial Skill:</strong> Students must write an essay, article, or report using <em>only</em> the information found in the four texts from Task 2. Adding outside knowledge or copying long phrases verbatim from the source texts is penalized. Students must paraphrase and synthesize.</p>
+
+            <h3>Task 4: Extended Writing</h3>
+            <p>A standalone creative or discursive prompt (e.g., an essay, formal letter/email, review, or article) where the student uses their own ideas, arguments, and target grammar.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAMPLE READING INTO WRITING -->
+      <div id="ise-rw-example" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Classroom Example: ISE II (B2) Task 3 Reading into Writing</h2>
+          <span class="tag tag-amber">Synthesis &amp; Paraphrasing</span>
+        </div>
+        <div class="dialogue-box">
+          <div class="dialogue-header">Mini-Prompt &amp; Source Texts (Topic: Urban Vertical Farming)</div>
+          <p style="font-size:0.88rem;"><strong>Text A (News Article):</strong> Traditional agriculture consumes 70% of global freshwater and requires vast deforestation. Vertical farms grow crops indoors in stacked layers, using 95% less water through closed-loop hydroponics.<br>
+          <strong>Text B (University Report):</strong> Because vertical farms are located inside city warehouses, food travels fewer miles to supermarkets, cutting transport carbon emissions. However, artificial LED lighting requires massive amounts of electricity.<br>
+          <strong>Text C (Consumer Survey):</strong> 68% of city shoppers say vertical-farmed lettuce tastes fresher, yet 74% refuse to buy it regularly because it costs nearly twice as much as conventional produce.<br>
+          <strong>Text D (Infographic):</strong> Crops suited to vertical farming: leafy greens, herbs, strawberries. Crops currently unviable: wheat, rice, potatoes.</p>
+
+          <p style="font-size:0.9rem; background:#ffffff; padding:0.75rem; border-radius:6px; border:1px solid #cbd5e1;"><strong>Exam Prompt:</strong> Write an essay (150–180 words) for your teacher summarizing the environmental benefits of urban vertical farming, the current economic and technical limitations, and which crops are suitable.</p>
+
+          <p style="font-size:0.88rem; margin-bottom:0;"><strong>Model Paragraph Opening (Demonstrating Paraphrasing):</strong><br>
+          <em>"Urban vertical farming offers a sustainable alternative to conventional agriculture by growing plants indoors on stacked shelves. Environmentally, this method dramatically reduces freshwater consumption by 95% and eliminates the need to clear forests for farmland. Furthermore, producing food directly within cities minimizes transportation distances and associated carbon emissions..."</em></p>
+        </div>
+      </div>
+
+      <!-- MODULE 2: SPEAKING & LISTENING -->
+      <div id="ise-sl" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Module 2: Speaking &amp; Listening (The Collaborative Task)</h2>
+          <span class="tag tag-teal">ISE II &amp; ISE III</span>
+        </div>
+        <p>In ISE II (B2) and ISE III (C1), the <strong>Collaborative Task</strong> functions just like the GESE Interactive Phase: the examiner reads a dilemma or viewpoint, and the candidate must ask questions, explore nuances, and build a two-way discussion for 4 minutes.</p>
+
+        <div class="dialogue-box">
+          <div class="dialogue-header">Sample ISE II (B2) Collaborative Task Prompt &amp; Opening</div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">"My local town council is thinking about banning all private cars from the historic town center to reduce pollution, and I'm worried about how this will affect local businesses."</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">I can understand why shop owners might be concerned. Have the council proposed any alternative transport options, like free park-and-ride buses, for shoppers coming from outside the town?</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-examiner">Examiner:</span>
+            <span class="speech">They've mentioned increasing bus frequency, though nothing has been confirmed yet.</span>
+          </div>
+          <div class="turn">
+            <span class="speaker speaker-student">Student:</span>
+            <span class="speech">If they don't guarantee reliable public transport before introducing the ban, businesses <span class="gram">could definitely lose</span> customers. On the other hand, pedestrianized streets <span class="gram">often attract</span> more tourists and café culture. Have you spoken to any local shopkeepers to see how they feel?</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INDEPENDENT LISTENING EXAMPLE -->
+      <div id="ise-listening-example" class="card">
+        <div class="card-header">
+          <h2 class="card-title">Classroom Example: ISE II (B2) Independent Listening Task 2</h2>
+          <span class="tag tag-navy">Note-Taking &amp; Reporting</span>
+        </div>
+        <p>In ISE II Independent Listening Task 2, the candidate listens to a 2-minute monologue twice. During the first listen, they identify the gist. Before the second listen, the examiner gives them blank paper to take notes. Afterward, the candidate must orally report <strong>6 key facts</strong> from the recording and answer follow-up questions from the examiner.</p>
+
+        <div class="dialogue-box">
+          <div class="dialogue-header">Sample Audio Script Excerpt &amp; Ideal Student Note-Taking Grid</div>
+          <p style="font-size:0.88rem;"><strong>Audio Excerpt (Topic: Sleep Cycles in Teenagers):</strong><br>
+          <em>"Research shows that during adolescence, the body's internal clock shifts by roughly two hours, meaning melatonin is released later at night. Consequently, teenagers naturally struggle to fall asleep before 11:00 PM. When high schools start at 7:30 AM, students suffer from chronic sleep deprivation, which impairs memory consolidation and lowers grades. In schools that delayed start times to 8:30 AM, attendance improved by 15% and morning tardiness dropped significantly."</em></p>
+
+          <div class="table-wrapper" style="margin-bottom:0;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Student Note-Taking Shorthand</th>
+                  <th>Oral Fact Reported to Examiner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Teen body clock shifts +2 hrs &rarr; melatonin late</td>
+                  <td>1. Adolescents' internal clocks shift two hours later, delaying melatonin release.</td>
+                </tr>
+                <tr>
+                  <td>Hard to sleep &lt; 11 PM</td>
+                  <td>2. Because of this biological shift, teenagers struggle to fall asleep before 11 PM.</td>
+                </tr>
+                <tr>
+                  <td>7:30 AM school &rarr; bad memory &amp; grades</td>
+                  <td>3. Early 7:30 AM school starts cause sleep loss, harming memory and test scores.</td>
+                </tr>
+                <tr>
+                  <td>8:30 AM start &rarr; +15% attendance, less late</td>
+                  <td>4. Delaying school start times to 8:30 AM boosted attendance by 15% and reduced lateness.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         TAB 4: TEACHER'S TOOLKIT & OFFICIAL REFERENCE LINKS
+         ====================================================================== -->
+    <section id="tab-toolkit" class="tab-panel" role="tabpanel">
+      
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Actionable Classroom Drills for Trinity Success</h2>
+          <span class="tag tag-teal">Lesson Planning</span>
+        </div>
+        <div class="grid-2">
+          <div class="callout callout-info">
+            <div class="callout-title">Drill 1: The "Ping-Pong" Question Rule</div>
+            <p style="margin-bottom:0; font-size:0.88rem;">In class speaking activities, ban students from giving one-sentence answers without passing the conversational ball back. Teach a 3-step formula: <strong>1. Answer directly</strong> &rarr; <strong>2. Expand with a target grammar structure</strong> &rarr; <strong>3. Ask a follow-up question</strong> (e.g., <em>"What is your take on that?"</em> or <em>"Have you ever experienced something similar?"</em>).</p>
+          </div>
+          <div class="callout callout-teal">
+            <div class="callout-title">Drill 2: Random Number Mind-Map Hopping</div>
+            <p style="margin-bottom:0; font-size:0.88rem;">Have students number the points on their GESE Topic Form (1 to 5). Pair students up and have the partner call out numbers at random (e.g., "Tell me about Point 4... now jump to Point 1"). This breaks linear memorization and builds spontaneous flexibility.</p>
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">Drill 3: Silent Examiner Interactive Practice</div>
+            <p style="margin-bottom:0; font-size:0.88rem;">Read an Interactive Phase prompt aloud and set a timer for 3 minutes. Refuse to speak unless the student asks you a direct, grammatical question. Award points for every piece of hidden information they uncover before offering their advice.</p>
+          </div>
+          <div class="callout callout-danger">
+            <div class="callout-title">Drill 4: 3-Word Limit &amp; Paraphrase Race (ISE)</div>
+            <p style="margin-bottom:0; font-size:0.88rem;">For ISE Reading Tasks 1 and 2, train students to highlight exact phrases in the text and count words strictly (1, 2, or 3 words maximum). For Task 3 (Reading into Writing), give students 4 short sentences and challenge them to rewrite the combined meaning using synonyms and passive voice.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Official Trinity College London Reference Links</h2>
+          <span class="tag tag-navy">Verified External Resources</span>
+        </div>
+        <p>Bookmark these official Trinity College London portals to download the exact exam specifications, blank Topic Forms, past ISE papers, and sample examiner-student videos:</p>
+
+        <div class="grid-2">
+          <div class="resource-card">
+            <div>
+              <h4>1. Official GESE Qualification Hub &amp; Exam Information</h4>
+              <p>Download the complete GESE Exam Information Booklet (containing the exact grammar, lexis, and subject lists for Grades 1 to 12) and printable Topic Forms.</p>
+            </div>
+            <a class="resource-link" href="https://www.trinitycollege.com/qualifications/english-language/GESE" target="_blank" rel="noopener noreferrer">Open GESE Official Portal &rarr;</a>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <h4>2. Official ISE Qualification Hub &amp; Past Papers</h4>
+              <p>Access sample Reading &amp; Writing exam papers, mark schemes, Independent Listening audio files, and the ISE Guide for Teachers across ISE Foundation to ISE IV.</p>
+            </div>
+            <a class="resource-link" href="https://www.trinitycollege.com/qualifications/english-language/ISE" target="_blank" rel="noopener noreferrer">Open ISE Official Portal &rarr;</a>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <h4>3. Trinity ESOL Teaching &amp; Classroom Resources</h4>
+              <p>Free downloadable lesson plans, classroom activities, communicative grammar worksheets, and teacher support webinars mapped to every GESE and ISE level.</p>
+            </div>
+            <a class="resource-link" href="https://www.trinitycollege.com/qualifications/english-language/teaching-resources" target="_blank" rel="noopener noreferrer">Browse Lesson Plans &amp; Worksheets &rarr;</a>
+          </div>
+
+          <div class="resource-card">
+            <div>
+              <h4>4. Trinity College London YouTube Channel (Sample Exam Videos)</h4>
+              <p>Watch real, unscripted GESE and ISE speaking exams across all grades with official examiner commentary explaining why each candidate received an A, B, or C.</p>
+            </div>
+            <a class="resource-link" href="https://www.youtube.com/@TrinityCollegeLondon" target="_blank" rel="noopener noreferrer">Watch Sample Exam Videos &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       INTERACTIVE TAB SWITCHING SCRIPT
+       ======================================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetTab = btn.getAttribute('data-tab');
+
+          // Update active button state and ARIA attributes
+          tabButtons.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          // Show corresponding tab panel
+          tabPanels.forEach(function (panel) {
+            if (panel.id === 'tab-' + targetTab) {
+              panel.classList.add('active');
+            } else {
+              panel.classList.remove('active');
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

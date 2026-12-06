@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max Weber: Dimensions of Group Identity</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-class: #38bdf8;
+            --accent-status: #c084fc;
+            --accent-party: #f43f5e;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .weber-container {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.75rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .card h2 {
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card.class h2 { color: var(--accent-class); }
+        .card.status h2 { color: var(--accent-status); }
+        .card.party h2 { color: var(--accent-party); }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.25rem;
+        }
+
+        .tag-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag-list li {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.25rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            color: var(--text-main);
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B2/C1">
+    <meta name="material-type" content="Notes">
+    <meta name="student-group" content="Sociology / CLIL">
+    <meta name="lesson-topic" content="Max Weber: Dimensions of Group Identity &amp; Stratification (Class, Status, Party)">
+    <meta name="description" content="Concise visual reference card summarizing Max Weber&#x27;s three dimensions of social stratification: Class, Status, and Party.">
+    <meta name="keywords" content="Max Weber, sociology, group identity, class, status, party, stratification">
+</head>
+<body>
+
+    <div class="weber-container">
+        <header>
+            <h1>Max Weber: Group Identity & Stratification</h1>
+            <p>The three interlocking dimensions of social power and collective action.</p>
+        </header>
+
+        <div class="grid-cards">
+            <!-- Class Dimension -->
+            <div class="card class">
+                <h2>1. Class (Economic)</h2>
+                <p>Defined strictly by market position and life-chances based on property ownership, skills, and control over economic goods.</p>
+                <ul class="tag-list">
+                    <li>Market Situation</li>
+                    <li>Property & Assets</li>
+                    <li>Economic Interests</li>
+                </ul>
+            </div>
+
+            <!-- Status Dimension -->
+            <div class="card status">
+                <h2>2. Status (Social Honor)</h2>
+                <p>Formed through shared lifestyles, education, prestige, and social closure rules (who people socialize, dine, or marry with).</p>
+                <ul class="tag-list">
+                    <li>Stände (Status Groups)</li>
+                    <li>Lifestyle & Taste</li>
+                    <li>Social Closure</li>
+                </ul>
+            </div>
+
+            <!-- Party Dimension -->
+            <div class="card party">
+                <h2>3. Party (Political)</h2>
+                <p>Oriented toward collective action and influencing communal action, power struggles, and institutional decision-making.</p>
+                <ul class="tag-list">
+                    <li>Power & Influence</li>
+                    <li>Collective Action</li>
+                    <li>Goal-Oriented</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

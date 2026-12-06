@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 9 – Grammar Into Focus | Giorgia's English Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-pastel-pink: #fff0f5;
+            --bg-pastel-lavender: #f3e8ff;
+            --bg-pastel-blue: #ebf8ff;
+            --primary-purple: #8b5cf6;
+            --primary-pink: #ec4899;
+            --accent-teal: #0d9488;
+            --text-main: #2d3748;
+            --text-muted: #4a5568;
+            --card-bg: #ffffff;
+            --border-radius: 20px;
+            --success-bg: #dcfce7;
+            --success-text: #166534;
+            --error-bg: #fee2e2;
+            --error-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--bg-pastel-lavender) 0%, var(--bg-pastel-pink) 50%, var(--bg-pastel-blue) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 880px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: 0 15px 35px rgba(139, 92, 246, 0.12);
+            padding: 32px 28px;
+            margin-bottom: 18px;
+        }
+
+        /* Top Navigation & Logo Bar */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid #f3e8ff;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 0.92rem;
+            background: #faf5ff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1.5px solid #e9d5ff;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            background: var(--primary-purple);
+            color: #fff;
+        }
+
+        .brand-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            background: #fce7f3;
+            color: #be185d;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            color: var(--primary-purple);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+        }
+
+        /* Section Cards */
+        .lesson-section {
+            background: #fdfcff;
+            border: 2px solid #f3e8ff;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 26px;
+        }
+
+        .section-title {
+            font-size: 1.32rem;
+            color: var(--primary-pink);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px dashed #fbcfe8;
+            padding-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .section-title span.tag {
+            font-size: 0.75rem;
+            background: var(--primary-purple);
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        /* Rule Boxes */
+        .rule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .rule-box {
+            background: #ffffff;
+            border: 1.5px solid #e9d5ff;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.02);
+        }
+
+        .rule-box h3 {
+            font-size: 1rem;
+            color: var(--primary-purple);
+            margin-bottom: 8px;
+        }
+
+        .rule-box p, .rule-box li {
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .rule-box ul {
+            padding-left: 18px;
+            margin-top: 6px;
+        }
+
+        .rule-box li {
+            margin-bottom: 8px;
+        }
+
+        .example {
+            display: block;
+            margin-top: 4px;
+            font-style: italic;
+            color: #553c9a;
+            background: #faf5ff;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 0.86rem;
+        }
+
+        .contrast-pair {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 8px;
+            font-size: 0.87rem;
+        }
+
+        .contrast-pair strong {
+            color: #be185d;
+        }
+
+        .warning-note {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #92400e;
+            margin-bottom: 16px;
+        }
+
+        /* Vocabulary Table */
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .vocab-table th {
+            background: #f3e8ff;
+            color: var(--primary-purple);
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 700;
+        }
+
+        .vocab-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #f3e8ff;
+            vertical-align: top;
+        }
+
+        /* Interactive Exercises */
+        .exercise-box {
+            background: linear-gradient(135deg, #faf5ff, #fff5f7);
+            border: 1.5px solid #fbcfe8;
+            border-radius: 14px;
+            padding: 18px;
+            margin-top: 16px;
+        }
+
+        .exercise-box h4 {
+            font-size: 1.05rem;
+            color: #be185d;
+            margin-bottom: 12px;
+        }
+
+        .q-item {
+            margin-bottom: 12px;
+            font-size: 0.94rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        select, input[type="text"] {
+            font-family: inherit;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #d8b4fe;
+            background: #fff;
+            color: var(--text-main);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        select:focus, input[type="text"]:focus {
+            border-color: var(--primary-pink);
+        }
+
+        input[type="text"] {
+            min-width: 195px;
+        }
+
+        .check-btn {
+            background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 9px 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(236, 72, 153, 0.3);
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 8px 12px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .correct-field {
+            background-color: var(--success-bg) !important;
+            border-color: #22c55e !important;
+            color: var(--success-text) !important;
+        }
+
+        .wrong-field {
+            background-color: var(--error-bg) !important;
+            border-color: #ef4444 !important;
+            color: var(--error-text) !important;
+        }
+
+        /* Compact Footer with Logos */
+        footer {
+            width: 100%;
+            max-width: 880px;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 14px;
+            padding: 10px 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        footer a {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            color: var(--primary-purple);
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--primary-pink);
+        }
+
+        footer svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 16px;
+            }
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B1+/B2">
+    <meta name="material-type" content="Lesson">
+    <meta name="student-group" content="Giorgia">
+    <meta name="lesson-date" content="2026-12-04">
+    <meta name="lesson-topic" content="Grammar Into Focus (Extended): Habits, Verb Patterns &amp; Past Perfect">
+    <meta name="description" content="Giorgia&#x27;s extended Lesson 9 (04/12/2026) covering pp. 162–166: present/past habits, verb patterns, and Past Perfect Simple vs. Continuous.">
+    <meta name="keywords" content="Giorgia, Lesson 9, 04/12/2026, present and past habits, verb patterns, past perfect simple vs continuous">
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <a href="index.html" class="back-link">← Back to Portal</a>
+        <img src="https://jiwynne72-tech.github.io/james/my%20logo%20en2.png" alt="James Wynne English Logo" class="brand-logo">
+    </div>
+
+    <header>
+        <div class="date-badge">04/12/2026 • Lesson 9 (Extended Edition)</div>
+        <h1>Grammar Into Focus: Habits, Verb Patterns & Past Perfect</h1>
+        <p>Extra examples, side-by-side contrasts, key vocabulary, and extended interactive exercises from pp. 162–166[cite: 2, 3, 4, 5].</p>
+    </header>
+
+    <!-- SECTION 1: PRESENT AND PAST HABITS -->
+    <section class="lesson-section">
+        <h2 class="section-title">1. Present & Past Habits <span class="tag">Page 162</span></h2>
+
+        <div class="rule-grid">
+            <div class="rule-box">
+                <h3>Present Habits</h3>
+                <ul>
+                    <li><strong>Present Simple:</strong> repeated present routines or states.
+                        <span class="example">When I get home, I do my homework and practise the violin[cite: 2].</span>
+                        <span class="example">Every morning my dad drinks two cups of black coffee before work.</span>
+                    </li>
+                    <li><strong>Will + infinitive:</strong> typical present behaviour or habits (<strong>not</strong> states or questions).
+                        <span class="example">She'll watch TV or play games all day instead of studying[cite: 2].</span>
+                        <span class="example">On Sundays he'll often spend hours in the garden.</span>
+                    </li>
+                    <li><strong>Present Continuous + always:</strong> complaining about annoying habits.
+                        <span class="example">She's always putting things off and is never on time[cite: 2].</span>
+                        <span class="example">My brother is always leaving his wet towel on the bed!</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="rule-box">
+                <h3>Past Habits</h3>
+                <ul>
+                    <li><strong>Past Simple:</strong> repeated past actions or past states.
+                        <span class="example">My grandfather picked me up from school every day[cite: 2].</span>
+                    </li>
+                    <li><strong>Used to + infinitive:</strong> past states (<em>be, have, believe, like</em>) or repeated actions no longer true today.
+                        <span class="example">When I was your age, I used to be very eager to learn[cite: 2].</span>
+                        <span class="example">I didn't use to fall behind with my schoolwork[cite: 2].</span>
+                        <span class="example">Did you use to like Chemistry?[cite: 2]</span>
+                    </li>
+                    <li><strong>Would + infinitive:</strong> typical past actions or behaviour (<strong>not</strong> states or questions).
+                        <span class="example">Our Maths teacher would give us loads of homework[cite: 2].</span>
+                        <span class="example">In summer we would ride our bikes down to the river.</span>
+                    </li>
+                    <li><strong>Past Continuous + always:</strong> complaining about past habits.
+                        <span class="example">My neighbours were always complaining about the noise[cite: 2].</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="warning-note">
+            <strong>Key Rules to Remember:</strong> Never use <em>used to</em> or <em>would</em> for a single past event (e.g., <em>"Yesterday I broke my glasses"</em>, not <em>"used to break"</em>). Never use <em>would</em> for a past state or in questions about past habits (use <em>used to</em> instead: <em>"Did you use to live in Milan?"</em>)[cite: 2].
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 1: Choose the correct option (8 questions)</h4>
+            <div class="q-item">
+                1. When Marek and I shared a room in a hall of residence, he
+                <select id="ex1_1">
+                    <option value="">-- choose --</option>
+                    <option value="was always borrowing">was always borrowing</option>
+                    <option value="will always borrow">will always borrow</option>
+                </select>
+                my things without asking[cite: 2].
+            </div>
+            <div class="q-item">
+                2. When I was a kid, I
+                <select id="ex1_2">
+                    <option value="">-- choose --</option>
+                    <option value="would believe">would believe</option>
+                    <option value="used to believe">used to believe</option>
+                </select>
+                that my dad was a spy[cite: 2].
+            </div>
+            <div class="q-item">
+                3.
+                <select id="ex1_3">
+                    <option value="">-- choose --</option>
+                    <option value="Did you use to like">Did you use to like</option>
+                    <option value="Would you like">Would you like</option>
+                </select>
+                your primary school?[cite: 2]
+            </div>
+            <div class="q-item">
+                4. It's so annoying! She
+                <select id="ex1_4">
+                    <option value="">-- choose --</option>
+                    <option value="will always lose">will always lose</option>
+                    <option value="is always losing">is always losing</option>
+                </select>
+                her notebook[cite: 2].
+            </div>
+            <div class="q-item">
+                5. Martha
+                <select id="ex1_5">
+                    <option value="">-- choose --</option>
+                    <option value="would ask">would ask</option>
+                    <option value="was asking">was asking</option>
+                </select>
+                the teacher plenty of questions after every lesson[cite: 2].
+            </div>
+            <div class="q-item">
+                6. I
+                <select id="ex1_6">
+                    <option value="">-- choose --</option>
+                    <option value="always forget">always forget</option>
+                    <option value="will forget">will forget</option>
+                </select>
+                to bring a pen. Can I borrow one of yours?[cite: 2]
+            </div>
+            <div class="q-item">
+                7. When we were children, my grandma
+                <select id="ex1_7">
+                    <option value="">-- choose --</option>
+                    <option value="would bake">would bake</option>
+                    <option value="used to have">used to have</option>
+                </select>
+                fresh biscuits every Friday afternoon.
+            </div>
+            <div class="q-item">
+                8. Before moving to the city, they
+                <select id="ex1_8">
+                    <option value="">-- choose --</option>
+                    <option value="used to have">used to have</option>
+                    <option value="would have">would have</option>
+                </select>
+                a big garden with two apple trees.
+            </div>
+            <button class="check-btn" onclick="checkEx1()">Check Exercise 1</button>
+            <div id="fb1" class="feedback"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: VERB PATTERNS & CHANGES IN MEANING -->
+    <section class="lesson-section">
+        <h2 class="section-title">2. Verb Patterns & Changes in Meaning <span class="tag">Pages 163–164</span></h2>
+
+        <div class="rule-grid">
+            <div class="rule-box">
+                <h3>Core Verb Patterns</h3>
+                <ul>
+                    <li><strong>Verb + to + infinitive:</strong> <em>agree, arrange, can't afford, decide, intend, learn, manage, offer, refuse, remember, seem, tend.</em>
+                        <span class="example">I decided to leave school and find a job[cite: 3]. My sister agreed to help me[cite: 3].</span>
+                    </li>
+                    <li><strong>Verb + object + to + infinitive:</strong> <em>advise, allow, cause, enable, encourage, expect, force, remind, urge, warn.</em>
+                        <span class="example">Robert's mother encouraged him to study Law[cite: 3]. The teacher reminded us not to use our phones[cite: 3].</span>
+                    </li>
+                    <li><strong>Verb + object + base form (no <em>to</em>):</strong> <em>let, make.</em>
+                        <span class="example">Do his parents let him hang out with his friends?[cite: 3] My parents used to make me do housework[cite: 3].</span>
+                    </li>
+                    <li><strong>Verb + -ing:</strong> <em>admit, avoid, can't help, can't stand, enjoy, fancy, imagine, keep, miss, practise, spend/waste time.</em>
+                        <span class="example">I can't stand wearing a school uniform[cite: 3]. Why do you keep worrying about Simon?[cite: 3]</span>
+                    </li>
+                    <li><strong>Verb + -ing / to + infinitive (no / tiny change):</strong> <em>begin, continue, hate, intend, like, love, prefer, start.</em>
+                        <span class="example">I started playing chess / I started to play chess[cite: 4].</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="rule-box">
+                <h3>Verbs That Change Meaning</h3>
+                <div class="contrast-pair">
+                    <strong>REMEMBER / FORGET</strong>
+                    <br>• <strong>+ -ing:</strong> memory of a past action (<em>Jenny remembers locking the door</em> = she locked it and remembers doing so)[cite: 4].
+                    <br>• <strong>+ to + inf:</strong> a duty or task to do (<em>You must remember to hand in your assignment</em>)[cite: 4].
+                </div>
+                <div class="contrast-pair">
+                    <strong>STOP</strong>
+                    <br>• <strong>+ -ing:</strong> quit or finish an activity (<em>Liz stopped drinking coffee</em> = she no longer drinks it)[cite: 3, 4].
+                    <br>• <strong>+ to + inf:</strong> pause in order to do something else (<em>Liz stopped to drink some coffee</em>)[cite: 3, 4].
+                </div>
+                <div class="contrast-pair">
+                    <strong>TRY</strong>
+                    <br>• <strong>+ -ing:</strong> experiment / test a method (<em>I tried turning the computer off and on again</em>)[cite: 4].
+                    <br>• <strong>+ to + inf:</strong> make an effort to do something difficult (<em>I tried to turn it off, but the command didn't work</em>)[cite: 4].
+                </div>
+                <div class="contrast-pair">
+                    <strong>SEE / HEAR / FEEL / WATCH</strong>
+                    <br>• <strong>+ base form:</strong> whole action from start to finish (<em>I watched Mary paint a picture</em>)[cite: 4].
+                    <br>• <strong>+ -ing:</strong> part of an action in progress (<em>I watched Mary painting a picture when I saw her</em>)[cite: 4].
+                </div>
+            </div>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 2A: Key Word Transformations (Type the missing words)</h4>
+            <div class="q-item">
+                1. You could put a poster up in the school. (<strong>TRIED</strong>) → Have you <input type="text" id="ex2_1" placeholder="e.g. tried putting up"> a poster in the school?[cite: 4]
+            </div>
+            <div class="q-item">
+                2. Would John like to come to the concert on Sunday? (<strong>FANCY</strong>) → Does John <input type="text" id="ex2_2" placeholder="e.g. fancy coming"> to the concert on Sunday?[cite: 4]
+            </div>
+            <div class="q-item">
+                3. Those boots are much too expensive for me to buy. (<strong>AFFORD</strong>) → I can't <input type="text" id="ex2_3" placeholder="e.g. afford to buy"> those boots[cite: 4].
+            </div>
+            <div class="q-item">
+                4. Jake has been forbidden from using his dad's computer. (<strong>ALLOWED</strong>) → Jake <input type="text" id="ex2_4" placeholder="e.g. isn't allowed to use"> his dad's computer[cite: 4].
+            </div>
+            <div class="q-item">
+                5. Janice doesn't go to dance class anymore. She quit two weeks ago. (<strong>STOPPED</strong>) → Janice <input type="text" id="ex2_5" placeholder="e.g. stopped going"> to dance class two weeks ago[cite: 4].
+            </div>
+            <div class="q-item">
+                6. He was able to complete the project in time. (<strong>MANAGED</strong>) → He <input type="text" id="ex2_6" placeholder="e.g. managed to complete"> the project in time[cite: 4].
+            </div>
+            <div class="q-item">
+                7. "You should start a new hobby, Ms Dodgson," the doctor said. (<strong>ADVISED</strong>) → The doctor <input type="text" id="ex2_7" placeholder="e.g. advised Ms Dodgson to start"> a new hobby[cite: 4].
+            </div>
+            <div class="q-item">
+                8. Why can't you make him tell the truth? (<strong>FORCE</strong>) → Why can't you <input type="text" id="ex2_8" placeholder="e.g. force him to tell"> the truth?[cite: 4]
+            </div>
+            <button class="check-btn" onclick="checkEx2A()">Check Exercise 2A</button>
+            <div id="fb2a" class="feedback"></div>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 2B: Meaning-Change & Sense Verbs (Choose the right form)</h4>
+            <div class="q-item">
+                1. I'll never forget
+                <select id="ex2b_1">
+                    <option value="">-- choose --</option>
+                    <option value="meeting">meeting</option>
+                    <option value="to meet">to meet</option>
+                </select>
+                my favourite author at the bookshop last year.
+            </div>
+            <div class="q-item">
+                2. Please don't forget
+                <select id="ex2b_2">
+                    <option value="">-- choose --</option>
+                    <option value="to lock">to lock</option>
+                    <option value="locking">locking</option>
+                </select>
+                the back door before you go to bed.
+            </div>
+            <div class="q-item">
+                3. We were exhausted, so we stopped
+                <select id="ex2b_3">
+                    <option value="">-- choose --</option>
+                    <option value="to rest">to rest</option>
+                    <option value="resting">resting</option>
+                </select>
+                under a big oak tree for twenty minutes.
+            </div>
+            <div class="q-item">
+                4. The soup was too salty, so I tried
+                <select id="ex2b_4">
+                    <option value="">-- choose --</option>
+                    <option value="adding">adding</option>
+                    <option value="to add">to add</option>
+                </select>
+                a little water to see if it helped.
+            </div>
+            <div class="q-item">
+                5. We heard the band
+                <select id="ex2b_5">
+                    <option value="">-- choose --</option>
+                    <option value="play">play</option>
+                    <option value="playing">playing</option>
+                </select>
+                three songs from start to finish at the festival.
+            </div>
+            <button class="check-btn" onclick="checkEx2B()">Check Exercise 2B</button>
+            <div id="fb2b" class="feedback"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: PAST PERFECT SIMPLE VS CONTINUOUS -->
+    <section class="lesson-section">
+        <h2 class="section-title">3. Past Perfect Simple vs. Past Perfect Continuous <span class="tag">Page 166</span></h2>
+
+        <div class="rule-grid">
+            <div class="rule-box">
+                <h3>Past Perfect Simple (<em>had + past participle</em>)</h3>
+                <ul>
+                    <li><strong>Finished actions</strong> before a specific time or event in the past[cite: 5].
+                        <span class="example">When I arrived at the reception, the bride's father had already made his speech[cite: 5].</span>
+                        <span class="example">By the age of sixteen, he had learnt to speak three foreign languages[cite: 5].</span>
+                    </li>
+                    <li><strong>States</strong> before a past moment, especially with stative verbs (<em>be, have, know, see, believe</em>)[cite: 5].
+                        <span class="example">When my parents got married, they had known each other for fifteen years[cite: 5].</span>
+                        <span class="example">I had never seen such a magnificent church before I visited St Paul's Cathedral[cite: 5].</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="rule-box">
+                <h3>Past Perfect Continuous (<em>had been + -ing</em>)</h3>
+                <ul>
+                    <li><strong>Actions in progress</strong> up to a particular time in the past (or finished shortly before)[cite: 5].
+                        <span class="example">We hadn't been thinking about selling the house, but then we got this great offer[cite: 5].</span>
+                        <span class="example">How long had you been watching me before I woke up?[cite: 5]</span>
+                    </li>
+                    <li>Focuses on <strong>duration</strong> rather than completion, and is <strong>not</strong> used with stative verbs[cite: 5].
+                        <span class="example">We had been waiting for three hours when they finally arrived[cite: 5].</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="exercise-box">
+            <h4>Exercise 3: Complete with Past Perfect Simple or Continuous (7 questions)</h4>
+            <div class="q-item">
+                1. Robert watches a lot of French cinema, but fortunately he
+                <select id="ex3_1">
+                    <option value="">-- choose --</option>
+                    <option value="hadn't seen">hadn't seen</option>
+                    <option value="hadn't been seeing">hadn't been seeing</option>
+                </select>
+                (not see) that film before[cite: 5].
+            </div>
+            <div class="q-item">
+                2. By the time I arrived at the reception, Janet
+                <select id="ex3_2">
+                    <option value="">-- choose --</option>
+                    <option value="had already left">had already left</option>
+                    <option value="had already been leaving">had already been leaving</option>
+                </select>
+                (already / leave)[cite: 5].
+            </div>
+            <div class="q-item">
+                3. It was such a shame. She
+                <select id="ex3_3">
+                    <option value="">-- choose --</option>
+                    <option value="had decorated">had decorated</option>
+                    <option value="had been decorating">had been decorating</option>
+                </select>
+                (decorate) the Christmas tree for an hour and then it fell over![cite: 5]
+            </div>
+            <div class="q-item">
+                4. I was really tired when I arrived. I
+                <select id="ex3_4">
+                    <option value="">-- choose --</option>
+                    <option value="had driven">had driven</option>
+                    <option value="had been driving">had been driving</option>
+                </select>
+                (drive) all the way there without stopping[cite: 5].
+            </div>
+            <div class="q-item">
+                5. Mike locked the cat in the wardrobe by mistake. The poor thing
+                <select id="ex3_5">
+                    <option value="">-- choose --</option>
+                    <option value="had cried">had cried</option>
+                    <option value="had been crying">had been crying</option>
+                </select>
+                (cry) for ages before he finally let it out[cite: 5].
+            </div>
+            <div class="q-item">
+                6. My father
+                <select id="ex3_6">
+                    <option value="">-- choose --</option>
+                    <option value="had visited">had visited</option>
+                    <option value="had been visiting">had been visiting</option>
+                </select>
+                his Scottish relatives twice before he finally went to live with them[cite: 5].
+            </div>
+            <div class="q-item">
+                7. They
+                <select id="ex3_7">
+                    <option value="">-- choose --</option>
+                    <option value="had been walking">had been walking</option>
+                    <option value="had walked">had walked</option>
+                </select>
+                in the pouring rain for forty minutes when they spotted the bus stop.
+            </div>
+            <button class="check-btn" onclick="checkEx3()">Check Exercise 3</button>
+            <div id="fb3" class="feedback"></div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: VOCABULARY & NOTES FROM YOUR PAGES -->
+    <section class="lesson-section" style="margin-bottom: 0;">
+        <h2 class="section-title">4. Key Vocabulary & Study Notes <span class="tag">Glossary</span></h2>
+        <p style="font-size: 0.92rem; color: var(--text-muted); margin-bottom: 10px;">Important verbs, nouns, and expressions from your pages and notes, with extra examples:</p>
+
+        <table class="vocab-table">
+            <thead>
+                <tr>
+                    <th>Word / Phrase</th>
+                    <th>Meaning / Grammar Note</th>
+                    <th>Examples</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>put things off</strong></td>
+                    <td>Delay or postpone doing tasks</td>
+                    <td><em>She's always putting things off[cite: 2]. Don't put off revising for your exam.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>be eager to (do)</strong></td>
+                    <td>Keen and enthusiastic to act</td>
+                    <td><em>I used to be very eager to learn[cite: 2]. The students were eager to start the project.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>fall behind (with)</strong></td>
+                    <td>Fail to keep up with work or schedule</td>
+                    <td><em>I didn't use to fall behind with my schoolwork[cite: 2]. He fell behind with his reading.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>hall of residence</strong></td>
+                    <td>Student accommodation building</td>
+                    <td><em>We shared a room in a hall of residence[cite: 2]. Freshers often live in a hall of residence.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>enable (+ obj + to)</strong></td>
+                    <td>Make something possible (<em>mettere nelle condizioni di</em>)[cite: 3]</td>
+                    <td><em>Subtitles enable learners to follow fast speech.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>fancy (+ -ing)</strong></td>
+                    <td>Want or feel like doing (<em>desiderare / aver voglia di</em>)[cite: 3, 4]</td>
+                    <td><em>Do you fancy getting a pizza tonight?</em></td>
+                </tr>
+                <tr>
+                    <td><strong>can't stand (+ -ing)</strong></td>
+                    <td>Strongly dislike (<em>non sopportare</em>)[cite: 3]</td>
+                    <td><em>I can't stand waiting in long queues.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>urge (+ obj + to)</strong></td>
+                    <td>Strongly advise or encourage</td>
+                    <td><em>The teacher urged us to check our answers carefully.</em></td>
+                </tr>
+                <tr>
+                    <td><strong>hand in</strong></td>
+                    <td>Submit homework or a report</td>
+                    <td><em>You must remember to hand in your assignment on Friday[cite: 4].</em></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</div>
+
+<!-- Small Footer with Logos -->
+<footer>
+    <a href="https://jiwynne72-tech.github.io/james/" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10.011 10.011 0 0 0 12 2zm7.93 9h-3.95a15.65 15.65 0 0 0-1.38-5.01A8.03 8.03 0 0 1 19.93 11zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2zm.82 2h2.95a15.65 15.65 0 0 0 1.38 5.01A8.03 8.03 0 0 1 5.08 16zm2.95-8H5.08a8.03 8.03 0 0 1 4.33-5.01A15.65 15.65 0 0 0 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.01c.6-1.56 1.08-3.25 1.38-5.01h3.95a8.03 8.03 0 0 1-5.33 5.01zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2z"/></svg>
+        web
+    </a>
+    <span>•</span>
+    <a href="mailto:jwenglish@outlook.it">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        email
+    </a>
+    <span>•</span>
+    <a href="https://wa.me/00393515316723" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.12c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.27-5.06-4.47-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.91 2.21.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.18-.31.39-.45.53-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.18-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.16 1.4z"/></svg>
+        whatsapp
+    </a>
+    <span>•</span>
+    <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        fb
+    </a>
+    <span>•</span>
+    <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank">
+        <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+        linkedin
+    </a>
+</footer>
+
+<script>
+    function showFeedback(id, score, total) {
+        const fb = document.getElementById(id);
+        fb.style.display = "block";
+        if (score === total) {
+            fb.style.background = "#dcfce7";
+            fb.style.color = "#166534";
+            fb.innerHTML = `🎉 Spot on! ${score}/${total} correct!`;
+        } else {
+            fb.style.background = "#fef3c7";
+            fb.style.color = "#92400e";
+            fb.innerHTML = `You got ${score}/${total}. Check the highlighted boxes and try again!`;
+        }
+    }
+
+    function checkEx1() {
+        const answers = {
+            ex1_1: "was always borrowing",
+            ex1_2: "used to believe",
+            ex1_3: "Did you use to like",
+            ex1_4: "is always losing",
+            ex1_5: "would ask",
+            ex1_6: "always forget",
+            ex1_7: "would bake",
+            ex1_8: "used to have"
+        };
+        let score = 0;
+        for (let key in answers) {
+            const el = document.getElementById(key);
+            if (el.value === answers[key]) {
+                el.className = "correct-field";
+                score++;
+            } else {
+                el.className = "wrong-field";
+            }
+        }
+        showFeedback("fb1", score, 8);
+    }
+
+    function checkEx2A() {
+        const answers = {
+            ex2_1: ["tried putting up"],
+            ex2_2: ["fancy coming"],
+            ex2_3: ["afford to buy"],
+            ex2_4: ["is not allowed to use", "isn't allowed to use"],
+            ex2_5: ["stopped going"],
+            ex2_6: ["managed to complete"],
+            ex2_7: ["advised ms dodgson to start"],
+            ex2_8: ["force him to tell"]
+        };
+        let score = 0;
+        for (let key in answers) {
+            const el = document.getElementById(key);
+            const val = el.value.trim().toLowerCase().replace(/\s+/g, " ");
+            if (answers[key].includes(val)) {
+                el.className = "correct-field";
+                score++;
+            } else {
+                el.className = "wrong-field";
+            }
+        }
+        showFeedback("fb2a", score, 8);
+    }
+
+    function checkEx2B() {
+        const answers = {
+            ex2b_1: "meeting",
+            ex2b_2: "to lock",
+            ex2b_3: "to rest",
+            ex2b_4: "adding",
+            ex2b_5: "play"
+        };
+        let score = 0;
+        for (let key in answers) {
+            const el = document.getElementById(key);
+            if (el.value === answers[key]) {
+                el.className = "correct-field";
+                score++;
+            } else {
+                el.className = "wrong-field";
+            }
+        }
+        showFeedback("fb2b", score, 5);
+    }
+
+    function checkEx3() {
+        const answers = {
+            ex3_1: "hadn't seen",
+            ex3_2: "had already left",
+            ex3_3: "had been decorating",
+            ex3_4: "had been driving",
+            ex3_5: "had been crying",
+            ex3_6: "had visited",
+            ex3_7: "had been walking"
+        };
+        let score = 0;
+        for (let key in answers) {
+            const el = document.getElementById(key);
+            if (el.value === answers[key]) {
+                el.className = "correct-field";
+                score++;
+            } else {
+                el.className = "wrong-field";
+            }
+        }
+        showFeedback("fb3", score, 7);
+    }
+</script>
+
+</body>
+</html>

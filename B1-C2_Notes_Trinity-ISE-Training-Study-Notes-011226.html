@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trinity College London ISE Study Notes (B1–C2)</title>
+    <link rel="icon" type="image/png" href="https://jiwynne72-tech.github.io/james/jw_trans.png">
+    <style>
+        :root {
+            --primary: #23486a;
+            --secondary: #3b6e8c;
+            --accent: #d97706;
+            --bg-body: #f5f6f8;
+            --bg-card: #ffffff;
+            --text-main: #24292f;
+            --text-muted: #57606a;
+            --border-color: #d8dee4;
+            --badge-b1: #e0f2fe;
+            --badge-b1-text: #0369a1;
+            --badge-b2: #fef3c7;
+            --badge-b2-text: #b45309;
+            --badge-c1: #f3e8ff;
+            --badge-c1-text: #6b21a8;
+            --badge-c2: #dcfce7;
+            --badge-c2-text: #15803d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            color: var(--text-main);
+            background-color: var(--bg-body);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 880px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 28px 36px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-text h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .header-text p {
+            font-size: 0.98rem;
+            opacity: 0.92;
+            margin-bottom: 0;
+        }
+
+        .logo-box img {
+            max-height: 80px;
+            width: auto;
+            background: #ffffff;
+            padding: 6px 10px;
+            border-radius: 8px;
+        }
+
+        main {
+            padding: 32px 36px;
+        }
+
+        .intro-note {
+            background: #f8fafc;
+            border-left: 4px solid var(--secondary);
+            padding: 14px 18px;
+            border-radius: 4px;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        h2 {
+            color: var(--primary);
+            font-size: 1.38rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 6px;
+            margin-top: 34px;
+            margin-bottom: 16px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: var(--secondary);
+            font-size: 1.15rem;
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 14px;
+        }
+
+        ul {
+            margin-left: 22px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .note-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin-bottom: 20px;
+        }
+
+        .note-box.highlight {
+            background: #fffbeb;
+            border-color: #fde68a;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .b1 { background: var(--badge-b1); color: var(--badge-b1-text); }
+        .b2 { background: var(--badge-b2); color: var(--badge-b2-text); }
+        .c1 { background: var(--badge-c1); color: var(--badge-c1-text); }
+        .c2 { background: var(--badge-c2); color: var(--badge-c2-text); }
+
+        .tip-callout {
+            background: #f0f7ff;
+            border-left: 4px solid var(--secondary);
+            padding: 14px 18px;
+            border-radius: 4px;
+            margin: 18px 0;
+        }
+
+        .links-section {
+            margin-top: 36px;
+            padding-top: 22px;
+            border-top: 2px solid var(--border-color);
+        }
+
+        .links-section h2 {
+            margin-top: 0;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .links-section a {
+            color: var(--secondary);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .links-section a:hover {
+            text-decoration: underline;
+        }
+
+        footer {
+            background-color: #1e293b;
+            color: #f1f5f9;
+            padding: 20px 36px;
+            font-size: 0.9rem;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 640px) {
+            header, main, footer {
+                padding: 20px;
+            }
+            .header-text h1 {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="B1-C2">
+    <meta name="material-type" content="Notes">
+    <meta name="student-group" content="Teacher Reference">
+    <meta name="lesson-date" content="2026-12-01">
+    <meta name="lesson-topic" content="Trinity College London ISE Training &amp; Study Notes (01/12/2026)">
+    <meta name="description" content="Teacher training and research notes from 01/12/2026 breaking down Trinity ISE Module 1 (Reading/Writing) and Module 2 (Speaking/Listening).">
+    <meta name="keywords" content="Trinity ISE, B1-C2, training notes, 01/12/2026, Reading &amp; Writing, Speaking &amp; Listening">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-text">
+                <h1>Trinity College London (ISE): Study &amp; Teaching Notes</h1>
+                <p>Training / Prep Reference Notes (B1 to C2)</p>
+            </div>
+            <div class="logo-box">
+                <img src="https://jiwynne72-tech.github.io/james/my%20logo%20en2.png" alt="JW Consulting Logo">
+            </div>
+        </header>
+
+        <main>
+            <div class="intro-note">
+                <strong>Training and research notes - 01/12/2026</strong><br>
+                <i>Just a rundown of my notes from this morning's training session with a bit of digging from the build-up. 
+		<p>Feel free to use or burn as best you see fit.</i>
+		<i>And yes, AI deciphers my messy handwriting, fixes it, and tucks it into shiny little boxes!</i></p>
+            </div>
+
+            <h2>1. How the Exam Works (The Big Picture)</h2>
+            <p>Trinity's <strong>Integrated Skills in English (ISE)</strong> tests all four language skills together rather than in isolation, so the tasks mirror how people actually use English in study and work settings. The levels map straight onto the CEFR: <strong>ISE I (B1)</strong>, <strong>ISE II (B2)</strong>, <strong>ISE III (C1)</strong>, and <strong>ISE IV (C2)</strong>.</p>
+
+            <p>One of the most helpful things for students to know is that the exam is <strong>modular</strong> and split into two separate parts:</p>
+            <ul>
+                <li><strong>Reading &amp; Writing Module:</strong> Taken in person at an exam centre on fixed dates. It runs for 2 hours at levels B1–C1 (ISE IV at C2 involves a 3-hour controlled written exam plus a portfolio).</li>
+                <li><strong>Speaking &amp; Listening Module:</strong> Conducted one-to-one with a Trinity examiner online, booked inside a flexible 2-week window. It takes roughly 18 to 25 minutes depending on the level.</li>
+            </ul>
+            <p>To get the full ISE certificate, a candidate has to pass all four skills at the same level. However, because it is modular, if someone passes Speaking &amp; Listening but trips up on Reading &amp; Writing, they only need to retake the module they failed.</p>
+
+            <h2>2. Module 1: Reading &amp; Writing (Walking Through the 4 Tasks)</h2>
+            <p>On the B1–C1 papers, students have <strong>2 hours</strong> to complete four tasks. The standard pacing is 20 minutes each for the two reading tasks, and 40 minutes each for the two writing tasks. As tasks progress from 1 to 4, the exam shifts from pure reading comprehension to synthesizing sources and finally writing independently.</p>
+
+            <div class="note-box">
+                <h3>Task 1: Long Reading (Questions 1–15 | ~20 mins)</h3>
+                <p>Students read one single text split into <strong>5 paragraphs</strong> and tackle three sets of five questions:</p>
+                <ul>
+                    <li><strong>Matching Titles (Q1–5):</strong> Match 6 possible titles to the 5 paragraphs (leaving one distractor out).</li>
+                    <li><strong>True / False Statements (Q6–10):</strong> Pick the <strong>5 True statements</strong> from a list of 8. The other 3 are either false or simply not mentioned ("maybe"), so students need to verify why the distractors fail rather than guessing.</li>
+                    <li><strong>Sentence Completion (Q11–15):</strong> Fill in gaps using exact words lifted directly from the text.</li>
+                </ul>
+                <p><em>Classroom tip:</em> Walk through a full sample paper together with the class early on so the three question formats feel completely familiar.</p>
+            </div>
+
+            <div class="note-box">
+                <h3>Task 2: Multi-Text Reading (Questions 16–30 | ~20 mins)</h3>
+                <p>Next, students read <strong>four short texts</strong> connected by a single theme (one of which is usually an infographic, chart, or visual) and answer another 15 questions across three formats:</p>
+                <ul>
+                    <li><strong>Multiple Matching (Q16–20):</strong> Identify which of the four texts mentions specific ideas or details.</li>
+                    <li><strong>True / False Across All Texts (Q21–25):</strong> Once again, select the <strong>5 True statements</strong> out of 8 options by cross-referencing all four sources.</li>
+                    <li><strong>Summary Notes (Q26–30):</strong> Complete a set of summary notes using words from the texts.</li>
+                </ul>
+                <p><em>Why this matters:</em> These exact four texts become the raw material for Task 3.</p>
+            </div>
+
+            <div class="note-box">
+                <h3>Task 3: Reading into Writing (~40 mins)</h3>
+                <p>Here, reading and writing merge. Using the four texts from Task 2, the student writes a structured response (such as an essay, report, or article). Target word counts scale up by level: <strong>100–130 words at B1</strong>, <strong>150–180 words at B2</strong>, and <strong>200–230 words at C1</strong>.</p>
+                <p>The goal is to find the common threads across all four sources and weave that information together smoothly, proving the candidate understood all the material. Depending on the prompt, essays usually revolve around weighing up <strong>pros and cons</strong> or presenting <strong>agree vs. disagree</strong> arguments without copying whole sentences word-for-word.</p>
+            </div>
+
+            <div class="note-box">
+                <h3>Task 4: Extended Writing (~40 mins)</h3>
+                <p>Finally, students write an independent piece from a standalone prompt (same word count targets: 100–130 at B1, 150–180 at B2, 200–230 at C1). Before writing a word, students should check three things:</p>
+                <ul>
+                    <li><strong>Essay Type:</strong> Is the prompt asking for a <em>descriptive</em>, <em>discursive</em>, or <em>argumentative</em> piece?</li>
+                    <li><strong>Audience &amp; Register:</strong> Tone changes everything. If an article is for a "school magazine," the tone should be engaging, personal, and informal. By C1, candidates must show clear control over the difference between formal and informal registers.</li>
+                    <li><strong>Layout Basics:</strong> As a general rule of thumb, never forget headings, titles, or email subject lines when the format calls for them.</li>
+                </ul>
+            </div>
+
+            <div class="tip-callout">
+                <strong>Good Strategy for C1 (ISE III) - Anna Bennet's Advice:</strong> At C1 level, encourage strong candidates to <strong>start with Task 4 and work backwards</strong>. Getting the independent essay out of the way while their mind is fresh leaves them focused for Task 3, where they can highlight key points across the Task 2 texts in reverse. <p><b>Above all, teach strict time management across all levels.</b>
+            </div>
+
+            <h2>3. Module 2: Speaking &amp; Listening (Step by Step)</h2>
+            <p>The Speaking &amp; Listening exam is a live conversation with a Trinity examiner, and its structure evolves noticeably as students move up the CEFR ladder. Specifically, <strong>B1 (ISE I) has no Collaborative Task</strong> and uses two short listening recordings, whereas <strong>B2 (ISE II) and C1 (ISE III) introduce the Collaborative Task</strong> and switch to a single long listening talk.</p>
+
+            <h3>Stage 1: The Topic Task (4 mins at B1–B2 | 8 mins at C1)</h3>
+            <p>Candidates choose and prepare their own discussion topic beforehand (for instance, <em>"Living in the digital era"</em>, <em>"Animal therapy"</em>, or <em>"Volunteering"</em>). As teachers, we act as guides and mediators here, helping students shape their ideas rather than memorizing a script.</p>
+            <ul>
+                <li><span class="badge b1">B1 (ISE I)</span> Students bring a Topic Form with <strong>4 topic points</strong>. Picking a personal topic is a huge motivator because it gives them self-control over the conversation. Keep the focus on personal preferences, past experiences, basic functional language, and asking the examiner questions back.</li>
+                <li><span class="badge b2">B2 (ISE II)</span> <strong>No Topic Form going forward.</strong> Students still prepare a topic, but they have to introduce and sustain it naturally without a physical form on the table.</li>
+                <li><span class="badge c1">C1 (ISE III)</span> Less personal and much more abstract. The candidate delivers a formal <strong>4-minute presentation monologue</strong> based on personal research, followed by a deep-dive discussion where examiners look for complex grammar structures and high-level discourse.</li>
+            </ul>
+            <p><strong>Coaching habits for the Topic Task:</strong> Train students in a simple conversational rhythm: <strong>Listen &rarr; React &rarr; Comment &rarr; Ask!</strong> Remind them to keep a mental checklist so they stay on track, weave in their favourite natural expressions, and keep the dialogue moving. Also, since the examiner can only repeat something once, teach polite repair phrases like <em>"Do you mean...?"</em> or <em>"Could you repeat that, please?"</em></p>
+
+            <h3>Stage 2: The Collaborative Task (4 mins — B2, C1 &amp; C2 Only)</h3>
+            <p><em>Skipped at B1.</em> At B2 and above, the examiner reads out a short prompt presenting a dilemma, situation, or point of view, and it is up to the candidate to initiate and drive the conversation.</p>
+            <p>A key insider detail: <strong>examiners have a hidden backstory</strong> to keep the conversation moving, and students have to ask questions to uncover it. In class, run plenty of <em>Candidate vs. Examiner</em> role-plays so students get comfortable probing for details. At B2 especially, drill the language of <strong>giving advice</strong> and expressing different levels of <strong>agreement and disagreement</strong>—mastering those functions is what gets students through this task.</p>
+
+            <h3>Stage 3: The Conversation Task (2 mins at B1–B2 | 3 mins at C1)</h3>
+            <p>This is a genuine two-way chat based on Trinity's set syllabus subject areas (the 4–6–12 topic areas scaling from B1 up to C2). Many of these topics interconnect naturally, so asking students to bring in their own articles or materials is a great way to spark real classroom discussion.</p>
+            <p>Make sure students realize this isn't a rapid-fire Q&amp;A. Examiners will throw in <strong>interjections and statements</strong> expecting the candidate to pick up the thread and run with it. Across all levels, the rule is simple: the higher the level, the fuller and more developed the response needs to be.</p>
+
+            <h3>Stage 4: The Independent Listening Task</h3>
+            <p>Here the examiner plays an audio track, the student takes notes, and then reports back. One golden rule applies to every single level: <strong>if you don't say it, the examiner assumes you didn't hear it.</strong></p>
+
+            <div class="note-box">
+                <h4><span class="badge b1">B1 (ISE I)</span> Two Separate Recordings</h4>
+                <p>At B1, candidates complete two separate listening tasks (each audio is played twice):</p>
+                <ul>
+                    <li><strong>Task 1 (Factual Details):</strong> Students jot down keyword notes while listening, then answer <strong>6 factual questions</strong> from the examiner. Answers can be short—just one or two words, like a specific number or fact mentioned in the audio.</li>
+                    <li><strong>Task 2 (Gist &amp; Reporting):</strong> On the first listen, students just listen (no notes) and tell the examiner what they understood. On the second listen, they take notes, report <strong>6 pieces of information</strong> back, and answer <strong>4 follow-up questions</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="note-box highlight">
+                <h4><span class="badge b2">B2</span> &amp; <span class="badge c1">C1</span> Single Long Talk (Two-Column Notes)</h4>
+                <p>From B2 upwards, students hear one longer talk played twice. Teach them to split their notepad into <strong>two columns</strong> (such as <em>Pros vs. Cons</em> or <em>Advantages vs. Disadvantages</em>) before the audio starts:</p>
+                <ul>
+                    <li><strong>After the 1st listen:</strong> Give a quick summary of what the talk was about in <strong>maximum 30 seconds</strong>.</li>
+                    <li><strong>After the 2nd listen:</strong> Explain what you heard in <strong>1 minute</strong>, working straight from your two-column notes so the examiner can see you caught the key information.</li>
+                    <li><strong>What changes at C1?</strong> The 30-second / 1-minute format stays the same, but C1 candidates are expected to pack in stronger evidence, sharper keywords, and concise bullet-point detail without going over the 1-minute mark.</li>
+                </ul>
+            </div>
+
+            <h2>4. Teacher Prep &amp; Useful Trinity Links</h2>
+            <p>Before stepping into the classroom, the single best preparation is to <strong>sit a past Reading &amp; Writing paper yourself</strong> under timed conditions so you feel where the traps and time pressures are. When exploring Trinity's teacher portal, look out for the <strong>30-Hour Activity Pack</strong> (if a login screen pops up, you can usually bypass it by clicking <em>"Log in as Guest"</em>), alongside the Portfolio &amp; Toolkit guides, examiner marking schemes (<em>"How to Mark Exams"</em>), sample papers, and level-by-level Language Functions lists.</p>
+
+            <div class="links-section">
+                <h2>Trinity College Resources</h2>
+                <ul>
+                    <li><a href="https://www.trinitycollege.com/qualifications/english-language/ISE" target="_blank">Trinity ISE Qualifications Overview (Levels B1–C2)</a> &mdash; Official syllabus specifications, exam guides, and structure summaries.</li>
+                    <li><a href="https://www.trinitycollege.com/qualifications/english-language/ISE/ISE-I-B1-resources" target="_blank">ISE I (B1) Resources &amp; Sample Papers</a> &mdash; Past Reading &amp; Writing papers, audio tracks, and Topic Forms.</li>
+                    <li><a href="https://www.trinitycollege.com/qualifications/english-language/ISE/ISE-II-B2-resources" target="_blank">ISE II (B2) Resources &amp; Sample Papers</a> &mdash; Sample Collaborative prompts, listening audio, and marking criteria.</li>
+                    <li><a href="https://www.trinitycollege.com/qualifications/english-language/ISE/ISE-III-C1-resources" target="_blank">ISE III (C1) Resources &amp; Sample Papers</a> &mdash; C1 sample papers, presentation guidance, and language functions.</li>
+                    <li><a href="https://www.trinitycollege.com/qualifications/english-language/ISE/ISE-IV-C2-resources" target="_blank">ISE IV (C2) Resources &amp; Portfolio Guidance</a> &mdash; Controlled written exam samples and portfolio task requirements.</li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <a href="https://jiwynne72-tech.github.io/james/" target="_blank">web</a> |
+            <a href="mailto:jwenglish@outlook.it">mail</a> |
+            <a href="https://wa.me/393515316723" target="_blank">whatsapp</a><br>
+            James' Notes &bull; &copy; 2026 JW Consulting
+        </footer>
+    </div>
+</body>
+</html>

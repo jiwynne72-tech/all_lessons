@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGI Lesson Recap & Practice — English with James</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-inner: #0f172a;
+    --border: #334155;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --gold: #fbbf24;
+    --green: #34d399;
+    --red: #f87171;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    padding: 24px 16px 48px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 20px;
+    margin-bottom: 32px;
+  }
+
+  header img.logo {
+    max-height: 80px;
+    width: auto;
+    margin-bottom: 14px;
+  }
+
+  header h1 {
+    font-size: 1.75rem;
+    margin-bottom: 6px;
+  }
+
+  header p {
+    color: var(--accent);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  /* Section Cards with clear visual separation */
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    margin-bottom: 36px;
+  }
+
+  /* Special Highlight for Classroom Survival Hook */
+  section.survival-hook {
+    border: 2px solid var(--gold);
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.08) 0%, var(--card) 35%);
+  }
+
+  .step-tag {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+  }
+
+  .step-tag.gold-tag {
+    background: rgba(251, 191, 36, 0.2);
+    color: var(--gold);
+  }
+
+  section h2 {
+    font-size: 1.4rem;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .intro-it {
+    color: var(--muted);
+    font-size: 0.98rem;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Clean concept blocks inside sections */
+  .concept-block {
+    margin-bottom: 24px;
+  }
+
+  .concept-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .concept-block h3 {
+    font-size: 1.08rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  /* Simple Rule Box in Italian */
+  .rule-box {
+    background: rgba(251, 191, 36, 0.08);
+    border-left: 4px solid var(--gold);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+
+  .rule-box p {
+    margin-bottom: 6px;
+  }
+
+  .rule-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Clean Two-Column List */
+  .clean-list {
+    list-style: none;
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .clean-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .clean-list li:last-child {
+    border-bottom: none;
+  }
+
+  .en {
+    font-weight: 700;
+    color: var(--text);
+    font-size: 1rem;
+  }
+
+  .it {
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+
+  .speak-btn {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    color: var(--accent);
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    margin-left: 8px;
+  }
+
+  .speak-btn:hover {
+    background: rgba(56, 189, 248, 0.3);
+  }
+
+  /* Exercise Box */
+  .exercise-box {
+    background: var(--card-inner);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 24px;
+  }
+
+  .exercise-box h4 {
+    color: var(--accent);
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+  }
+
+  .q-item {
+    margin-bottom: 14px;
+    font-size: 0.96rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  select, input[type="text"], textarea {
+    background: var(--card);
+    border: 1px solid #475569;
+    color: var(--text);
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+
+  select:focus, input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .btn {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+
+  .btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-reset {
+    background: transparent;
+    border: 1px solid #475569;
+    color: var(--muted);
+    margin-left: 8px;
+  }
+
+  .btn-reset:hover {
+    border-color: var(--text);
+    color: var(--text);
+  }
+
+  .result-msg {
+    margin-top: 12px;
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+
+  .ok {
+    border-color: var(--green) !important;
+    background: rgba(52, 211, 153, 0.15) !important;
+  }
+
+  .err {
+    border-color: var(--red) !important;
+    background: rgba(248, 113, 113, 0.15) !important;
+  }
+
+  /* Feedback Form */
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    line-height: 1.7;
+  }
+
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+</style>
+    <!-- JW English Lesson Metadata -->
+    <meta name="author" content="James Wynne English">
+    <meta name="cefr-level" content="A2/B1">
+    <meta name="material-type" content="Follow-Up">
+    <meta name="student-group" content="SGI Formazione">
+    <meta name="lesson-topic" content="SGI Lesson 1 Bilingual Recap: Classroom English, Alphabet, Numbers &amp; Vocab">
+    <meta name="description" content="Bilingual Italian-English lesson recap for SGI students featuring TTS audio buttons, classroom survival phrases, numbers, and core vocabulary.">
+    <meta name="keywords" content="A2/B1, SGI, Italian-English recap, classroom phrases, spelling, numbers, days, audio pronunciation">
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <img src="https://jiwynne72-tech.github.io/james/my%20logo%20en2.png" alt="English with James" class="logo">
+    <h1>Ripasso della Lezione & Esercizi</h1>
+    <p>Livello A2/B1 — Scheda chiara con audio 🔊 per esercitarti a casa</p>
+  </header>
+
+  <!-- HOOK: FRASI ESSENZIALI IN CLASSE -->
+  <section class="survival-hook">
+    <span class="step-tag gold-tag">Regola d'Oro in Classe</span>
+    <h2>Frasi Essenziali per Parlare con James (Solo in Inglese!)</h2>
+    <p class="intro-it">Non dire "Non ho capito" o "Come si dice?" in italiano! Tieni queste frasi sempre pronte durante la lezione. Premi <strong>🔊</strong> per ascoltare come si pronunciano.</p>
+
+    <div class="concept-block">
+      <h3>1. Quando non capisci o James parla troppo veloce</h3>
+      <ul class="clean-list">
+        <li>
+          <span><span class="en">Sorry, I don't understand.</span> <button class="speak-btn" onclick="speak('Sorry, I do not understand.')">🔊</button></span>
+          <span class="it">Scusa, non capisco.</span>
+        </li>
+        <li>
+          <span><span class="en">Can you repeat that, please?</span> <button class="speak-btn" onclick="speak('Can you repeat that, please?')">🔊</button></span>
+          <span class="it">Puoi ripetere, per favore?</span>
+        </li>
+        <li>
+          <span><span class="en">Can you speak more slowly, please?</span> <button class="speak-btn" onclick="speak('Can you speak more slowly, please?')">🔊</button></span>
+          <span class="it">Puoi parlare più lentamente, per favore?</span>
+        </li>
+        <li>
+          <span><span class="en">Can you explain that, please?</span> <button class="speak-btn" onclick="speak('Can you explain that, please?')">🔊</button></span>
+          <span class="it">Puoi spiegare questo, per favore?</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="concept-block">
+      <h3>2. Quando ti manca una parola o non sai cosa significa</h3>
+      <ul class="clean-list">
+        <li>
+          <span><span class="en">What does "..." mean?</span> <button class="speak-btn" onclick="speak('What does this word mean?')">🔊</button></span>
+          <span class="it">Che cosa significa "..."?</span>
+        </li>
+        <li>
+          <span><span class="en">How do you say "..." in English?</span> <button class="speak-btn" onclick="speak('How do you say this in English?')">🔊</button></span>
+          <span class="it">Come si dice "..." in inglese?</span>
+        </li>
+        <li>
+          <span><span class="en">How do you spell that?</span> <button class="speak-btn" onclick="speak('How do you spell that?')">🔊</button></span>
+          <span class="it">Come si scrive (lettera per lettera)?</span>
+        </li>
+        <li>
+          <span><span class="en">How do you pronounce this word?</span> <button class="speak-btn" onclick="speak('How do you pronounce this word?')">🔊</button></span>
+          <span class="it">Come si pronuncia questa parola?</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="concept-block">
+      <h3>3. Problemi tecnici (Audio e Webcam)</h3>
+      <ul class="clean-list">
+        <li>
+          <span><span class="en">Sorry, I can't hear you.</span> <button class="speak-btn" onclick="speak('Sorry, I cannot hear you.')">🔊</button></span>
+          <span class="it">Scusa, non ti sento.</span>
+        </li>
+        <li>
+          <span><span class="en">My internet connection is slow.</span> <button class="speak-btn" onclick="speak('My internet connection is slow.')">🔊</button></span>
+          <span class="it">La mia connessione internet è lenta.</span>
+        </li>
+        <li>
+          <span><span class="en">One moment, please.</span> <button class="speak-btn" onclick="speak('One moment, please.')">🔊</button></span>
+          <span class="it">Un momento, per favore.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PARTE 1: LETTERE, NUMERI, GIORNI E ANNI -->
+  <section>
+    <span class="step-tag">Parte 1</span>
+    <h2>Lettere, Numeri, Giorni ed Età</h2>
+    <p class="intro-it">Le basi fondamentali per fare lo spelling, dire l'età, l'ora e i giorni senza sbagliare.</p>
+
+    <div class="concept-block">
+      <h3>1. Le vocali che confondono di più (A - E - I)</h3>
+      <div class="rule-box">
+        <p>In inglese le vocali si pronunciano in modo diverso dall'italiano. Premi il tasto <strong>🔊</strong> per ascoltarle:</p>
+      </div>
+      <ul class="clean-list">
+        <li>
+          <span><span class="en">A</span> → si legge <em>"ei"</em> <button class="speak-btn" onclick="speak('A')">🔊</button></span>
+          <span class="it">Come in "Apple" / "Name"</span>
+        </li>
+        <li>
+          <span><span class="en">E</span> → si legge <em>"i"</em> <button class="speak-btn" onclick="speak('E')">🔊</button></span>
+          <span class="it">Come la "i" italiana!</span>
+        </li>
+        <li>
+          <span><span class="en">I</span> → si legge <em>"ai"</em> <button class="speak-btn" onclick="speak('I')">🔊</button></span>
+          <span class="it">Come in "I am" (Io sono)</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="concept-block">
+      <h3>2. Numeri grandi, Anni, Età e Giorni</h3>
+      <div class="rule-box">
+        <p>• <strong>50.000 = fifty thousand</strong> (MAI con la <em>-s</em> finale: non dire "fifty thousands").</p>
+        <p>• <strong>Età:</strong> Si usa il verbo <strong>ESSERE (am / is / are)</strong>, MAI il verbo avere. Esempio: <em>"I am 35 years old"</em> (NON "I have 35 years").</p>
+        <p>• <strong>Giorni:</strong> Si scrivono sempre con la lettera <strong>MAIUSCOLA</strong>. Attenzione a <strong>Tuesday</strong> (martedì): si pronuncia <em>"tiusdei"</em>.</p>
+      </div>
+      <ul class="clean-list">
+        <li>
+          <span><span class="en">50,000 = Fifty thousand</span> <button class="speak-btn" onclick="speak('fifty thousand')">🔊</button></span>
+          <span class="it">Cinquantamila (senza -s)</span>
+        </li>
+        <li>
+          <span><span class="en">2026 = Twenty twenty-six</span> <button class="speak-btn" onclick="speak('twenty twenty-six')">🔊</button></span>
+          <span class="it">Gli anni si dividono a metà: 20 - 26</span>
+        </li>
+        <li>
+          <span><span class="en">At 2 o'clock</span> <button class="speak-btn" onclick="speak('at two o clock')">🔊</button></span>
+          <span class="it">Alle 2 in punto ("o'clock" solo per l'ora esatta)</span>
+        </li>
+        <li>
+          <span><span class="en">Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday</span> <button class="speak-btn" onclick="speak('Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday')">🔊</button></span>
+          <span class="it">I 7 giorni della settimana</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="exercise-box" id="ex1">
+      <h4>Esercizio 1 — Scegli la risposta giusta</h4>
+      <div class="q-item">
+        <span>1. Come si dice 50.000 in inglese?</span>
+        <select data-ans="fifty thousand">
+          <option value="">-- scegli --</option>
+          <option value="fifty thousands">fifty thousands</option>
+          <option value="fifty thousand">fifty thousand</option>
+        </select>
+      </div>
+      <div class="q-item">
+        <span>2. Lei ha 30 anni: "She</span>
+        <select data-ans="is">
+          <option value="">-- scegli --</option>
+          <option value="has">has</option>
+          <option value="is">is</option>
+        </select>
+        <span>30 years old."</span>
+      </div>
+      <div class="q-item">
+        <span>3. Martedì si scrive:</span>
+        <select data-ans="Tuesday">
+          <option value="">-- scegli --</option>
+          <option value="tuesday">tuesday</option>
+          <option value="Tuesday">Tuesday</option>
+          <option value="Thursday">Thursday</option>
+        </select>
+      </div>
+      <button class="btn" onclick="checkEx('ex1')">Controlla</button>
+      <button class="btn btn-reset" onclick="resetEx('ex1')">Ricomincia</button>
+      <div class="result-msg"></div>
+    </div>
+  </section>
+
+  <!-- PARTE 2: VOCABOLARIO DELLA LEZIONE -->
+  <section>
+    <span class="step-tag">Parte 2</span>
+    <h2>Vocabolario della Lezione (Diviso per Argomento)</h2>
+    <p class="intro-it">Tutte le parole viste insieme in chat, ordinate in modo semplice per memorizzarle subito.</p>
+
+    <div class="concept-block">
+      <h3>A. Azioni di tutti i giorni (Daily Routine)</h3>
+      <ul class="clean-list">
+        <li><span><span class="en">Take a shower</span> <button class="speak-btn" onclick="speak('Take a shower')">🔊</button></span> <span class="it">Fare la doccia</span></li>
+        <li><span><span class="en">Get dressed</span> <button class="speak-btn" onclick="speak('Get dressed')">🔊</button></span> <span class="it">Vestirsi</span></li>
+        <li><span><span class="en">Brush my teeth</span> <button class="speak-btn" onclick="speak('Brush my teeth')">🔊</button></span> <span class="it">Lavarsi i denti</span></li>
+        <li><span><span class="en">Make coffee / Have coffee</span> <button class="speak-btn" onclick="speak('Make coffee. Have coffee.')">🔊</button></span> <span class="it">Preparare il caffè / Prendere il caffè</span></li>
+        <li><span><span class="en">Drive to school</span> <button class="speak-btn" onclick="speak('Drive to school')">🔊</button></span> <span class="it">Andare a scuola in macchina</span></li>
+        <li><span><span class="en">Go home</span> <button class="speak-btn" onclick="speak('Go home')">🔊</button></span> <span class="it">Andare a casa (MAI "go to home"!)</span></li>
+        <li><span><span class="en">Put my baby to sleep</span> <button class="speak-btn" onclick="speak('Put my baby to sleep')">🔊</button></span> <span class="it">Mettere a dormire il bambino</span></li>
+      </ul>
+    </div>
+
+    <div class="concept-block">
+      <h3>B. Vestiti e "Put On" (Indossare)</h3>
+      <div class="rule-box">
+        <p>In inglese "mettersi un vestito" si dice <strong>PUT ON</strong> (esempio: <em>Put on pyjamas</em> = mettersi il pigiama).</p>
+      </div>
+      <ul class="clean-list">
+        <li><span><span class="en">Coat</span> <button class="speak-btn" onclick="speak('Coat')">🔊</button></span> <span class="it">Cappotto</span></li>
+        <li><span><span class="en">Jacket</span> <button class="speak-btn" onclick="speak('Jacket')">🔊</button></span> <span class="it">Giacca</span></li>
+        <li><span><span class="en">Tie</span> <button class="speak-btn" onclick="speak('Tie')">🔊</button></span> <span class="it">Cravatta</span></li>
+        <li><span><span class="en">Socks</span> <button class="speak-btn" onclick="speak('Socks')">🔊</button></span> <span class="it">Calzini</span></li>
+        <li><span><span class="en">Trousers (UK) / Pants (US)</span> <button class="speak-btn" onclick="speak('Trousers. Pants.')">🔊</button></span> <span class="it">Pantaloni</span></li>
+      </ul>
+    </div>
+
+    <div class="concept-block">
+      <h3>C. Famiglia, Lavoro e Parole Utili</h3>
+      <ul class="clean-list">
+        <li><span><span class="en">Son / Daughter</span> <button class="speak-btn" onclick="speak('Son. Daughter.')">🔊</button></span> <span class="it">Figlio maschio / Figlia femmina</span></li>
+        <li><span><span class="en">History of Art / Cultural Heritage</span> <button class="speak-btn" onclick="speak('History of Art. Cultural Heritage.')">🔊</button></span> <span class="it">Storia dell'Arte / Beni Culturali</span></li>
+        <li><span><span class="en">To prepare</span> <button class="speak-btn" onclick="speak('To prepare')">🔊</button></span> <span class="it">Preparare</span></li>
+        <li><span><span class="en">To follow</span> <button class="speak-btn" onclick="speak('To follow')">🔊</button></span> <span class="it">Seguire (come sui social)</span></li>
+        <li><span><span class="en">Connect / Connected</span> <button class="speak-btn" onclick="speak('Connect. Connected.')">🔊</button></span> <span class="it">Connettere / Connesso</span></li>
+        <li><span><span class="en">Otherwise</span> <button class="speak-btn" onclick="speak('Otherwise')">🔊</button></span> <span class="it">Altrimenti</span></li>
+      </ul>
+    </div>
+
+    <div class="exercise-box" id="ex2">
+      <h4>Esercizio 2 — Completa con la parola corretta</h4>
+      <div class="q-item">
+        <span>1. Vado a casa alle 18: "I go</span>
+        <select data-ans="home">
+          <option value="">-- scegli --</option>
+          <option value="to home">to home</option>
+          <option value="home">home</option>
+        </select>
+        <span>at 6 o'clock."</span>
+      </div>
+      <div class="q-item">
+        <span>2. Fa freddo! Mettiti il cappotto: "</span>
+        <select data-ans="Put on">
+          <option value="">-- scegli --</option>
+          <option value="Put on">Put on</option>
+          <option value="Put in">Put in</option>
+        </select>
+        <span>your coat."</span>
+      </div>
+      <div class="q-item">
+        <span>3. Sbrigati, altrimenti perdiamo il treno: "Hurry up,</span>
+        <select data-ans="otherwise">
+          <option value="">-- scegli --</option>
+          <option value="otherwise">otherwise</option>
+          <option value="because">because</option>
+        </select>
+        <span>we miss the train."</span>
+      </div>
+      <button class="btn" onclick="checkEx('ex2')">Controlla</button>
+      <button class="btn btn-reset" onclick="resetEx('ex2')">Ricomincia</button>
+      <div class="result-msg"></div>
+    </div>
+  </section>
+
+  <!-- PARTE 3: ABITUDINI, HOBBY E LAVORO -->
+  <section>
+    <span class="step-tag">Parte 3</span>
+    <h2>Abitudini, Lavoro e Hobby</h2>
+    <p class="intro-it">Come parlare di ciò che fai ogni giorno e di ciò che ti piace fare nel tempo libero.</p>
+
+    <div class="concept-block">
+      <h3>Regola facile: "Mi piace fare..." = LIKE + verbo con -ING</h3>
+      <div class="rule-box">
+        <p>• Quando parli di un hobby dopo <strong>I like</strong> (mi piace), aggiungi <strong>-ing</strong> al verbo:</p>
+        <p><em>"I like <strong>reading</strong>"</em> (Mi piace leggere) — <em>"I like <strong>walking</strong>"</em> (Mi piace camminare).</p>
+        <p>• <strong>Attenzione a due errori comuni:</strong> si dice <em>listen <strong>to</strong> music</em> (sempre con <strong>to</strong>) e <em><strong>with</strong> friends</em> (con gli amici — attenzione a scrivere <strong>with</strong>, non "whit").</p>
+      </div>
+      <ul class="clean-list">
+        <li><span><span class="en">I like reading and watching TV.</span> <button class="speak-btn" onclick="speak('I like reading and watching TV.')">🔊</button></span> <span class="it">Mi piace leggere e guardare la TV.</span></li>
+        <li><span><span class="en">I like walking the dog.</span> <button class="speak-btn" onclick="speak('I like walking the dog.')">🔊</button></span> <span class="it">Mi piace portare a spasso il cane.</span></li>
+        <li><span><span class="en">I like listening to music.</span> <button class="speak-btn" onclick="speak('I like listening to music.')">🔊</button></span> <span class="it">Mi piace ascoltare la musica.</span></li>
+        <li><span><span class="en">I like having dinner with friends.</span> <button class="speak-btn" onclick="speak('I like having dinner with friends.')">🔊</button></span> <span class="it">Mi piace cenare con gli amici.</span></li>
+        <li><span><span class="en">What does she like?</span> <button class="speak-btn" onclick="speak('What does she like?')">🔊</button></span> <span class="it">Che cosa le piace? (Domanda con He/She → usa <strong>does</strong>)</span></li>
+      </ul>
+    </div>
+
+    <div class="exercise-box" id="ex3">
+      <h4>Esercizio 3 — Hobby e Abitudini</h4>
+      <div class="q-item">
+        <span>1. Mi piace camminare vicino al mare: "I like</span>
+        <select data-ans="walking">
+          <option value="">-- scegli --</option>
+          <option value="walk">walk</option>
+          <option value="walking">walking</option>
+        </select>
+        <span>near the sea."</span>
+      </div>
+      <div class="q-item">
+        <span>2. Ascolto musica ogni giorno: "I listen</span>
+        <select data-ans="to">
+          <option value="">-- scegli --</option>
+          <option value="at">at</option>
+          <option value="to">to</option>
+        </select>
+        <span>music every day."</span>
+      </div>
+      <div class="q-item">
+        <span>3. Che cosa le piace? "What</span>
+        <select data-ans="does">
+          <option value="">-- scegli --</option>
+          <option value="do">do</option>
+          <option value="does">does</option>
+        </select>
+        <span>she like?"</span>
+      </div>
+      <button class="btn" onclick="checkEx('ex3')">Controlla</button>
+      <button class="btn btn-reset" onclick="resetEx('ex3')">Ricomincia</button>
+      <div class="result-msg"></div>
+    </div>
+  </section>
+
+  <!-- PARTE 4: IERI (SIMPLE PAST) -->
+  <section>
+    <span class="step-tag">Parte 4</span>
+    <h2>Cosa abbiamo fatto ieri (Passato Semplice)</h2>
+    <p class="intro-it">Nell'ultima parte della lezione abbiamo iniziato a parlare di ieri (<em>yesterday</em>).</p>
+
+    <div class="concept-block">
+      <h3>Verbi Regolari (-ed) vs Verbi Irregolari</h3>
+      <div class="rule-box">
+        <p>• <strong>Verbi regolari:</strong> si aggiunge <strong>-ed</strong> alla fine (es. <em>clean → cleaned</em>).</p>
+        <p>• <strong>Verbi irregolari:</strong> cambiano forma e vanno imparati a memoria (es. <em>go → went</em>, <em>ride → rode</em>).</p>
+      </div>
+      <ul class="clean-list">
+        <li><span><span class="en">She cleaned the windows.</span> <button class="speak-btn" onclick="speak('She cleaned the windows.')">🔊</button></span> <span class="it">Lei ha pulito i vetri (regolare: clean + ed).</span></li>
+        <li><span><span class="en">Alessandra rode her bike.</span> <button class="speak-btn" onclick="speak('Alessandra rode her bike.')">🔊</button></span> <span class="it">Alessandra è andata in bici (irregolare: ride → rode).</span></li>
+        <li><span><span class="en">She went to the gym.</span> <button class="speak-btn" onclick="speak('She went to the gym.')">🔊</button></span> <span class="it">Lei è andata in palestra (irregolare: go → went).</span></li>
+      </ul>
+    </div>
+
+    <div class="exercise-box" id="ex4">
+      <h4>Esercizio 4 — Ieri (Yesterday)</h4>
+      <div class="q-item">
+        <span>1. Ieri lei è andata in palestra: "Yesterday she</span>
+        <select data-ans="went">
+          <option value="">-- scegli --</option>
+          <option value="go">go</option>
+          <option value="went">went</option>
+        </select>
+        <span>to the gym."</span>
+      </div>
+      <div class="q-item">
+        <span>2. Ieri ho pulito casa: "Yesterday I</span>
+        <select data-ans="cleaned">
+          <option value="">-- scegli --</option>
+          <option value="clean">clean</option>
+          <option value="cleaned">cleaned</option>
+        </select>
+        <span>the house."</span>
+      </div>
+      <button class="btn" onclick="checkEx('ex4')">Controlla</button>
+      <button class="btn btn-reset" onclick="resetEx('ex4')">Ricomincia</button>
+      <div class="result-msg"></div>
+    </div>
+  </section>
+
+  <!-- PARTE 5: ESPRIMERE LE EMOZIONI -->
+  <section>
+    <span class="step-tag">Parte 5</span>
+    <h2>Come ti senti? (Expressing Feelings)</h2>
+    <p class="intro-it">In inglese per dire come ti senti, o se hai fame/sete, si usa sempre il verbo <strong>ESSERE (I am...)</strong>, mai "avere".</p>
+
+    <div class="concept-block">
+      <h3>Non confondere ANGRY e HUNGRY!</h3>
+      <div class="rule-box">
+        <p>• <strong>ANGRY</strong> = Arrabbiato 😠</p>
+        <p>• <strong>HUNGRY</strong> = Affamato / Ho fame 🍝</p>
+      </div>
+      <ul class="clean-list">
+        <li><span><span class="en">How do you feel?</span> <button class="speak-btn" onclick="speak('How do you feel?')">🔊</button></span> <span class="it">Come ti senti?</span></li>
+        <li><span><span class="en">I am happy / I feel good.</span> <button class="speak-btn" onclick="speak('I am happy. I feel good.')">🔊</button></span> <span class="it">Sono felice / Mi sento bene.</span></li>
+        <li><span><span class="en">I am tired.</span> <button class="speak-btn" onclick="speak('I am tired.')">🔊</button></span> <span class="it">Sono stanco/a.</span></li>
+        <li><span><span class="en">I am hungry.</span> <button class="speak-btn" onclick="speak('I am hungry.')">🔊</button></span> <span class="it">Ho fame (sono affamato/a).</span></li>
+        <li><span><span class="en">I am thirsty.</span> <button class="speak-btn" onclick="speak('I am thirsty.')">🔊</button></span> <span class="it">Ho sete (sono assetato/a).</span></li>
+        <li><span><span class="en">I am angry.</span> <button class="speak-btn" onclick="speak('I am angry.')">🔊</button></span> <span class="it">Sono arrabbiato/a.</span></li>
+      </ul>
+    </div>
+
+    <div class="exercise-box" id="ex5">
+      <h4>Esercizio 5 — Emozioni e Stati Fisici</h4>
+      <div class="q-item">
+        <span>1. È l'una e non ho mangiato. Ho fame: "I</span>
+        <select data-ans="am hungry">
+          <option value="">-- scegli --</option>
+          <option value="have hungry">have hungry</option>
+          <option value="am angry">am angry</option>
+          <option value="am hungry">am hungry</option>
+        </select>
+        <span>."</span>
+      </div>
+      <div class="q-item">
+        <span>2. Il computer non funziona e sono arrabbiato: "I am</span>
+        <select data-ans="angry">
+          <option value="">-- scegli --</option>
+          <option value="hungry">hungry</option>
+          <option value="angry">angry</option>
+        </select>
+        <span>."</span>
+      </div>
+      <button class="btn" onclick="checkEx('ex5')">Controlla</button>
+      <button class="btn btn-reset" onclick="resetEx('ex5')">Ricomincia</button>
+      <div class="result-msg"></div>
+    </div>
+  </section>
+
+  <!-- PARTE 6: FEEDBACK IN ITALIANO -->
+  <section>
+    <span class="step-tag">Parte 6</span>
+    <h2>Invia Feedback</h2>
+    <p class="intro-it">Scrivimi in italiano com'è andata la lezione o cosa vorresti ripassare la prossima volta. Cliccando il pulsante si aprirà la tua email pronta da inviare a <strong>jwenglish@outlook.it</strong>.</p>
+
+    <form onsubmit="sendFeedback(event)">
+      <div class="form-group">
+        <label for="fbName">Il tuo nome:</label>
+        <input type="text" id="fbName" placeholder="Scrivi il tuo nome..." required>
+      </div>
+
+      <div class="form-group">
+        <label for="fbLevel">Com'era il livello della lezione per te?</label>
+        <select id="fbLevel">
+          <option value="Perfetto per me">Perfetto per me</option>
+          <option value="Un po' facile">Un po' facile</option>
+          <option value="Un po' veloce / difficile">Un po' veloce / difficile</option>
+          <option value="Vorrei parlare di più (speaking)">Vorrei parlare di più (speaking)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fbNote">Messaggio o domande per James:</label>
+        <textarea id="fbNote" rows="3" placeholder="Scrivi qui in italiano..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Invia Email a James ✉️</button>
+    </form>
+    <div id="fbMsg" class="result-msg"></div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="https://jiwynne72-tech.github.io/james/" target="_blank">web</a> |
+    <a href="mailto:jwenglish@outlook.it">mail</a> |
+    <a href="https://wa.me/393515316723" target="_blank">whatsapp</a><br>
+    © 2026 JW Consulting
+  </footer>
+
+</div>
+
+<script>
+  function speak(text) {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.9;
+      window.speechSynthesis.speak(u);
+    }
+  }
+
+  function checkEx(id) {
+    const box = document.getElementById(id);
+    const selects = box.querySelectorAll('select');
+    let right = 0;
+
+    selects.forEach(s => {
+      s.classList.remove('ok', 'err');
+      if (s.value === s.dataset.ans) {
+        s.classList.add('ok');
+        right++;
+      } else {
+        s.classList.add('err');
+      }
+    });
+
+    const msg = box.querySelector('.result-msg');
+    if (right === selects.length) {
+      msg.style.color = '#34d399';
+      msg.textContent = 'Ottimo lavoro! Tutte le risposte sono corrette!';
+    } else {
+      msg.style.color = '#fbbf24';
+      msg.textContent = `Hai indovinato ${right} su ${selects.length}. Riprova quelle in rosso!`;
+    }
+  }
+
+  function resetEx(id) {
+    const box = document.getElementById(id);
+    box.querySelectorAll('select').forEach(s => {
+      s.value = '';
+      s.classList.remove('ok', 'err');
+    });
+    box.querySelector('.result-msg').textContent = '';
+  }
+
+  function sendFeedback(e) {
+    e.preventDefault();
+    const name = document.getElementById('fbName').value.trim();
+    const level = document.getElementById('fbLevel').value;
+    const note = document.getElementById('fbNote').value.trim() || 'Nessun commento aggiuntivo';
+
+    const subject = encodeURIComponent(`Feedback Lezione Inglese - ${name}`);
+    const body = encodeURIComponent(
+      `Ciao James,
+
+Nome: ${name}
+Livello lezione: ${level}
+Messaggio:
+${note}
+
+Grazie!`
+    );
+
+    const status = document.getElementById('fbMsg');
+    status.style.color = '#34d399';
+    status.textContent = 'Sto aprendo la tua app email per inviare il messaggio a jwenglish@outlook.it...';
+
+    window.location.href = `mailto:jwenglish@outlook.it?subject=${subject}&body=${body}`;
+  }
+</script>
+
+</body>
+</html>
