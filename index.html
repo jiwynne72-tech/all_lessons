@@ -51,7 +51,7 @@
       display: flex;
       flex-direction: column;
       line-height: 1.55;
-      padding-bottom: 68px;
+      padding-bottom: 76px;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -454,41 +454,6 @@
       display: none;
     }
 
-    /* Always-Visible Footer */
-    footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.97);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.06);
-      padding: 10px 20px;
-      font-size: 0.78rem;
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
     .install-btn {
       display: none;
       align-items: center;
@@ -510,52 +475,72 @@
       transform: translateY(-1px);
     }
 
+    /* Always-Visible Footer */
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.06);
+      padding: 8px 16px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .footer-inner {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+    }
+
+    .footer-brand,
+    .icon-link,
+    footer a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .footer-brand:hover,
+    .icon-link:hover,
+    footer a:hover {
+      color: var(--accent);
+    }
+
     .footer-brand img {
-      height: 28px;
-      width: 28px;
-      border-radius: 50%;
+      border-radius: 4px;
       object-fit: cover;
     }
 
-    .footer-links {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
+    .sep {
+      color: #cbd5e1;
     }
 
-    .footer-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--text-secondary);
-      text-decoration: none;
-      padding: 4px 8px;
-      border-radius: 6px;
-      transition: color 0.15s, background 0.15s;
-    }
-
-    .footer-link:hover {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .footer-link svg {
-      width: 14px;
-      height: 14px;
-      flex-shrink: 0;
+    .footer-copy {
+      margin-top: 0.25rem;
+      font-size: 0.72rem;
+      color: var(--text-muted);
     }
 
     @media (max-width: 640px) {
       body {
-        padding-bottom: 104px;
+        padding-bottom: 112px;
       }
       .cards-grid {
         grid-template-columns: 1fr;
-      }
-      .footer-inner {
-        justify-content: center;
-        text-align: center;
       }
     }
   </style>
@@ -631,58 +616,41 @@
   <!-- ALWAYS-VISIBLE FOOTER -->
   <footer>
     <div class="footer-inner">
-      <a href="https://jiwynne72-tech.github.io/james/" class="footer-brand" target="_blank" rel="noopener noreferrer">
-        <img src="./jw_green.png" alt="JW English Logo" />
-        <span>JW English</span>
+      <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="footer-brand">
+        <img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW Consulting logo" width="22" height="22">
+        <span>web</span>
       </a>
-
-      <nav class="footer-links" aria-label="Contact and social links">
-        <!-- Web -->
-        <a href="https://jiwynne72-tech.github.io/james/" class="footer-link" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-          </svg>
-          <span>web</span>
-        </a>
-
-        <!-- Email -->
-        <a href="mailto:jwenglish@outlook.it" class="footer-link">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-          </svg>
-          <span>email</span>
-        </a>
-
-        <!-- WhatsApp -->
-        <a href="https://wa.me/393515316723" class="footer-link" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
-          <span>whatsapp</span>
-        </a>
-
-        <!-- Facebook -->
-        <a href="https://www.facebook.com/profile.php?id=100082984219547" class="footer-link" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-          </svg>
-          <span>fb</span>
-        </a>
-
-        <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/james-wynne-2623886/" class="footer-link" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-            <rect x="2" y="9" width="4" height="12"></rect>
-            <circle cx="4" cy="4" r="2"></circle>
-          </svg>
-          <span>linkedin</span>
-        </a>
-      </nav>
+      <span class="sep">|</span>
+      <a href="mailto:jwenglish@outlook.it">email</a>
+      <span class="sep">|</span>
+      <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="icon-link">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M12.03 2a9.93 9.93 0 0 0-8.48 15.14L2.34 22l4.98-1.3A9.93 9.93 0 1 0 12.03 2zm5.81 14.12c-.24.68-1.41 1.3-1.94 1.38-.5.08-1.13.11-1.82-.11-.42-.14-.96-.31-1.65-.61-2.91-1.26-4.81-4.19-4.96-4.38-.15-.19-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.19-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.2-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/>
+        </svg>
+        <span>whatsapp</span>
+      </a>
+      <span class="sep">|</span>
+      <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="icon-link">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M13.5 9H16V6h-2.5C11.57 6 10 7.57 10 9.5V12H8v3h2v7h3v-7h2.2l.8-3H13V9.5c0-.28.22-.5.5-.5z"/>
+        </svg>
+        <span>fb</span>
+      </a>
+      <span class="sep">|</span>
+      <a href="https://www.youtube.com/@jameswynne72" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="icon-link">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.8 28.8 0 0 0 2 12a28.8 28.8 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.8 28.8 0 0 0 22 12a28.8 28.8 0 0 0-.42-4.81zM10 15.02V8.98L15.2 12 10 15.02z"/>
+        </svg>
+      </a>
+      <span class="sep">|</span>
+      <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="icon-link">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+          <path d="M6.94 8.5H3.56V19.5h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.02c0-2.76-1.47-4.04-3.44-4.04-1.58 0-2.29.87-2.69 1.48V8.5h-3.38c.04.95 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.87 1.02 1.87 2.51V19.5h3.38v-6.48h.26z"/>
+        </svg>
+        <span>linkedin</span>
+      </a>
     </div>
+    <div class="footer-copy">© 2026 JW Consulting</div>
   </footer>
 
   <script>
