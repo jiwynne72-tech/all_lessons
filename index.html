@@ -1,1467 +1,1243 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SGI Lessons 2 &amp; 3 — English with James</title>
-<style>
-:root {
---bg: #ffffff;
---surface: #f8fafc;
---card: #ffffff;
---border: #e2e8f0;
---border-strong: #cbd5e1;
---primary: #0f766e;
---primary-hover: #115e59;
---primary-light: #f0fdfa;
---accent: #0284c7;
---accent-light: #e0f2fe;
---gold: #b45309;
---gold-light: #fef3c7;
---green: #15803d;
---green-bg: #dcfce7;
---red: #b91c1c;
---red-bg: #fee2e2;
---text: #0f172a;
---muted: #475569;
---shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
-}
-
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-}
-
-body {
-font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-background-color: var(--bg);
-color: var(--text);
-line-height: 1.65;
-padding: 24px 16px 76px;
-}
-
-.container {
-max-width: 860px;
-margin: 0 auto;
-}
-
-/* Header */
-header {
-text-align: center;
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 28px 20px;
-margin-bottom: 24px;
-box-shadow: var(--shadow);
-}
-
-header img.logo {
-max-height: 82px;
-width: auto;
-margin-bottom: 12px;
-border-radius: 8px;
-}
-
-header h1 {
-font-size: 1.75rem;
-color: var(--text);
-margin-bottom: 4px;
-}
-
-header p {
-color: var(--primary);
-font-size: 1rem;
-font-weight: 600;
-}
-
-/* Resource Banner */
-.resource-banner {
-display: flex;
-justify-content: space-between;
-align-items: center;
-flex-wrap: wrap;
-gap: 12px;
-background: var(--accent-light);
-border: 1px solid #bae6fd;
-border-radius: 12px;
-padding: 14px 18px;
-margin-bottom: 22px;
-font-size: 0.94rem;
-color: var(--text);
-}
-
-.resource-banner a {
-background: var(--accent);
-color: #ffffff;
-font-weight: 700;
-text-decoration: none;
-padding: 7px 14px;
-border-radius: 8px;
-font-size: 0.88rem;
-}
-
-.resource-banner a:hover {
-background: #0369a1;
-}
-
-/* Modular Lesson Switcher Tabs */
-.lesson-nav {
-display: flex;
-gap: 12px;
-margin-bottom: 28px;
-flex-wrap: wrap;
-}
-
-.tab-btn {
-flex: 1;
-min-width: 240px;
-background: var(--surface);
-border: 2px solid var(--border);
-color: var(--muted);
-padding: 14px 18px;
-border-radius: 12px;
-font-size: 1rem;
-font-weight: 700;
-cursor: pointer;
-text-align: center;
-transition: all 0.2s ease;
-}
-
-.tab-btn span {
-display: block;
-font-size: 0.84rem;
-font-weight: 500;
-margin-top: 2px;
-}
-
-.tab-btn:hover {
-border-color: var(--primary);
-color: var(--primary);
-}
-
-.tab-btn.active {
-background: var(--primary);
-border-color: var(--primary);
-color: #ffffff;
-box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
-}
-
-.tab-btn.active span {
-color: #ccfbf1;
-}
-
-.lesson-module {
-display: none;
-}
-
-.lesson-module.active {
-display: block;
-}
-
-/* Hour Jump Bar */
-.hour-bar {
-display: flex;
-gap: 8px;
-margin-bottom: 24px;
-flex-wrap: wrap;
-}
-
-.hour-pill {
-background: var(--primary-light);
-color: var(--primary);
-border: 1px solid #99f6e4;
-padding: 6px 14px;
-border-radius: 999px;
-font-size: 0.85rem;
-font-weight: 700;
-text-decoration: none;
-}
-
-.hour-pill:hover {
-background: #ccfbf1;
-}
-
-/* Sections / Hour Blocks */
-section {
-background: var(--card);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 28px 24px;
-margin-bottom: 32px;
-box-shadow: var(--shadow);
-}
-
-section.recap-hour {
-border: 2px solid var(--primary);
-background: linear-gradient(180deg, var(--primary-light) 0%, #ffffff 18%);
-}
-
-.step-tag {
-display: inline-block;
-background: var(--accent-light);
-color: var(--accent);
-font-size: 0.78rem;
-font-weight: 700;
-text-transform: uppercase;
-letter-spacing: 0.06em;
-padding: 4px 11px;
-border-radius: 6px;
-margin-bottom: 8px;
-}
-
-.step-tag.recap-tag {
-background: var(--primary);
-color: #ffffff;
-}
-
-section h2 {
-font-size: 1.4rem;
-color: var(--text);
-margin-bottom: 8px;
-}
-
-.intro-it {
-color: var(--muted);
-font-size: 0.96rem;
-margin-bottom: 22px;
-padding-bottom: 14px;
-border-bottom: 1px solid var(--border);
-}
-
-.concept-block {
-margin-bottom: 24px;
-}
-
-.concept-block:last-child {
-margin-bottom: 0;
-}
-
-.concept-block h3 {
-font-size: 1.08rem;
-color: var(--primary);
-margin-bottom: 10px;
-}
-
-/* Rule Box */
-.rule-box {
-background: var(--gold-light);
-border-left: 4px solid var(--gold);
-padding: 14px 16px;
-border-radius: 8px;
-margin-bottom: 16px;
-font-size: 0.95rem;
-color: #451a03;
-}
-
-.rule-box p {
-margin-bottom: 6px;
-}
-
-.rule-box p:last-child {
-margin-bottom: 0;
-}
-
-/* Two-Column Vocabulary & Phrase List */
-.clean-list {
-list-style: none;
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 12px;
-overflow: hidden;
-}
-
-.clean-list li {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 12px 16px;
-border-bottom: 1px solid var(--border);
-gap: 12px;
-flex-wrap: wrap;
-}
-
-.clean-list li:last-child {
-border-bottom: none;
-}
-
-.en {
-font-weight: 700;
-color: var(--text);
-font-size: 1rem;
-}
-
-.it {
-color: var(--muted);
-font-size: 0.94rem;
-}
-
-.speak-btn {
-background: #ffffff;
-border: 1px solid var(--border-strong);
-color: var(--accent);
-border-radius: 6px;
-padding: 3px 9px;
-font-size: 0.82rem;
-cursor: pointer;
-margin-left: 8px;
-transition: background 0.15s;
-}
-
-.speak-btn:hover {
-background: var(--accent-light);
-border-color: var(--accent);
-}
-
-/* Speaking Pair Box */
-.speak-card {
-background: var(--primary-light);
-border: 1px dashed var(--primary);
-border-radius: 12px;
-padding: 16px 18px;
-margin-top: 18px;
-}
-
-.speak-card h4 {
-color: var(--primary);
-font-size: 0.98rem;
-margin-bottom: 8px;
-}
-
-.speak-card ul {
-margin-left: 18px;
-color: var(--text);
-font-size: 0.95rem;
-}
-
-.speak-card li {
-margin-bottom: 5px;
-}
-
-/* Interactive Exercise Box */
-.exercise-box {
-background: var(--surface);
-border: 1px solid var(--border-strong);
-border-radius: 12px;
-padding: 20px;
-margin-top: 20px;
-}
-
-.exercise-box h4 {
-color: var(--text);
-font-size: 1.02rem;
-margin-bottom: 14px;
-}
-
-.q-item {
-margin-bottom: 14px;
-font-size: 0.96rem;
-display: flex;
-flex-wrap: wrap;
-align-items: center;
-gap: 8px;
-}
-
-select, input[type="text"], textarea {
-background: #ffffff;
-border: 1px solid var(--border-strong);
-color: var(--text);
-padding: 7px 12px;
-border-radius: 8px;
-font-size: 0.95rem;
-font-family: inherit;
-}
-
-select:focus, input:focus, textarea:focus {
-outline: none;
-border-color: var(--primary);
-}
-
-.btn {
-background: var(--primary);
-color: #ffffff;
-border: none;
-padding: 10px 18px;
-border-radius: 8px;
-font-weight: 700;
-font-size: 0.92rem;
-cursor: pointer;
-margin-top: 6px;
-}
-
-.btn:hover {
-background: var(--primary-hover);
-}
-
-.btn-reset {
-background: #ffffff;
-border: 1px solid var(--border-strong);
-color: var(--muted);
-margin-left: 8px;
-}
-
-.btn-reset:hover {
-border-color: var(--text);
-color: var(--text);
-}
-
-.result-msg {
-margin-top: 12px;
-font-weight: 700;
-font-size: 0.94rem;
-}
-
-.ok {
-border-color: var(--green) !important;
-background: var(--green-bg) !important;
-color: var(--green) !important;
-}
-
-.err {
-border-color: var(--red) !important;
-background: var(--red-bg) !important;
-color: var(--red) !important;
-}
-
-/* Feedback Form */
-.form-group {
-margin-bottom: 14px;
-}
-
-.form-group label {
-display: block;
-font-weight: 600;
-margin-bottom: 5px;
-font-size: 0.94rem;
-}
-
-.form-group input, .form-group select, .form-group textarea {
-width: 100%;
-}
-
-/* Small Always-Visible Footer */
-footer {
-position: fixed;
-left: 0;
-right: 0;
-bottom: 0;
-z-index: 1000;
-background: rgba(255, 255, 255, 0.97);
-backdrop-filter: blur(8px);
--webkit-backdrop-filter: blur(8px);
-border-top: 1px solid var(--border-strong);
-box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.06);
-padding: 6px 16px;
-font-size: 0.76rem;
-color: var(--muted);
-}
-
-.footer-inner {
-max-width: 860px;
-margin: 0 auto;
-display: flex;
-align-items: center;
-justify-content: space-between;
-flex-wrap: wrap;
-gap: 10px;
-}
-
-.footer-brand {
-display: inline-flex;
-align-items: center;
-gap: 8px;
-text-decoration: none;
-color: var(--text);
-font-weight: 600;
-}
-
-.footer-brand img {
-height: 24px;
-width: 24px;
-border-radius: 50%;
-object-fit: cover;
-border: 1px solid var(--border);
-}
-
-.footer-links {
-display: flex;
-align-items: center;
-flex-wrap: wrap;
-gap: 8px;
-}
-
-.footer-link {
-display: inline-flex;
-align-items: center;
-gap: 4px;
-color: var(--muted);
-text-decoration: none;
-padding: 2px 6px;
-border-radius: 6px;
-font-weight: 500;
-transition: color 0.15s, background 0.15s;
-}
-
-.footer-link:hover {
-color: var(--primary);
-background: var(--primary-light);
-}
-
-.footer-link svg {
-width: 13px;
-height: 13px;
-flex-shrink: 0;
-}
-
-@media (max-width: 640px) {
-body {
-padding-bottom: 92px;
-}
-.footer-inner {
-justify-content: center;
-text-align: center;
-}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JW English | Lesson Library &amp; Resource Index</title>
+  <meta name="theme-color" content="#ffffff" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="JW English" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./jw_green.png" />
+  <link rel="apple-touch-icon" href="./jw_green.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #f8fafc;
+      --bg-gradient: radial-gradient(circle at 12% 10%, rgba(22, 101, 52, 0.05), transparent 42%),
+                     radial-gradient(circle at 88% 15%, rgba(180, 142, 62, 0.06), transparent 45%),
+                     #f8fafc;
+      --surface: #ffffff;
+      --surface-hover: #ffffff;
+      --border: #e2e8f0;
+      --border-hover: #15803d;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #15803d;
+      --accent-hover: #166534;
+      --accent-soft: #f0fdf4;
+      --badge-bg: #f0fdf4;
+      --badge-text: #166534;
+      --badge-border: #bbf7d0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+      padding-bottom: 68px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand img {
+      height: 50px;
+      width: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      background: #ffffff;
+    }
+
+    .brand-text h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-text p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--badge-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 20px 44px;
+    }
+
+    /* Search & Filter Controls */
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .school-filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .school-filter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .school-btn {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      color: var(--text-primary);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .school-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .school-btn.active {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 17px;
+      height: 17px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 14px 11px 40px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .search-box input:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .level-select {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-family: inherit;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .level-select:focus {
+      background: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: var(--text-secondary);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: #e2e8f0;
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+    }
+
+    /* Category Sections */
+    .category-section {
+      margin-bottom: 34px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-header h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-count {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: #e2e8f0;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-hover);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .level-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+    }
+
+    .school-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .school-pill.britannia {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+
+    .type-tag {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.38;
+      transition: color 0.15s ease;
+    }
+
+    .card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .card-footer {
+      padding-top: 10px;
+      border-top: 1px solid #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .filename {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 85%;
+    }
+
+    .open-arrow {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      display: none;
+    }
+
+    /* Always-Visible Footer */
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -3px 12px rgba(15, 23, 42, 0.06);
+      padding: 10px 20px;
+      font-size: 0.78rem;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .install-btn {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+
+    .install-btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .footer-brand img {
+      height: 28px;
+      width: 28px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .footer-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: 104px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        justify-content: center;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
-
-<!-- HEADER -->
-<header>
-<img src="https://jiwynne72-tech.github.io/ALL-LESSONS/jw_green.jpg" alt="English with James" class="logo">
-<h1>Corso SGI — Lezioni 2 &amp; 3 (A1 / A2)</h1>
-<p>Schede interattive progressive su 3 ore con audio 🔊 e ripasso guidato</p>
-</header>
-
-<!-- EXTRA PRACTICE LINK -->
-<div class="resource-banner">
-<span>🎧 <strong>Pratica extra a casa:</strong> Esplora il corso base gratuito della BBC per ascolto e vocabolario.</span>
-<a href="https://www.bbc.co.uk/learningenglish/easy_course" target="_blank" rel="noopener noreferrer">BBC Learning English — Easy Course ↗</a>
-</div>
-
-<!-- LESSON SELECTOR -->
-<div class="lesson-nav">
-<button class="tab-btn active" id="btn-l2" onclick="switchLesson('lesson2')">
-Lezione 2 — Mercoledì 9 Dicembre
-<span>Ore 1–3: Ripasso Lezione 1 + Routine, Ora &amp; Present Simple</span>
-</button>
-<button class="tab-btn" id="btn-l3" onclick="switchLesson('lesson3')">
-Lezione 3 — Mercoledì 16 Dicembre
-<span>Ore 1–3: Ripasso Lezioni 1–2 + Passato (Yesterday) &amp; Racconti</span>
-</button>
-</div>
-
-<!-- ========================================================= -->
-<!-- LESSON 2: WEDNESDAY 9 DECEMBER -->
-<!-- ========================================================= -->
-<div id="lesson2" class="lesson-module active">
-
-<div class="hour-bar">
-<a href="#l2-h1" class="hour-pill">Ora 1: Ripasso Lezione 1</a>
-<a href="#l2-h2" class="hour-pill">Ora 2: L'Ora &amp; La Giornata</a>
-<a href="#l2-h3" class="hour-pill">Ora 3: He / She &amp; Domande</a>
-</div>
-
-<!-- LESSON 2 - HOUR 1: RECAP OF LESSON 1 -->
-<section id="l2-h1" class="recap-hour">
-<span class="step-tag recap-tag">Ora 1 (60 min) — Ripasso Lezione 1</span>
-<h2>Riscaldamento: Basi, Età, Hobby ed Emozioni</h2>
-<p class="intro-it">Prima di imparare cose nuove, consolidiamo tutto quello che abbiamo fatto nella prima lezione. Premi <strong>🔊</strong>, ripeti ad alta voce e completa gli esercizi.</p>
-
-<div class="concept-block">
-<h3>1. Frasi Salvavita &amp; Regole d'Oro della Lezione 1</h3>
-<div class="rule-box">
-<p>• <strong>Età e Stati Fisici:</strong> Si usa sempre <strong>ESSERE (am / is / are)</strong>: <em>I am 35 years old</em> — <em>I am hungry</em> (ho fame) — <em>I am thirsty</em> (ho sete).</p>
-<p>• <strong>Attenzione:</strong> <strong>ANGRY</strong> = arrabbiato 😠 | <strong>HUNGRY</strong> = affamato 🍝.</p>
-<p>• <strong>Hobby:</strong> Dopo <strong>I like</strong> si mette <strong>-ING</strong> (<em>I like reading</em>). Si dice <em>listen <strong>to</strong> music</em> e <em>go <strong>home</strong></em> (mai "go to home").</p>
-</div>
-<ul class="clean-list">
-<li>
-<span><span class="en">Sorry, I don't understand. Can you repeat, please?</span> <button class="speak-btn" onclick="speak('Sorry, I do not understand. Can you repeat, please?')">🔊</button></span>
-<span class="it">Scusa, non capisco. Puoi ripetere?</span>
-</li>
-<li>
-<span><span class="en">How do you say "..." in English? / How do you spell that?</span> <button class="speak-btn" onclick="speak('How do you say this in English? How do you spell that?')">🔊</button></span>
-<span class="it">Come si dice "..."? / Come si scrive?</span>
-</li>
-<li>
-<span><span class="en">Put on your coat. / Take a shower. / Brush my teeth.</span> <button class="speak-btn" onclick="speak('Put on your coat. Take a shower. Brush my teeth.')">🔊</button></span>
-<span class="it">Mettiti il cappotto. / Fare la doccia. / Lavarsi i denti.</span>
-</li>
-<li>
-<span><span class="en">I like walking the dog and listening to music.</span> <button class="speak-btn" onclick="speak('I like walking the dog and listening to music.')">🔊</button></span>
-<span class="it">Mi piace portare a spasso il cane e ascoltare musica.</span>
-</li>
-</ul>
-</div>
-
-<div class="exercise-box" id="ex-l2-1">
-<h4>Esercizio Ora 1A — Scelta Multipla: Ripasso Lezione 1</h4>
-<div class="q-item">
-<span>1. Ho fame e sono stanco: "I</span>
-<select data-ans="am hungry">
-<option value="">-- scegli --</option>
-<option value="have hungry">have hungry</option>
-<option value="am angry">am angry</option>
-<option value="am hungry">am hungry</option>
-</select>
-<span>and tired."</span>
-</div>
-<div class="q-item">
-<span>2. Vado a casa alle 5: "I go</span>
-<select data-ans="home">
-<option value="">-- scegli --</option>
-<option value="to home">to home</option>
-<option value="home">home</option>
-</select>
-<span>at 5 o'clock."</span>
-</div>
-<div class="q-item">
-<span>3. Mi piace leggere: "I like</span>
-<select data-ans="reading">
-<option value="">-- scegli --</option>
-<option value="read">read</option>
-<option value="reading">reading</option>
-</select>
-<span>books."</span>
-</div>
-<div class="q-item">
-<span>4. Marco ha 28 anni: "Marco</span>
-<select data-ans="is">
-<option value="">-- scegli --</option>
-<option value="has">has</option>
-<option value="is">is</option>
-</select>
-<span>28 years old."</span>
-</div>
-<div class="q-item">
-<span>5. Ascolto la musica con gli amici: "I listen</span>
-<select data-ans="to">
-<option value="">-- scegli --</option>
-<option value="at">at</option>
-<option value="to">to</option>
-</select>
-<span>music</span>
-<select data-ans="with">
-<option value="">-- scegli --</option>
-<option value="with">with</option>
-<option value="whit">whit</option>
-</select>
-<span>my friends."</span>
-</div>
-<div class="q-item">
-<span>6. Sono molto arrabbiato! "I am</span>
-<select data-ans="angry">
-<option value="">-- scegli --</option>
-<option value="hungry">hungry</option>
-<option value="angry">angry</option>
-</select>
-<span>!"</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l2-1')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l2-1')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="exercise-box" id="ex-l2-1b">
-<h4>Esercizio Ora 1B — Scrivi la Parola Mancante (Ripasso)</h4>
-<div class="q-item">
-<span>1. Fa freddo! Mettiti la giacca: "</span>
-<input type="text" data-ans="Put on" placeholder="2 parole..." size="12">
-<span>your jacket."</span>
-</div>
-<div class="q-item">
-<span>2. Ho sete, vorrei acqua: "I am</span>
-<input type="text" data-ans="thirsty" placeholder="scrivi qui..." size="14">
-<span>."</span>
-</div>
-<div class="q-item">
-<span>3. Mi piace camminare: "I like</span>
-<input type="text" data-ans="walking" placeholder="verbo + ing..." size="14">
-<span>."</span>
-</div>
-<div class="q-item">
-<span>4. Sbrigati, altrimenti arriviamo tardi: "Hurry up,</span>
-<input type="text" data-ans="otherwise" placeholder="scrivi qui..." size="14">
-<span>we are late."</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l2-1b')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l2-1b')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="speak-card">
-<h4>🗣️ Mini-Speaking Ora 1 (A coppie / con James)</h4>
-<ul>
-<li><strong>1.</strong> How are you today? Are you tired, hungry, or happy?</li>
-<li><strong>2.</strong> Spell your first name and your city in English (ricorda: A = <em>ei</em>, E = <em>i</em>, I = <em>ai</em>).</li>
-<li><strong>3.</strong> What do you like doing in your free time?</li>
-</ul>
-</div>
-</section>
-
-<!-- LESSON 2 - HOUR 2: TELLING THE TIME & DAILY ROUTINE -->
-<section id="l2-h2">
-<span class="step-tag">Ora 2 (60 min) — Nuovo Argomento</span>
-<h2>Che ore sono? &amp; La Giornata Tipo (Daily Routine)</h2>
-<p class="intro-it">Impariamo a dire l'ora in modo semplice e a collegarla alle azioni di tutti i giorni con <strong>AT</strong> (alle...) e <strong>IN THE</strong> (di mattina/pomeriggio/sera).</p>
-
-<div class="concept-block">
-<h3>1. Dire l'ora in modo chiaro (Telling the Time)</h3>
-<div class="rule-box">
-<p>• Per chiedere l'ora: <strong>What time is it?</strong></p>
-<p>• Con le ore si usa sempre <strong>AT</strong>: <em>I wake up <strong>at</strong> 7 o'clock.</em></p>
-<p>• <strong>Metodo facile:</strong> Puoi dire prima l'ora e poi i minuti (es. <em>7:30 = seven thirty</em>), oppure usare <em>half past</em> (e mezza), <em>quarter past</em> (e un quarto), <em>quarter to</em> (meno un quarto).</p>
-</div>
-<ul class="clean-list">
-<li><span><span class="en">What time is it? — It's 8 o'clock.</span> <button class="speak-btn" onclick="speak('What time is it? It is eight o clock.')">🔊</button></span> <span class="it">Che ore sono? — Sono le 8 in punto.</span></li>
-<li><span><span class="en">It's half past eight (8:30).</span> <button class="speak-btn" onclick="speak('It is half past eight.')">🔊</button></span> <span class="it">Sono le 8 e mezza.</span></li>
-<li><span><span class="en">It's quarter past nine (9:15).</span> <button class="speak-btn" onclick="speak('It is quarter past nine.')">🔊</button></span> <span class="it">Sono le 9 e un quarto.</span></li>
-<li><span><span class="en">It's quarter to ten (9:45).</span> <button class="speak-btn" onclick="speak('It is quarter to ten.')">🔊</button></span> <span class="it">Sono le 10 meno un quarto.</span></li>
-</ul>
-</div>
-
-<div class="concept-block">
-<h3>2. La tua Giornata (Mattina, Pomeriggio, Sera)</h3>
-<ul class="clean-list">
-<li><span><span class="en">I wake up / I get up at 7:00.</span> <button class="speak-btn" onclick="speak('I wake up at seven. I get up at seven.')">🔊</button></span> <span class="it">Mi sveglio / Mi alzo alle 7:00.</span></li>
-<li><span><span class="en">I have breakfast / lunch / dinner.</span> <button class="speak-btn" onclick="speak('I have breakfast. I have lunch. I have dinner.')">🔊</button></span> <span class="it">Faccio colazione / pranzo / ceno.</span></li>
-<li><span><span class="en">I start work at 9:00 / I finish work at 6:00.</span> <button class="speak-btn" onclick="speak('I start work at nine. I finish work at six.')">🔊</button></span> <span class="it">Inizio a lavorare alle 9 / Finisco alle 18.</span></li>
-<li><span><span class="en">In the morning / In the afternoon / In the evening.</span> <button class="speak-btn" onclick="speak('In the morning. In the afternoon. In the evening.')">🔊</button></span> <span class="it">Di mattina / Di pomeriggio / Di sera.</span></li>
-<li><span><span class="en">At night (I go to bed at 11:00).</span> <button class="speak-btn" onclick="speak('At night. I go to bed at eleven.')">🔊</button></span> <span class="it">Di notte (Vado a letto alle 23:00).</span></li>
-</ul>
-</div>
-
-<div class="exercise-box" id="ex-l2-2">
-<h4>Esercizio Ora 2A — Orari e Routine</h4>
-<div class="q-item">
-<span>1. Faccio colazione alle 7:30: "I have breakfast</span>
-<select data-ans="at">
-<option value="">-- scegli --</option>
-<option value="in">in</option>
-<option value="at">at</option>
-<option value="on">on</option>
-</select>
-<span>half past seven."</span>
-</div>
-<div class="q-item">
-<span>2. 9:15 in inglese si dice: "It's</span>
-<select data-ans="quarter past nine">
-<option value="">-- scegli --</option>
-<option value="quarter to nine">quarter to nine</option>
-<option value="quarter past nine">quarter past nine</option>
-</select>
-<span>."</span>
-</div>
-<div class="q-item">
-<span>3. Lavoro di mattina: "I work</span>
-<select data-ans="in the morning">
-<option value="">-- scegli --</option>
-<option value="at the morning">at the morning</option>
-<option value="in the morning">in the morning</option>
-</select>
-<span>."</span>
-</div>
-<div class="q-item">
-<span>4. Vado a letto di notte: "I go to bed</span>
-<select data-ans="at night">
-<option value="">-- scegli --</option>
-<option value="in night">in night</option>
-<option value="at night">at night</option>
-</select>
-<span>."</span>
-</div>
-<div class="q-item">
-<span>5. Finisco di lavorare alle 18:00: "I</span>
-<select data-ans="finish">
-<option value="">-- scegli --</option>
-<option value="finish">finish</option>
-<option value="do">do</option>
-</select>
-<span>work at 6:00."</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l2-2')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l2-2')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="exercise-box" id="ex-l2-2b">
-<h4>Esercizio Ora 2B — Completa l'Ora o la Preposizione</h4>
-<div class="q-item">
-<span>1. Mi sveglio alle 7 in punto: "I wake up</span>
-<input type="text" data-ans="at" placeholder="at / in?" size="8">
-<span>7 o'clock."</span>
-</div>
-<div class="q-item">
-<span>2. 8:30 a parole: "It's</span>
-<input type="text" data-ans="half past eight" placeholder="scrivi l'ora..." size="18">
-<span>."</span>
-</div>
-<div class="q-item">
-<span>3. Studio inglese di pomeriggio: "I study English</span>
-<input type="text" data-ans="in the afternoon" placeholder="in the..." size="18">
-<span>."</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l2-2b')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l2-2b')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-</section>
-
-<!-- LESSON 2 - HOUR 3: PRESENT SIMPLE HE/SHE & QUESTIONS -->
-<section id="l2-h3">
-<span class="step-tag">Ora 3 (60 min) — Parlare degli Altri &amp; Domande</span>
-<h2>Present Simple: Lui / Lei (He / She) e Domande</h2>
-<p class="intro-it">Nella Lezione 1 abbiamo visto <em>"What <strong>does</strong> she like?"</em>. Ora impariamo a parlare della routine di un collega, un amico o un familiare.</p>
-
-<div class="concept-block">
-<h3>La regola della "-S" con He / She / It</h3>
-<div class="rule-box">
-<p>• Con <strong>I / You / We / They</strong> il verbo resta normale: <em>I work, You live, We start</em>.</p>
-<p>• Con <strong>He / She / It</strong> (Lui / Lei) si aggiunge <strong>-S</strong> (o <strong>-ES</strong>) al verbo: <em>He work<strong>s</strong>, She live<strong>s</strong>, He watch<strong>es</strong> TV</em>.</p>
-<p>• <strong>Eccezione importante:</strong> <em>I have</em> → <em>He / She <strong>has</strong></em> (es. <em>She has breakfast</em>).</p>
-<p>• <strong>Domande e Negazioni:</strong> Si usa <strong>DOES / DOESN'T</strong> (e la -S sparisce dal verbo!): <em>Does she work? — No, she doesn't work.</em></p>
-</div>
-<ul class="clean-list">
-<li><span><span class="en">I get up at 7:00. → She gets up at 7:00.</span> <button class="speak-btn" onclick="speak('I get up at seven. She gets up at seven.')">🔊</button></span> <span class="it">Io mi alzo alle 7. → Lei si alza alle 7.</span></li>
-<li><span><span class="en">I have coffee. → He has coffee.</span> <button class="speak-btn" onclick="speak('I have coffee. He has coffee.')">🔊</button></span> <span class="it">Io prendo il caffè. → Lui prende il caffè.</span></li>
-<li><span><span class="en">What time do you start work?</span> <button class="speak-btn" onclick="speak('What time do you start work?')">🔊</button></span> <span class="it">A che ora inizi a lavorare? (Tu)</span></li>
-<li><span><span class="en">What time does he start work?</span> <button class="speak-btn" onclick="speak('What time does he start work?')">🔊</button></span> <span class="it">A che ora inizia a lavorare? (Lui)</span></li>
-<li><span><span class="en">I don't drive to work. / She doesn't drive to work.</span> <button class="speak-btn" onclick="speak('I do not drive to work. She does not drive to work.')">🔊</button></span> <span class="it">Non vado al lavoro in auto. / Lei non va in auto.</span></li>
-</ul>
-</div>
-
-<div class="exercise-box" id="ex-l2-3">
-<h4>Esercizio Ora 3A — Trasforma con He / She e Domande</h4>
-<div class="q-item">
-<span>1. Elena inizia a lavorare alle 9: "Elena</span>
-<select data-ans="starts">
-<option value="">-- scegli --</option>
-<option value="start">start</option>
-<option value="starts">starts</option>
-</select>
-<span>work at 9:00."</span>
-</div>
-<div class="q-item">
-<span>2. Luca pranza alle 13: "Luca</span>
-<select data-ans="has">
-<option value="">-- scegli --</option>
-<option value="have">have</option>
-<option value="has">has</option>
-</select>
-<span>lunch at 1:00."</span>
-</div>
-<div class="q-item">
-<span>3. A che ora va a letto tua figlia? "What time</span>
-<select data-ans="does">
-<option value="">-- scegli --</option>
-<option value="do">do</option>
-<option value="does">does</option>
-</select>
-<span>your daughter go to bed?"</span>
-</div>
-<div class="q-item">
-<span>4. Lui non beve caffè: "He</span>
-<select data-ans="doesn't drink">
-<option value="">-- scegli --</option>
-<option value="don't drink">don't drink</option>
-<option value="doesn't drinks">doesn't drinks</option>
-<option value="doesn't drink">doesn't drink</option>
-</select>
-<span>coffee."</span>
-</div>
-<div class="q-item">
-<span>5. Lei guarda la TV la sera: "She</span>
-<select data-ans="watches">
-<option value="">-- scegli --</option>
-<option value="watchs">watchs</option>
-<option value="watches">watches</option>
-</select>
-<span>TV in the evening."</span>
-</div>
-<div class="q-item">
-<span>6. A che ora ti alzi? "What time</span>
-<select data-ans="do you get up">
-<option value="">-- scegli --</option>
-<option value="does you get up">does you get up</option>
-<option value="do you get up">do you get up</option>
-</select>
-<span>?"</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l2-3')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l2-3')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="exercise-box" id="ex-l2-3b">
-<h4>Esercizio Ora 3B — Correggi o Completa (He / She / Do / Does)</h4>
-<div class="q-item">
-<span>1. Paolo vive a Ivrea: "Paolo</span>
-<input type="text" data-ans="lives" placeholder="live + s..." size="12">
-<span>in Ivrea."</span>
-</div>
-<div class="q-item">
-<span>2. Lei non guida in auto: "She</span>
-<input type="text" data-ans="doesn't drive" placeholder="doesn't + verbo..." size="16">
-<span>to work."</span>
-</div>
-<div class="q-item">
-<span>3. Domanda con "she": "</span>
-<input type="text" data-ans="Does" placeholder="Do o Does?" size="10">
-<span>she like coffee?"</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l2-3b')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l2-3b')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="speak-card">
-<h4>🗣️ Sfida Finale Ora 3 — Intervista il tuo compagno!</h4>
-<ul>
-<li><strong>Domanda 1:</strong> What time do you wake up?</li>
-<li><strong>Domanda 2:</strong> How do you go to work? (By car / by bus / on foot?)</li>
-<li><strong>Domanda 3:</strong> What do you do in the evening?</li>
-<li><strong>Poi racconta a James:</strong> <em>"Marco wakes up at..., he goes to work by..., and in the evening he..."</em></li>
-</ul>
-</div>
-</section>
-</div>
-
-<!-- ========================================================= -->
-<!-- LESSON 3: WEDNESDAY 16 DECEMBER -->
-<!-- ========================================================= -->
-<div id="lesson3" class="lesson-module">
-
-<div class="hour-bar">
-<a href="#l3-h1" class="hour-pill">Ora 1: Ripasso Lezioni 1 &amp; 2</a>
-<a href="#l3-h2" class="hour-pill">Ora 2: Ieri con WAS / WERE &amp; -ED</a>
-<a href="#l3-h3" class="hour-pill">Ora 3: Verbi Irregolari &amp; Racconti</a>
-</div>
-
-<!-- LESSON 3 - HOUR 1: RECAP OF LESSONS 1 & 2 -->
-<section id="l3-h1" class="recap-hour">
-<span class="step-tag recap-tag">Ora 1 (60 min) — Ripasso Lezioni 1 &amp; 2</span>
-<h2>Consolidamento: Presente, Orari, He/She ed Emozioni</h2>
-<p class="intro-it">Prima di esplorare il passato, ripassiamo insieme il Present Simple, gli orari e le frasi delle prime due lezioni.</p>
-
-<div class="concept-block">
-<h3>1. Riepilogo Veloce: Presente &amp; Terza Persona</h3>
-<div class="rule-box">
-<p>• <strong>Orari:</strong> <em>at 8 o'clock</em>, <em>at half past nine</em> (9:30), <em>in the morning / afternoon / evening</em>.</p>
-<p>• <strong>He / She:</strong> Ricorda sempre la <strong>-S</strong> finale (<em>She works, He goes, She has</em>) e <strong>Does / Doesn't</strong> nelle domande e negazioni.</p>
-<p>• <strong>Stati ed Età:</strong> Sempre con <strong>am / is / are</strong> (<em>I am 40, I am hungry, She is tired</em>).</p>
-</div>
-<ul class="clean-list">
-<li><span><span class="en">What time does she start work? — She starts at 8:30.</span> <button class="speak-btn" onclick="speak('What time does she start work? She starts at eight thirty.')">🔊</button></span> <span class="it">A che ora inizia a lavorare lei? — Inizia alle 8:30.</span></li>
-<li><span><span class="en">He doesn't like getting up early.</span> <button class="speak-btn" onclick="speak('He does not like getting up early.')">🔊</button></span> <span class="it">A lui non piace alzarsi presto.</span></li>
-<li><span><span class="en">Can you speak more slowly, please?</span> <button class="speak-btn" onclick="speak('Can you speak more slowly, please?')">🔊</button></span> <span class="it">Puoi parlare più lentamente, per favore?</span></li>
-</ul>
-</div>
-
-<div class="exercise-box" id="ex-l3-1">
-<h4>Esercizio Ora 1A — Ripasso Lezioni 1 e 2</h4>
-<div class="q-item">
-<span>1. Giulia lavora a Torino: "Giulia</span>
-<select data-ans="works">
-<option value="">-- scegli --</option>
-<option value="work">work</option>
-<option value="works">works</option>
-</select>
-<span>in Turin."</span>
-</div>
-<div class="q-item">
-<span>2. A che ora pranzi? "What time</span>
-<select data-ans="do you have">
-<option value="">-- scegli --</option>
-<option value="do you have">do you have</option>
-<option value="does you have">does you have</option>
-</select>
-<span>lunch?"</span>
-</div>
-<div class="q-item">
-<span>3. Sono le 10:45: "It's quarter</span>
-<select data-ans="to eleven">
-<option value="">-- scegli --</option>
-<option value="past ten">past ten</option>
-<option value="to eleven">to eleven</option>
-</select>
-<span>."</span>
-</div>
-<div class="q-item">
-<span>4. Lei ha sete: "She</span>
-<select data-ans="is thirsty">
-<option value="">-- scegli --</option>
-<option value="has thirsty">has thirsty</option>
-<option value="is thirsty">is thirsty</option>
-</select>
-<span>."</span>
-</div>
-<div class="q-item">
-<span>5. Lui non mangia carne: "He</span>
-<select data-ans="doesn't eat">
-<option value="">-- scegli --</option>
-<option value="don't eat">don't eat</option>
-<option value="doesn't eat">doesn't eat</option>
-</select>
-<span>meat."</span>
-</div>
-<div class="q-item">
-<span>6. A che ora inizia lei? "What time</span>
-<select data-ans="does she start">
-<option value="">-- scegli --</option>
-<option value="do she start">do she start</option>
-<option value="does she start">does she start</option>
-</select>
-<span>?"</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l3-1')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l3-1')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="exercise-box" id="ex-l3-1b">
-<h4>Esercizio Ora 1B — Completa con la Forma Giusta</h4>
-<div class="q-item">
-<span>1. Andrea fa colazione alle 7:30: "Andrea</span>
-<input type="text" data-ans="has" placeholder="have / has?" size="10">
-<span>breakfast at half past seven."</span>
-</div>
-<div class="q-item">
-<span>2. Mi piace leggere di sera: "I like</span>
-<input type="text" data-ans="reading" placeholder="verbo + ing..." size="14">
-<span>in the evening."</span>
-</div>
-<div class="q-item">
-<span>3. Vado a casa alle 6: "I go</span>
-<input type="text" data-ans="home" placeholder="senza 'to'..." size="10">
-<span>at six o'clock."</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l3-1b')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l3-1b')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="speak-card">
-<h4>🗣️ Warm-Up Ora 1 (2 minuti a testa)</h4>
-<ul>
-<li>Descrivi la giornata tipo di una persona della tua famiglia (es. tuo figlio/a, tuo marito/moglie, un collega) usando <strong>He / She + -s</strong> e 3 orari diversi.</li>
-</ul>
-</div>
-</section>
-
-<!-- LESSON 3 - HOUR 2: SIMPLE PAST (WAS/WERE & REGULAR -ED) -->
-<section id="l3-h2">
-<span class="step-tag">Ora 2 (60 min) — Nuovo Argomento</span>
-<h2>Parlare di Ieri (Simple Past): Was / Were &amp; Verbi in -ED</h2>
-<p class="intro-it">Nella Lezione 1 abbiamo visto <em>"She cleaned the windows"</em>. Ora impariamo a raccontare com'è andata la giornata di ieri (<em>yesterday</em>) o lo scorso weekend (<em>last weekend</em>).</p>
-
-<div class="concept-block">
-<h3>1. Il Verbo ESSERE al passato: WAS / WERE</h3>
-<div class="rule-box">
-<p>• <strong>I / He / She / It → WAS</strong> (negativo: <strong>wasn't</strong>). Esempio: <em>I was tired yesterday</em> (Ero stanco ieri).</p>
-<p>• <strong>You / We / They → WERE</strong> (negativo: <strong>weren't</strong>). Esempio: <em>We were at home</em> (Eravamo a casa).</p>
-</div>
-<ul class="clean-list">
-<li><span><span class="en">Yesterday I was at work.</span> <button class="speak-btn" onclick="speak('Yesterday I was at work.')">🔊</button></span> <span class="it">Ieri ero al lavoro.</span></li>
-<li><span><span class="en">The lesson was very interesting!</span> <button class="speak-btn" onclick="speak('The lesson was very interesting!')">🔊</button></span> <span class="it">La lezione era molto interessante!</span></li>
-<li><span><span class="en">Where were you yesterday evening?</span> <button class="speak-btn" onclick="speak('Where were you yesterday evening?')">🔊</button></span> <span class="it">Dov'eri ieri sera?</span></li>
-</ul>
-</div>
-
-<div class="concept-block">
-<h3>2. Verbi Regolari al Passato (+ -ED)</h3>
-<div class="rule-box">
-<p>• Per tutti i soggetti (I, you, he, she, we, they) si aggiunge <strong>-ED</strong>: <em>work → worked, clean → cleaned, cook → cooked, watch → watched, play → played</em>.</p>
-<p>• <strong>Parole chiave del passato:</strong> <em>yesterday</em> (ieri), <em>yesterday evening</em> (ieri sera), <em>last night</em> (stanotte/ieri notte), <em>last weekend</em> (lo scorso weekend).</p>
-</div>
-<ul class="clean-list">
-<li><span><span class="en">Yesterday I worked until 6:00.</span> <button class="speak-btn" onclick="speak('Yesterday I worked until six.')">🔊</button></span> <span class="it">Ieri ho lavorato fino alle 18:00.</span></li>
-<li><span><span class="en">She cooked pasta for dinner.</span> <button class="speak-btn" onclick="speak('She cooked pasta for dinner.')">🔊</button></span> <span class="it">Lei ha cucinato la pasta per cena.</span></li>
-<li><span><span class="en">We watched a good film last night.</span> <button class="speak-btn" onclick="speak('We watched a good film last night.')">🔊</button></span> <span class="it">Abbiamo guardato un bel film ieri sera.</span></li>
-</ul>
-</div>
-
-<div class="exercise-box" id="ex-l3-2">
-<h4>Esercizio Ora 2A — Was / Were e Verbi Regolari</h4>
-<div class="q-item">
-<span>1. Ieri ero molto stanco: "Yesterday I</span>
-<select data-ans="was">
-<option value="">-- scegli --</option>
-<option value="was">was</option>
-<option value="were">were</option>
-</select>
-<span>very tired."</span>
-</div>
-<div class="q-item">
-<span>2. Sabato scorso eravamo a Milano: "Last Saturday we</span>
-<select data-ans="were">
-<option value="">-- scegli --</option>
-<option value="was">was</option>
-<option value="were">were</option>
-</select>
-<span>in Milan."</span>
-</div>
-<div class="q-item">
-<span>3. Ieri sera ho cucinato la pizza: "Yesterday evening I</span>
-<select data-ans="cooked">
-<option value="">-- scegli --</option>
-<option value="cook">cook</option>
-<option value="cooked">cooked</option>
-</select>
-<span>pizza."</span>
-</div>
-<div class="q-item">
-<span>4. Lei ha pulito la cucina: "She</span>
-<select data-ans="cleaned">
-<option value="">-- scegli --</option>
-<option value="cleaned">cleaned</option>
-<option value="clean">clean</option>
-</select>
-<span>the kitchen."</span>
-</div>
-<div class="q-item">
-<span>5. Dov'eri ieri pomeriggio? "Where</span>
-<select data-ans="were you">
-<option value="">-- scegli --</option>
-<option value="was you">was you</option>
-<option value="were you">were you</option>
-</select>
-<span>yesterday afternoon?"</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l3-2')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l3-2')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="exercise-box" id="ex-l3-2b">
-<h4>Esercizio Ora 2B — Scrivi il Passato Regolare o Was/Were</h4>
-<div class="q-item">
-<span>1. Ho lavorato fino alle 5: "I</span>
-<input type="text" data-ans="worked" placeholder="work + ed..." size="12">
-<span>until 5 o'clock."</span>
-</div>
-<div class="q-item">
-<span>2. La cena era ottima: "The dinner</span>
-<input type="text" data-ans="was" placeholder="was / were?" size="10">
-<span>very good."</span>
-</div>
-<div class="q-item">
-<span>3. Abbiamo guardato la TV ieri sera: "We</span>
-<input type="text" data-ans="watched" placeholder="watch + ed..." size="12">
-<span>TV last night."</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l3-2b')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l3-2b')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-</section>
-
-<!-- LESSON 3 - HOUR 3: ESSENTIAL IRREGULAR VERBS & QUESTIONS -->
-<section id="l3-h3">
-<span class="step-tag">Ora 3 (60 min) — Verbi Irregolari &amp; Raccontare</span>
-<h2>I 10 Verbi Irregolari Essenziali &amp; Domande con DID</h2>
-<p class="intro-it">Nella Lezione 1 abbiamo già imparato <strong>go → went</strong> e <strong>ride → rode</strong>. Ecco gli altri verbi più usati nella vita reale.</p>
-
-<div class="concept-block">
-<h3>1. I Verbi Irregolari più Utili (Presente → Passato)</h3>
-<ul class="clean-list">
-<li><span><span class="en">Go → Went</span> <button class="speak-btn" onclick="speak('Go. Went.')">🔊</button></span> <span class="it">Andare → Sono andato/a (<em>I went to the gym</em>)</span></li>
-<li><span><span class="en">Have → Had</span> <button class="speak-btn" onclick="speak('Have. Had.')">🔊</button></span> <span class="it">Avere / Fare (pasti) → Ho avuto / Ho fatto (<em>I had coffee</em>)</span></li>
-<li><span><span class="en">Do → Did</span> <button class="speak-btn" onclick="speak('Do. Did.')">🔊</button></span> <span class="it">Fare → Ho fatto (<em>I did my homework</em>)</span></li>
-<li><span><span class="en">Get up → Got up</span> <button class="speak-btn" onclick="speak('Get up. Got up.')">🔊</button></span> <span class="it">Alzarsi → Mi sono alzato/a (<em>I got up at 7</em>)</span></li>
-<li><span><span class="en">Eat → Ate / Drink → Drank</span> <button class="speak-btn" onclick="speak('Eat. Ate. Drink. Drank.')">🔊</button></span> <span class="it">Mangiare → Ho mangiato / Bere → Ho bevuto</span></li>
-<li><span><span class="en">See → Saw / Buy → Bought</span> <button class="speak-btn" onclick="speak('See. Saw. Buy. Bought.')">🔊</button></span> <span class="it">Vedere → Ho visto / Comprare → Ho comprato</span></li>
-<li><span><span class="en">Drive → Drove / Ride → Rode</span> <button class="speak-btn" onclick="speak('Drive. Drove. Ride. Rode.')">🔊</button></span> <span class="it">Guidare → Ho guidato / Andare in bici → Sono andato</span></li>
-</ul>
-</div>
-
-<div class="concept-block">
-<h3>2. Fare Domande al Passato con DID</h3>
-<div class="rule-box">
-<p>• Per fare una domanda al passato si usa sempre <strong>DID</strong> + verbo base (non al passato!): <em>What <strong>did</strong> you <strong>do</strong> yesterday?</em></p>
-<p>• Per dire "non ho fatto...": <strong>DIDN'T</strong> + verbo base: <em>I <strong>didn't go</strong> to work yesterday.</em></p>
-</div>
-<ul class="clean-list">
-<li><span><span class="en">What did you do yesterday?</span> <button class="speak-btn" onclick="speak('What did you do yesterday?')">🔊</button></span> <span class="it">Che cosa hai fatto ieri?</span></li>
-<li><span><span class="en">Did you have a good weekend? — Yes, I did!</span> <button class="speak-btn" onclick="speak('Did you have a good weekend? Yes, I did!')">🔊</button></span> <span class="it">Hai passato un bel weekend? — Sì!</span></li>
-<li><span><span class="en">I didn't watch TV last night.</span> <button class="speak-btn" onclick="speak('I did not watch TV last night.')">🔊</button></span> <span class="it">Non ho guardato la TV ieri sera.</span></li>
-</ul>
-</div>
-
-<div class="exercise-box" id="ex-l3-3">
-<h4>Esercizio Ora 3A — Racconta cosa è successo ieri</h4>
-<div class="q-item">
-<span>1. Ieri mattina mi sono alzato alle 8: "Yesterday morning I</span>
-<select data-ans="got up">
-<option value="">-- scegli --</option>
-<option value="get up">get up</option>
-<option value="got up">got up</option>
-</select>
-<span>at 8:00."</span>
-</div>
-<div class="q-item">
-<span>2. Abbiamo comprato il pane al supermercato: "We</span>
-<select data-ans="bought">
-<option value="">-- scegli --</option>
-<option value="buyed">buyed</option>
-<option value="bought">bought</option>
-</select>
-<span>bread at the supermarket."</span>
-</div>
-<div class="q-item">
-<span>3. Che cosa hai mangiato a pranzo? "What</span>
-<select data-ans="did you eat">
-<option value="">-- scegli --</option>
-<option value="did you ate">did you ate</option>
-<option value="did you eat">did you eat</option>
-</select>
-<span>for lunch?"</span>
-</div>
-<div class="q-item">
-<span>4. Ieri non sono andato in palestra: "Yesterday I</span>
-<select data-ans="didn't go">
-<option value="">-- scegli --</option>
-<option value="didn't went">didn't went</option>
-<option value="didn't go">didn't go</option>
-</select>
-<span>to the gym."</span>
-</div>
-<div class="q-item">
-<span>5. Ho preso due caffè ieri: "I</span>
-<select data-ans="had">
-<option value="">-- scegli --</option>
-<option value="haved">haved</option>
-<option value="had">had</option>
-</select>
-<span>two coffees yesterday."</span>
-</div>
-<div class="q-item">
-<span>6. Lei ha visto un amico: "She</span>
-<select data-ans="saw">
-<option value="">-- scegli --</option>
-<option value="saw">saw</option>
-<option value="seed">seed</option>
-</select>
-<span>a friend."</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l3-3')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l3-3')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="exercise-box" id="ex-l3-3b">
-<h4>Esercizio Ora 3B — Scrivi il Verbo Irregolare al Passato</h4>
-<div class="q-item">
-<span>1. Sono andato a casa alle 19: "I</span>
-<input type="text" data-ans="went" placeholder="go -> ?" size="10">
-<span>home at 7:00."</span>
-</div>
-<div class="q-item">
-<span>2. Ho bevuto un tè caldo: "I</span>
-<input type="text" data-ans="drank" placeholder="drink -> ?" size="10">
-<span>a hot tea."</span>
-</div>
-<div class="q-item">
-<span>3. Ho guidato fino a Torino: "I</span>
-<input type="text" data-ans="drove" placeholder="drive -> ?" size="10">
-<span>to Turin."</span>
-</div>
-<button class="btn" onclick="checkEx('ex-l3-3b')">Controlla</button>
-<button class="btn btn-reset" onclick="resetEx('ex-l3-3b')">Ricomincia</button>
-<div class="result-msg"></div>
-</div>
-
-<div class="speak-card">
-<h4>🗣️ Sfida Finale Ora 3 — "Yesterday Story"</h4>
-<ul>
-<li>Racconta 4 cose che hai fatto ieri usando queste parole ponte: <strong>First</strong> (Prima), <strong>Then</strong> (Poi), <strong>After lunch</strong> (Dopo pranzo), <strong>In the evening</strong> (Di sera).</li>
-<li><em>Esempio: "First, I got up at 7:30 and had coffee. Then, I drove to work..."</em></li>
-</ul>
-</div>
-</section>
-</div>
-
-<!-- ========================================================= -->
-<!-- FEEDBACK SECTION (SHARED) -->
-<!-- ========================================================= -->
-<section>
-<span class="step-tag">Feedback</span>
-<h2>Invia un Feedback a James</h2>
-<p class="intro-it">Scrivimi in italiano com'è andata la lezione o cosa vorresti ripassare la prossima volta. Cliccando il pulsante si aprirà la tua email pronta da inviare a <strong>jwenglish@outlook.it</strong> e in copia a <strong>amministrazione@sgiformazione.it</strong>.</p>
-
-<form onsubmit="sendFeedback(event)">
-<div class="form-group">
-<label for="fbLesson">Lezione:</label>
-<select id="fbLesson">
-<option value="Lezione 2 (Mercoledì 9 Dicembre)">Lezione 2 (Mercoledì 9 Dicembre)</option>
-<option value="Lezione 3 (Mercoledì 16 Dicembre)">Lezione 3 (Mercoledì 16 Dicembre)</option>
-</select>
-</div>
-
-<div class="form-group">
-<label for="fbName">Il tuo nome:</label>
-<input type="text" id="fbName" placeholder="Scrivi il tuo nome..." required>
-</div>
-
-<div class="form-group">
-<label for="fbNote">Messaggio o domande per James:</label>
-<textarea id="fbNote" rows="3" placeholder="Scrivi qui in italiano..."></textarea>
-</div>
-
-<button type="submit" class="btn">Invia Email a James ✉️</button>
-</form>
-<div id="fbMsg" class="result-msg"></div>
-</section>
-
-</div>
-
-<!-- SMALL ALWAYS-VISIBLE FOOTER -->
-<footer>
-<div class="footer-inner">
-<a href="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" class="footer-brand" target="_blank" rel="noopener noreferrer">
-<img src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg" alt="JW English Logo">
-<span>JW English</span>
-</a>
-
-<nav class="footer-links" aria-label="Contact and social links">
-<!-- Web -->
-<a href="https://jiwynne72-tech.github.io/james/" class="footer-link" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<circle cx="12" cy="12" r="10"></circle>
-<line x1="2" y1="12" x2="22" y2="12"></line>
-<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-</svg>
-<span>web</span>
-</a>
-
-<!-- Email -->
-<a href="mailto:jwenglish@outlook.it" class="footer-link">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<rect x="2" y="4" width="20" height="16" rx="2"></rect>
-<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-</svg>
-<span>email</span>
-</a>
-
-<!-- WhatsApp -->
-<a href="https://wa.me/393515316723" class="footer-link" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-</svg>
-<span>whatsapp</span>
-</a>
-
-<!-- Facebook -->
-<a href="https://www.facebook.com/profile.php?id=100082984219547" class="footer-link" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
-</svg>
-<span>fb</span>
-</a>
-
-<!-- LinkedIn -->
-<a href="https://www.linkedin.com/in/james-wynne-2623886/" class="footer-link" target="_blank" rel="noopener noreferrer">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-<rect x="2" y="9" width="4" height="12"></rect>
-<circle cx="4" cy="4" r="2"></circle>
-</svg>
-<span>linkedin</span>
-</a>
-</nav>
-</div>
-</footer>
-
-<script>
-function switchLesson(lessonId) {
-document.querySelectorAll('.lesson-module').forEach(mod => mod.classList.remove('active'));
-document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-
-document.getElementById(lessonId).classList.add('active');
-if (lessonId === 'lesson2') {
-document.getElementById('btn-l2').classList.add('active');
-document.getElementById('fbLesson').value = 'Lezione 2 (Mercoledì 9 Dicembre)';
-} else {
-document.getElementById('btn-l3').classList.add('active');
-document.getElementById('fbLesson').value = 'Lezione 3 (Mercoledì 16 Dicembre)';
-}
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function speak(text) {
-if ('speechSynthesis' in window) {
-window.speechSynthesis.cancel();
-const u = new SpeechSynthesisUtterance(text);
-u.lang = 'en-GB';
-u.rate = 0.9;
-window.speechSynthesis.speak(u);
-}
-}
-
-function checkEx(id) {
-const box = document.getElementById(id);
-const inputs = box.querySelectorAll('select, input[type="text"]');
-let right = 0;
-
-inputs.forEach(el => {
-el.classList.remove('ok', 'err');
-const expected = el.dataset.ans.trim().toLowerCase();
-const actual = el.value.trim().toLowerCase();
-if (actual === expected) {
-el.classList.add('ok');
-right++;
-} else {
-el.classList.add('err');
-}
-});
-
-const msg = box.querySelector('.result-msg');
-if (right === inputs.length) {
-msg.style.color = '#15803d';
-msg.textContent = 'Ottimo lavoro! Tutte le risposte sono corrette!';
-} else {
-msg.style.color = '#b45309';
-msg.textContent = `Hai indovinato ${right} su ${inputs.length}. Riprova quelle in rosso!`;
-}
-}
-
-function resetEx(id) {
-const box = document.getElementById(id);
-box.querySelectorAll('select, input[type="text"]').forEach(el => {
-el.value = '';
-el.classList.remove('ok', 'err');
-});
-box.querySelector('.result-msg').textContent = '';
-}
-
-function sendFeedback(e) {
-e.preventDefault();
-const lesson = document.getElementById('fbLesson').value;
-const name = document.getElementById('fbName').value.trim();
-const note = document.getElementById('fbNote').value.trim() || 'Nessun commento aggiuntivo';
-
-const subject = encodeURIComponent(`Feedback ${lesson} - ${name}`);
-const body = encodeURIComponent(
-`Ciao James,
-
-Lezione: ${lesson}
-Nome: ${name}
-Messaggio:
-${note}
-
-Grazie!`
-);
-
-const status = document.getElementById('fbMsg');
-status.style.color = '#15803d';
-status.textContent = 'Sto aprendo la tua app email per inviare il messaggio ...';
-
-window.location.href = `mailto:jwenglish@outlook.it?cc=amministrazione@sgiformazione.it&subject=${subject}&body=${body}`;
-}
-</script>
-
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./jw_green.jpg" alt="JW English Logo" />
+        <div class="brand-text">
+          <h1>JW English &mdash; Lesson &amp; Resource Index</h1>
+          <p>Interactive lessons, follow-up worksheets, exam simulations &amp; study notes</p>
+        </div>
+      </a>
+      <div class="header-stats">
+        <button type="button" class="install-btn" id="installAppBtn" aria-label="Install JW English App">
+          <span>+ Install App</span>
+        </button>
+        <span class="stat-pill" id="visibleCount">46 Resources</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <section class="controls-panel" aria-label="Search and filter lessons">
+      <div class="school-filter-row" id="schoolTabs" role="group" aria-label="Filter by school">
+        <span class="school-filter-label">School:</span>
+        <button type="button" class="school-btn active" data-school="ALL">All Schools</button>
+        <button type="button" class="school-btn" data-school="SGI">SGI</button>
+        <button type="button" class="school-btn" data-school="Britannia">Britannia</button>
+        <button type="button" class="school-btn" data-school="General">General / Private</button>
+      </div>
+
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Search by topic, CEFR level, IELTS, Trinity, grammar, or filename..." />
+        </div>
+        <select id="levelFilter" class="level-select" aria-label="Filter by CEFR level">
+          <option value="ALL_LEVELS">All CEFR Levels</option>
+          <option value="A2">A2 / A1-A2 / A2-B1</option>
+          <option value="B1">B1 / B1-B1+</option>
+          <option value="B1+">B1+ / B1+-B2</option>
+          <option value="B2">B2 / B2-C1</option>
+          <option value="C1">C1 / Multi-Level (A1-C2)</option>
+        </select>
+      </div>
+      <div class="filter-tabs" id="categoryTabs" role="tablist">
+        <button class="tab-btn active" data-category="ALL">All Categories (46)</button>
+        <button class="tab-btn" data-category="Portals & Templates">Portals &amp; Templates (4)</button>
+        <button class="tab-btn" data-category="Foundations & SGI">Foundations &amp; SGI (6)</button>
+        <button class="tab-btn" data-category="Grammar & Student Lessons">Grammar &amp; Student Lessons (14)</button>
+        <button class="tab-btn" data-category="Itanglish & Syntax">Itanglish &amp; Syntax (4)</button>
+        <button class="tab-btn" data-category="Culture, History & Etymology">Culture, History &amp; Etymology (6)</button>
+        <button class="tab-btn" data-category="IELTS Exam Prep">IELTS Exam Prep (9)</button>
+        <button class="tab-btn" data-category="Trinity GESE & ISE">Trinity GESE &amp; ISE (3)</button>
+      </div>
+    </section>
+
+    <div id="catalogContainer"></div>
+
+    <div id="emptyState" class="empty-state">
+      <p>No lessons or resources match your current search or filter. Try clearing the search box or switching categories.</p>
+    </div>
+  </main>
+
+  <!-- ALWAYS-VISIBLE FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <a href="https://jiwynne72-tech.github.io/james/" class="footer-brand" target="_blank" rel="noopener noreferrer">
+        <img src="./jw_green.png" alt="JW English Logo" />
+        <span>JW English</span>
+      </a>
+
+      <nav class="footer-links" aria-label="Contact and social links">
+        <!-- Web -->
+        <a href="https://jiwynne72-tech.github.io/james/" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>web</span>
+        </a>
+
+        <!-- Email -->
+        <a href="mailto:jwenglish@outlook.it" class="footer-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>email</span>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/393515316723" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>whatsapp</span>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/profile.php?id=100082984219547" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+          <span>fb</span>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://www.linkedin.com/in/james-wynne-2623886/" class="footer-link" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>linkedin</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    const RESOURCES = [
+  {
+    "file": "ALL_Portal_JW-English-Videos-Worksheets-Hub.html",
+    "level": "ALL",
+    "school": "General",
+    "category": "Portals & Templates",
+    "title": "JW English: Videos & Worksheets Hub",
+    "desc": "Central portal featuring focused video lessons and downloadable PDF worksheets on core English skills and exam strategies."
+  },
+  {
+    "file": "B1-B2_Portal_Giorgia-PWA-Index-Main.html",
+    "level": "B1-B2",
+    "school": "General",
+    "category": "Portals & Templates",
+    "title": "B1-B2 Student Portal & Lesson Index (Main)",
+    "desc": "Main interactive portal linking dated lesson notes, grammar summaries, and practice exercises across B1-B2 topics."
+  },
+  {
+    "file": "B1-B1+_Portal_Giorgia-PWA-Index-v1.html",
+    "level": "B1-B1+",
+    "school": "General",
+    "category": "Portals & Templates",
+    "title": "B1-B1+ Student Portal & Lesson Index (v1)",
+    "desc": "Structured lesson index organizing early intermediate grammar notes, review modules, and interactive exercises."
+  },
+  {
+    "file": "ALL_Template_IELTS-Reading-Analysis-Corrections.html",
+    "level": "ALL",
+    "school": "General",
+    "category": "Portals & Templates",
+    "title": "IELTS Reading Analysis & Corrections Template",
+    "desc": "Reusable HTML template for structuring IELTS Reading passage breakdowns, error analysis, and student feedback."
+  },
+  {
+    "file": "sgi_lessons_2_3.html",
+    "level": "A1-A2",
+    "school": "SGI",
+    "category": "Foundations & SGI",
+    "title": "SGI Lessons 2 & 3 (Wed 9 Dec & Wed 16 Dec)",
+    "desc": "Progressive 3-hour interactive lessons for SGI with 1-hour recaps, telling the time, Present Simple he/she, and Simple Past."
+  },
+  {
+    "file": "A2_FollowUp_Foundations-Routines-Past-Simple-Feelings.html",
+    "level": "A2",
+    "school": "SGI",
+    "category": "Foundations & SGI",
+    "title": "Foundations: Routines, Past Simple & Feelings",
+    "desc": "Lesson recap covering letters, numbers, days, everyday habits, work vocabulary, feelings, and an introduction to the Simple Past."
+  },
+  {
+    "file": "A2-B1_FollowUp_SGI-Lesson-01-Classroom-Phrases-Basics.html",
+    "level": "A2-B1",
+    "school": "SGI",
+    "category": "Foundations & SGI",
+    "title": "SGI Lesson 01: Classroom Phrases & Basics",
+    "desc": "Bilingual recap sheet with built-in audio pronunciation covering essential English-only classroom phrases, numbers, days, and daily habits."
+  },
+  {
+    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Fluency-Plan-Core.html",
+    "level": "B1",
+    "school": "SGI",
+    "category": "Foundations & SGI",
+    "title": "SGI FSE Lesson 01: Diagnostic Fluency Plan (Core)",
+    "desc": "Core 3-hour session plan focused on diagnostic icebreakers, moving beyond yes/no answers, and stealth grammar auditing."
+  },
+  {
+    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-And-Exercises.html",
+    "level": "B1",
+    "school": "SGI",
+    "category": "Foundations & SGI",
+    "title": "SGI FSE Lesson 01: Diagnostic Plan & Exercises",
+    "desc": "Session 01 diagnostic lesson plan paired with hands-on classroom fluency and confidence-building exercises."
+  },
+  {
+    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-Expanded.html",
+    "level": "B1",
+    "school": "SGI",
+    "category": "Foundations & SGI",
+    "title": "SGI FSE Lesson 01: Diagnostic Plan (Expanded)",
+    "desc": "Expanded version of the SGI FSE Session 01 teaching schedule with detailed timing, prompts, and hidden-English confidence boosters."
+  },
+  {
+    "file": "B1_Lesson_Giorgia-01_Reported-Speech-Get-Quantifiers.html",
+    "level": "B1",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1 Reported Speech, 'Get' & Quantifiers",
+    "desc": "Interactive B1 lesson notes and exercises on say vs. tell, uses of 'get', countable/uncountable nouns, modals, and third-person -s."
+  },
+  {
+    "file": "B1-B1+_Lesson_Grammar-Foundations-Reported-Speech-Get.html",
+    "level": "B1-B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "Grammar Foundations: Reported Speech & Get (29 Questions)",
+    "desc": "Comprehensive grammar rules and 29 practice questions covering reported speech, patterns of 'get', quantifiers, and modal verbs."
+  },
+  {
+    "file": "B1+_Lesson_Giorgia-02_Habits-Verb-Patterns-Meaning-Shifts.html",
+    "level": "B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1+ Habits, Verb Patterns & Meaning Shifts",
+    "desc": "Interactive B1+ practice suite covering present/past habits, gerund vs. infinitive combinations, meaning shifts, and a fable exercise."
+  },
+  {
+    "file": "B1+_Lesson_Habits-Verb-Patterns-Transformations.html",
+    "level": "B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "Habits, Verb Patterns & Sentence Transformations",
+    "desc": "B1+ interactive practice on present/past habits, verbs that change meaning, sentence transformations, and video reflection prompts."
+  },
+  {
+    "file": "B1+_FollowUp_Giorgia-02-Extra_Clockmakers-Secret-Fable.html",
+    "level": "B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1+ Reading & Grammar: The Clockmaker's Secret",
+    "desc": "Original short fable illustrating B1+ habits and verb patterns, accompanied by grammar notes, reading comprehension, and exercises."
+  },
+  {
+    "file": "B1+_FollowUp_Clockmakers-Secret-Reading-Verb-Patterns.html",
+    "level": "B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "The Clockmaker's Secret: Reading & Verb Patterns",
+    "desc": "Standalone reading and grammar worksheet based on 'The Clockmaker's Secret' with comprehension checks and verb pattern drills."
+  },
+  {
+    "file": "B1-B1+_Lesson_Giorgia-03_Adjectives-Adverbs-Quantifiers.html",
+    "level": "B1-B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1-B1+ Adjectives, Adverbs, Quantifiers & Past Perfect",
+    "desc": "Interactive lesson notes and exercises contrasting adjectives vs. adverbs (good vs. well), quantifiers, and narrative Past Perfect."
+  },
+  {
+    "file": "B1-B1+_Lesson_Adjectives-Adverbs-Quantifiers-Past-Perfect.html",
+    "level": "B1-B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "Adjectives, Adverbs, Quantifiers & Past Perfect",
+    "desc": "General B1-B1+ grammar guide and practice covering good vs. well, much/a lot of/all of, and narrative Past Perfect usage."
+  },
+  {
+    "file": "B1-B1+_FollowUp_Giorgia-04_Cumulative-Review-Lessons-1-3.html",
+    "level": "B1-B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1-B1+ Cumulative Review: Transformations & Core Grammar",
+    "desc": "Consolidation module reviewing core intermediate grammar with a cumulative sentence transformation challenge."
+  },
+  {
+    "file": "B1-B1+_FollowUp_Cumulative-Review-Lessons-1-3.html",
+    "level": "B1-B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "Cumulative Grammar & Sentence Transformations (Lessons 1-3)",
+    "desc": "Consolidated review sheet featuring sentence transformations and a short story grammar challenge across Lessons 1-3 topics."
+  },
+  {
+    "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Renaissance-Art.html",
+    "level": "B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1+ Participle Adjectives, Bring/Take & Renaissance Art",
+    "desc": "Interactive B1+ lesson on -ed/-ing adjectives, bring vs. take, quantifiers, and a Renaissance perspective reading/video on Masaccio."
+  },
+  {
+    "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Art-ImgDraft.html",
+    "level": "B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1+ Participle Adjectives, Bring/Take & Art (Visual Edition)",
+    "desc": "Visual edition of the B1+ lesson covering participle adjectives, bring vs. take, quantifiers, and Renaissance perspective."
+  },
+  {
+    "file": "B1+_Lesson_Participle-Adjectives-Bring-Take-Quantifiers.html",
+    "level": "B1+",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "Participle Adjectives, Bring vs. Take & Quantifiers",
+    "desc": "General B1+ vocabulary and grammar worksheet on -ed/-ing adjectives, directional verbs, quantifiers, and Renaissance art."
+  },
+  {
+    "file": "B1+-B2_Lesson_Giorgia-09_Habits-Verb-Patterns-Past-Perfect.html",
+    "level": "B1+-B2",
+    "school": "General",
+    "category": "Grammar & Student Lessons",
+    "title": "B1+-B2 Habits, Verb Patterns & Past Perfect Forms",
+    "desc": "Extended study pack contrasting present/past habits, verb pattern meaning shifts, and Past Perfect Simple vs. Continuous."
+  },
+  {
+    "file": "B1+-B2_Notes_Pietro_Word-Order-SVOMPT-Itanglish-121126.html",
+    "level": "B1+-B2",
+    "school": "General",
+    "category": "Itanglish & Syntax",
+    "title": "B1+-B2 Word Order (SVOMPT) & Itanglish Corrections",
+    "desc": "Targeted feedback and exercises correcting Italian-to-English interference, SVOMPT word order, and natural phrasing."
+  },
+  {
+    "file": "B1+-B2_FollowUp_Word-Order-SVOMPT-Itanglish-Corrections.html",
+    "level": "B1+-B2",
+    "school": "General",
+    "category": "Itanglish & Syntax",
+    "title": "Word Order (SVOMPT) & Itanglish Corrections",
+    "desc": "General follow-up guide addressing common 'Itanglish' phrasing errors, SVOMPT sentence structure, and targeted practice drills."
+  },
+  {
+    "file": "B1-B2_Notes_Pietro_Prepositions-False-Friends-Stare-vs-Be.html",
+    "level": "B1-B2",
+    "school": "General",
+    "category": "Itanglish & Syntax",
+    "title": "B1-B2 Prepositions, False Friends & 'Stare' vs. 'To Be'",
+    "desc": "Detailed breakdown of preposition traps, false friends, translation nuances, and an interactive quiz on 'stare' vs. 'to be'."
+  },
+  {
+    "file": "B1-B2_Notes_Prepositions-False-Friends-Stare-vs-Be-Quiz.html",
+    "level": "B1-B2",
+    "school": "General",
+    "category": "Itanglish & Syntax",
+    "title": "Prepositions, False Friends & Stare vs. Be Quiz",
+    "desc": "Reference notes and interactive quiz tackling Italian-English false friends, phrasal prepositions, and translating 'stare'."
+  },
+  {
+    "file": "B1-B2_Lesson_Days-Of-The-Week-Planets-Etymology.html",
+    "level": "B1-B2",
+    "school": "General",
+    "category": "Culture, History & Etymology",
+    "title": "Days of the Week: Planets, Romans & Norse Gods",
+    "desc": "Etymological reading comparing English and Italian weekday names through ancient astronomy, Roman emperors, and Norse mythology."
+  },
+  {
+    "file": "B1-B2_Lesson_Deja-Vu-Memory-French-Loanwords.html",
+    "level": "B1-B2",
+    "school": "General",
+    "category": "Culture, History & Etymology",
+    "title": "D\u00e9j\u00e0 Vu: Memory Glitches & French Loanwords",
+    "desc": "Reading lesson exploring the neuroscience of d\u00e9j\u00e0 vu, common French loanwords in English, key verbs, and comprehension testing."
+  },
+  {
+    "file": "B1-B2_Lesson_English-Spelling-Pronunciation-Double-O-Lab.html",
+    "level": "B1-B2",
+    "school": "General",
+    "category": "Culture, History & Etymology",
+    "title": "Why Is English Spelling So Difficult? (Double-O Audio Lab)",
+    "desc": "Historical look at scribes, printing presses, and the Great Vowel Shift, paired with an interactive audio lab for 'oo' pronunciations."
+  },
+  {
+    "file": "B2-C1_Lesson_British-History-Beer-And-Gin-Craze.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "Culture, History & Etymology",
+    "title": "Wrong William, Right Pint: Britain's Beer & Gin Craze",
+    "desc": "Upper-intermediate/advanced reading on 17th-century British history, the Gin Craze, cultural idioms, and comprehension exercises."
+  },
+  {
+    "file": "B2-C1_Notes_Max-Weber-Group-Identity-Stratification.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "Culture, History & Etymology",
+    "title": "Max Weber: Group Identity & Social Stratification",
+    "desc": "Concise sociological reference notes breaking down Max Weber's three dimensions of power: Class, Status, and Party."
+  },
+  {
+    "file": "C1_Notes_False-Polarization-Affect-Bilingual-Scripts.html",
+    "level": "C1",
+    "school": "General",
+    "category": "Culture, History & Etymology",
+    "title": "False Polarization, False Affect & Bilingual Scripts",
+    "desc": "Advanced psychological and sociopolitical study notes accompanied by five bilingual English-Italian vlog/discussion scripts."
+  },
+  {
+    "file": "B2-C1_Lesson_Pietro_IELTS-Masterclass-Reading-Listening-151126.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "B2-C1 IELTS Masterclass: Reading & Listening Strategy",
+    "desc": "Upper-intermediate/advanced IELTS workshop covering Reading strategies, false friends, 4-part Listening traps, and practice tasks."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation & Strategy Guide - Round 1",
+    "desc": "Diagnostic IELTS Academic pack with section-by-section survival rules, Writing blueprints, Speaking structures, and full tasks."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1-Audio.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation - Round 1 (With Audio)",
+    "desc": "Audio-enabled edition of the Round 1 IELTS diagnostic simulation, strategy blueprint, and reusable Speaking/Writing toolkits."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation & Strategy Guide - Round 2",
+    "desc": "Higher-difficulty IELTS simulation focusing on map labeling, matching headings, summary gaps, data comparison, and error recovery."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2-Audio.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Guided Simulation - Round 2 (With Audio)",
+    "desc": "Audio-enabled edition of the Round 2 advanced IELTS simulation and strategy guide across all four exam papers."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-01.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 01",
+    "desc": "Complete timed-style IELTS Academic practice exam featuring Listening, three Reading passages, and Writing Tasks 1 & 2."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-02.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 02",
+    "desc": "Second full-length IELTS Academic mock exam covering Listening, Reading Passages 1-3, and Academic Writing Tasks 1 & 2."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-03.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 03",
+    "desc": "Third full-length IELTS Academic simulation test with complete Listening, Reading, and Writing sections."
+  },
+  {
+    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-04.html",
+    "level": "B2-C1",
+    "school": "General",
+    "category": "IELTS Exam Prep",
+    "title": "IELTS Full Simulation Test 04",
+    "desc": "Fourth full-length IELTS Academic simulation test featuring full Listening, Reading Passages 1-3, and Writing Tasks 1 & 2."
+  },
+  {
+    "file": "A1-C2_Notes_Trinity-GESE-ISE-Teachers-Study-Guide.html",
+    "level": "A1-C2",
+    "school": "Britannia",
+    "category": "Trinity GESE & ISE",
+    "title": "Trinity College London: Teacher's Study & Exam Guide",
+    "desc": "Comprehensive A1-C2 reference comparing Trinity GESE & ISE with Cambridge/IELTS, grading scales, grammar checklists, and dialogues."
+  },
+  {
+    "file": "B1-C2_Notes_Trinity-ISE-Training-Study-Notes-011226.html",
+    "level": "B1-C2",
+    "school": "Britannia",
+    "category": "Trinity GESE & ISE",
+    "title": "Trinity ISE Training & Study Notes (B1-C2)",
+    "desc": "Step-by-step walkthrough of Trinity ISE Module 1 (Reading & Writing) and Module 2 (Speaking & Listening) with prep links."
+  },
+  {
+    "file": "B2_Lesson_Trinity-ISE-II-GESE-7-8-Evening-Plan-031226.html",
+    "level": "B2",
+    "school": "Britannia",
+    "category": "Trinity GESE & ISE",
+    "title": "Trinity ISE II / GESE 7-8 Evening Lesson Plan",
+    "desc": "2-hour flexible evening lesson plan tailored for B2 Trinity candidates focusing on interactive speaking, listening, and writing."
+  }
+];
+
+    const CATEGORY_ORDER = [
+      "Portals & Templates",
+      "Foundations & SGI",
+      "Grammar & Student Lessons",
+      "Itanglish & Syntax",
+      "Culture, History & Etymology",
+      "IELTS Exam Prep",
+      "Trinity GESE & ISE"
+    ];
+
+    const catalogContainer = document.getElementById('catalogContainer');
+    const searchInput = document.getElementById('searchInput');
+    const levelFilter = document.getElementById('levelFilter');
+    const schoolTabs = document.getElementById('schoolTabs');
+    const categoryTabs = document.getElementById('categoryTabs');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const emptyStateEl = document.getElementById('emptyState');
+
+    let activeCategory = 'ALL';
+    let activeSchool = 'ALL';
+
+    function getResourceType(filename) {
+      if (filename.includes('_Portal_')) return 'Portal';
+      if (filename.includes('_Template_')) return 'Template';
+      if (filename.includes('_FollowUp_')) return 'Follow-Up';
+      if (filename.includes('_Notes_')) return 'Study Notes';
+      return 'Lesson';
+    }
+
+    function matchesLevelGroup(itemLevel, selectedGroup) {
+      if (selectedGroup === 'ALL_LEVELS') return true;
+      if (selectedGroup === 'A2') return itemLevel.startsWith('A2') || itemLevel === 'A1-A2';
+      if (selectedGroup === 'B1') return itemLevel === 'B1' || itemLevel === 'B1-B1+';
+      if (selectedGroup === 'B1+') return itemLevel === 'B1+' || itemLevel === 'B1+-B2';
+      if (selectedGroup === 'B2') return itemLevel === 'B2' || itemLevel === 'B1-B2' || itemLevel === 'B2-C1';
+      if (selectedGroup === 'C1') return itemLevel === 'C1' || itemLevel === 'A1-C2' || itemLevel === 'B1-C2' || itemLevel === 'ALL';
+      return true;
+    }
+
+    function renderCatalog() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedLevel = levelFilter.value;
+
+      const filtered = RESOURCES.filter(item => {
+        const schoolMatch = activeSchool === 'ALL' || item.school === activeSchool;
+        const catMatch = activeCategory === 'ALL' || item.category === activeCategory;
+        const levelMatch = matchesLevelGroup(item.level, selectedLevel);
+        const searchMatch = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.desc.toLowerCase().includes(query) ||
+          item.file.toLowerCase().includes(query) ||
+          item.level.toLowerCase().includes(query) ||
+          item.school.toLowerCase().includes(query) ||
+          item.category.toLowerCase().includes(query);
+        return schoolMatch && catMatch && levelMatch && searchMatch;
+      });
+
+      visibleCountEl.textContent = `${filtered.length} Resource${filtered.length === 1 ? '' : 's'}`;
+      catalogContainer.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyStateEl.style.display = 'block';
+        return;
+      }
+      emptyStateEl.style.display = 'none';
+
+      CATEGORY_ORDER.forEach(cat => {
+        const items = filtered.filter(i => i.category === cat);
+        if (items.length === 0) return;
+
+        const section = document.createElement('section');
+        section.className = 'category-section';
+
+        const header = document.createElement('div');
+        header.className = 'category-header';
+        header.innerHTML = `
+          <h2>${cat}</h2>
+          <span class="category-count">${items.length} file${items.length === 1 ? '' : 's'}</span>
+        `;
+        section.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'cards-grid';
+
+        items.forEach(item => {
+          const card = document.createElement('a');
+          card.className = 'card';
+          card.href = `./${encodeURI(item.file)}`;
+          const schoolBadge = item.school === 'SGI'
+            ? `<span class="school-pill">SGI</span>`
+            : item.school === 'Britannia'
+              ? `<span class="school-pill britannia">Britannia</span>`
+              : '';
+
+          card.innerHTML = `
+            <div class="card-top">
+              <div class="card-meta">
+                <div class="badge-group">
+                  <span class="level-badge">${item.level}</span>
+                  ${schoolBadge}
+                </div>
+                <span class="type-tag">${getResourceType(item.file)}</span>
+              </div>
+              <div class="card-title">${item.title}</div>
+              <div class="card-desc">${item.desc}</div>
+            </div>
+            <div class="card-footer">
+              <span class="filename" title="${item.file}">${item.file}</span>
+              <span class="open-arrow">Open &rarr;</span>
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        catalogContainer.appendChild(section);
+      });
+    }
+
+    searchInput.addEventListener('input', renderCatalog);
+    levelFilter.addEventListener('change', renderCatalog);
+
+    schoolTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.school-btn');
+      if (!btn) return;
+      document.querySelectorAll('.school-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSchool = btn.dataset.school;
+      renderCatalog();
+    });
+
+    categoryTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.tab-btn');
+      if (!btn) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.category;
+      renderCatalog();
+    });
+
+    renderCatalog();
+
+    // Register Service Worker for offline & PWA installation (Desktop + Mobile)
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('ServiceWorker registration failed:', err);
+        });
+      });
+    }
+
+    // Handle Chrome/Edge/Android Install App prompt
+    let deferredInstallPrompt = null;
+    const installAppBtn = document.getElementById('installAppBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (installAppBtn) {
+        installAppBtn.style.display = 'inline-flex';
+      }
+    });
+
+    if (installAppBtn) {
+      installAppBtn.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === 'accepted') {
+          installAppBtn.style.display = 'none';
+        }
+        deferredInstallPrompt = null;
+      });
+    }
+
+    window.addEventListener('appinstalled', () => {
+      if (installAppBtn) {
+        installAppBtn.style.display = 'none';
+      }
+      deferredInstallPrompt = null;
+    });
+  </script>
 </body>
 </html>
