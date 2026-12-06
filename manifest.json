@@ -1,0 +1,63 @@
+{
+  "id": "./index.html",
+  "name": "JW English \u2014 Lesson Library & Resource Index",
+  "short_name": "JW English",
+  "description": "Interactive English lessons, follow-up worksheets, IELTS & Trinity exam simulations, and study notes by James Wynne.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f19",
+  "theme_color": "#0b0f19",
+  "categories": [
+    "education",
+    "books",
+    "reference"
+  ],
+  "icons": [
+    {
+      "src": "./jw_green.png",
+      "sizes": "150x150",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./jw_green.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./jw_green.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Videos & Worksheets Hub",
+      "short_name": "Videos Hub",
+      "url": "./ALL_Portal_JW-English-Videos-Worksheets-Hub.html",
+      "icons": [
+        {
+          "src": "./jw_green.png",
+          "sizes": "150x150",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Giorgia's Portal",
+      "short_name": "Giorgia PWA",
+      "url": "./B1-B2_Portal_Giorgia-PWA-Index-Main.html",
+      "icons": [
+        {
+          "src": "./jw_green.png",
+          "sizes": "150x150",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
