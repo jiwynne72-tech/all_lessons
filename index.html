@@ -35,6 +35,37 @@
       --badge-text: #166534;
       --badge-border: #bbf7d0;
       --radius: 14px;
+
+      /* Function & Special Card Colour Tokens */
+      --fn-emergency-bg: #fff7ed;
+      --fn-emergency-border: #ea580c;
+      --fn-emergency-accent: #c2410c;
+      --fn-emergency-pill-bg: #ffedd5;
+      --fn-emergency-pill-text: #9a3412;
+
+      --fn-quiz-bg: #f5f3ff;
+      --fn-quiz-border: #c4b5fd;
+      --fn-quiz-accent: #6d28d9;
+
+      --fn-reading-bg: #ecfeff;
+      --fn-reading-border: #a5f3fc;
+      --fn-reading-accent: #0e7490;
+
+      --fn-speaking-bg: #fdf2f8;
+      --fn-speaking-border: #fbcfe8;
+      --fn-speaking-accent: #be185d;
+
+      --fn-exam-bg: #fefce8;
+      --fn-exam-border: #fde047;
+      --fn-exam-accent: #a16207;
+
+      --fn-notes-bg: #f0f9ff;
+      --fn-notes-border: #bae6fd;
+      --fn-notes-accent: #0369a1;
+
+      --fn-portal-bg: #f1f5f9;
+      --fn-portal-border: #cbd5e1;
+      --fn-portal-accent: #334155;
     }
 
     * {
@@ -151,7 +182,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
       display: flex;
       flex-direction: column;
@@ -301,6 +332,45 @@
       box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
     }
 
+    /* Colour Legend Bar */
+    .legend-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 16px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .legend-title {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      border: 1px solid rgba(15, 23, 42, 0.15);
+      flex-shrink: 0;
+    }
+
     /* Category Sections */
     .category-section {
       margin-bottom: 34px;
@@ -346,6 +416,7 @@
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
       border-radius: var(--radius);
       padding: 18px;
       display: flex;
@@ -360,9 +431,101 @@
 
     .card:hover {
       transform: translateY(-2px);
-      background: var(--surface-hover);
-      border-color: var(--border-hover);
-      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Function-based Card Colour Coding */
+    .card.fn-emergency {
+      background: var(--fn-emergency-bg);
+      border-color: #fdba74;
+      border-left: 6px solid var(--fn-emergency-border);
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.12);
+    }
+    .card.fn-emergency:hover {
+      border-color: var(--fn-emergency-border);
+      box-shadow: 0 14px 26px -8px rgba(194, 65, 12, 0.22);
+    }
+    .card.fn-emergency:hover .card-title,
+    .card.fn-emergency .open-arrow {
+      color: var(--fn-emergency-accent);
+    }
+
+    .card.fn-quiz {
+      background: linear-gradient(180deg, var(--fn-quiz-bg) 0%, #ffffff 42%);
+      border-color: #ddd6fe;
+      border-left-color: var(--fn-quiz-accent);
+    }
+    .card.fn-quiz:hover {
+      border-color: var(--fn-quiz-border);
+    }
+    .card.fn-quiz:hover .card-title,
+    .card.fn-quiz .open-arrow {
+      color: var(--fn-quiz-accent);
+    }
+
+    .card.fn-reading {
+      background: linear-gradient(180deg, var(--fn-reading-bg) 0%, #ffffff 42%);
+      border-color: #cffafe;
+      border-left-color: var(--fn-reading-accent);
+    }
+    .card.fn-reading:hover {
+      border-color: var(--fn-reading-border);
+    }
+    .card.fn-reading:hover .card-title,
+    .card.fn-reading .open-arrow {
+      color: var(--fn-reading-accent);
+    }
+
+    .card.fn-speaking {
+      background: linear-gradient(180deg, var(--fn-speaking-bg) 0%, #ffffff 42%);
+      border-color: #fce7f3;
+      border-left-color: var(--fn-speaking-accent);
+    }
+    .card.fn-speaking:hover {
+      border-color: var(--fn-speaking-border);
+    }
+    .card.fn-speaking:hover .card-title,
+    .card.fn-speaking .open-arrow {
+      color: var(--fn-speaking-accent);
+    }
+
+    .card.fn-exam {
+      background: linear-gradient(180deg, var(--fn-exam-bg) 0%, #ffffff 42%);
+      border-color: #fef08a;
+      border-left-color: var(--fn-exam-accent);
+    }
+    .card.fn-exam:hover {
+      border-color: var(--fn-exam-border);
+    }
+    .card.fn-exam:hover .card-title,
+    .card.fn-exam .open-arrow {
+      color: var(--fn-exam-accent);
+    }
+
+    .card.fn-notes {
+      background: linear-gradient(180deg, var(--fn-notes-bg) 0%, #ffffff 42%);
+      border-color: #e0f2fe;
+      border-left-color: var(--fn-notes-accent);
+    }
+    .card.fn-notes:hover {
+      border-color: var(--fn-notes-border);
+    }
+    .card.fn-notes:hover .card-title,
+    .card.fn-notes .open-arrow {
+      color: var(--fn-notes-accent);
+    }
+
+    .card.fn-portal {
+      background: linear-gradient(180deg, var(--fn-portal-bg) 0%, #ffffff 42%);
+      border-color: #e2e8f0;
+      border-left-color: var(--fn-portal-accent);
+    }
+    .card.fn-portal:hover {
+      border-color: var(--fn-portal-border);
+    }
+    .card.fn-portal:hover .card-title,
+    .card.fn-portal .open-arrow {
+      color: var(--fn-portal-accent);
     }
 
     .card-top {
@@ -397,6 +560,18 @@
       border: 1px solid var(--badge-border);
     }
 
+    .emergency-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--fn-emergency-pill-bg);
+      color: var(--fn-emergency-pill-text);
+      border: 1px solid #fdba74;
+    }
+
     .school-pill {
       font-size: 0.7rem;
       font-weight: 700;
@@ -416,7 +591,7 @@
     .type-tag {
       font-size: 0.72rem;
       color: var(--text-muted);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .card-title {
@@ -437,9 +612,33 @@
       line-height: 1.5;
     }
 
+    /* Taught / Practiced Functions Strip */
+    .functions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .fn-chip {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-secondary);
+      border: 1px solid #cbd5e1;
+    }
+
+    .card.fn-emergency .fn-chip {
+      background: #ffffff;
+      color: #9a3412;
+      border-color: #fdba74;
+    }
+
     .card-footer {
       padding-top: 10px;
-      border-top: 1px solid #f1f5f9;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -615,6 +814,12 @@
         border-radius: 12px;
       }
 
+      .legend-bar {
+        padding: 10px 12px;
+        gap: 6px 10px;
+        font-size: 0.72rem;
+      }
+
       .school-filter-row {
         gap: 6px;
         padding-bottom: 10px;
@@ -745,7 +950,7 @@
       <a href="./index.html" class="brand">
         <img src="./jw_green.jpg" alt="JW English Logo" />
         <div class="brand-text">
-          <h1>JW English &mdash; Lesson &amp; Resource Index</h1>
+          <h1>JW English - Lesson &amp; Resource Index</h1>
           <p>Interactive lessons, follow-up worksheets, exam simulations &amp; study notes</p>
         </div>
       </a>
@@ -753,7 +958,7 @@
         <button type="button" class="install-btn" id="installAppBtn" aria-label="Install JW English App">
           <span>+ Install App</span>
         </button>
-        <span class="stat-pill" id="visibleCount">49 Resources</span>
+        <span class="stat-pill" id="visibleCount">50 Resources</span>
       </div>
     </div>
   </header>
@@ -787,7 +992,8 @@
         </select>
       </div>
       <div class="filter-tabs" id="categoryTabs" role="tablist">
-        <button class="tab-btn active" data-category="ALL">All Categories (49)</button>
+        <button class="tab-btn active" data-category="ALL">All Categories (50)</button>
+        <button class="tab-btn" data-category="Emergency & Multi-Level">Emergency &amp; Multi-Level (1)</button>
         <button class="tab-btn" data-category="Portals & Templates">Portals &amp; Templates (3)</button>
         <button class="tab-btn" data-category="Foundations & SGI">Foundations &amp; SGI (6)</button>
         <button class="tab-btn" data-category="Grammar & Student Lessons">Grammar &amp; Student Lessons (18)</button>
@@ -797,6 +1003,18 @@
         <button class="tab-btn" data-category="Trinity GESE & ISE">Trinity GESE &amp; ISE (3)</button>
       </div>
     </section>
+
+    <!-- Colour-Coding Legend -->
+    <div class="legend-bar" aria-label="Card colour coding guide">
+      <span class="legend-title">Card Colours:</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fff7ed;border-color:#ea580c;"></span>Emergency Lesson Saver</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#f5f3ff;border-color:#6d28d9;"></span>Interactive Quiz &amp; Drills</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#ecfeff;border-color:#0e7490;"></span>Reading &amp; Comprehension</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fdf2f8;border-color:#be185d;"></span>Speaking, Roleplay &amp; Games</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fefce8;border-color:#a16207;"></span>Exam Prep &amp; Strategy</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#f0f9ff;border-color:#0369a1;"></span>Study Notes &amp; Reference</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#f1f5f9;border-color:#334155;"></span>Portals &amp; Templates</span>
+    </div>
 
     <div id="catalogContainer"></div>
 
@@ -854,401 +1072,412 @@
 
   <script>
     const RESOURCES = [
-  {
-    "file": "B1-B2_Portal_Giorgia-PWA-Index-Main.html",
-    "level": "B1-B2",
-    "school": "General",
-    "category": "Portals & Templates",
-    "title": "B1-B2 Student Portal & Lesson Index (Main)",
-    "desc": "Main interactive portal linking dated lesson notes, grammar summaries, and practice exercises across B1-B2 topics."
-  },
-  {
-    "file": "B1-B1+_Portal_Giorgia-PWA-Index-v1.html",
-    "level": "B1-B1+",
-    "school": "General",
-    "category": "Portals & Templates",
-    "title": "B1-B1+ Student Portal & Lesson Index (v1)",
-    "desc": "Structured lesson index organizing early intermediate grammar notes, review modules, and interactive exercises."
-  },
-  {
-    "file": "ALL_Template_IELTS-Reading-Analysis-Corrections.html",
-    "level": "ALL",
-    "school": "General",
-    "category": "Portals & Templates",
-    "title": "IELTS Reading Analysis & Corrections Template",
-    "desc": "Reusable HTML template for structuring IELTS Reading passage breakdowns, error analysis, and student feedback."
-  },
-  {
-    "file": "sgi_lessons_2_3.html",
-    "level": "A1-A2",
-    "school": "SGI",
-    "category": "Foundations & SGI",
-    "title": "SGI Lessons 2 & 3 (Wed 9 Dec & Wed 16 Dec)",
-    "desc": "Progressive 3-hour interactive lessons for SGI with 1-hour recaps, telling the time, Present Simple he/she, and Simple Past."
-  },
-  {
-    "file": "A2_FollowUp_Foundations-Routines-Past-Simple-Feelings.html",
-    "level": "A2",
-    "school": "SGI",
-    "category": "Foundations & SGI",
-    "title": "Foundations: Routines, Past Simple & Feelings",
-    "desc": "Lesson recap covering letters, numbers, days, everyday habits, work vocabulary, feelings, and an introduction to the Simple Past."
-  },
-  {
-    "file": "A2-B1_FollowUp_SGI-Lesson-01-Classroom-Phrases-Basics.html",
-    "level": "A2-B1",
-    "school": "SGI",
-    "category": "Foundations & SGI",
-    "title": "SGI Lesson 01: Classroom Phrases & Basics",
-    "desc": "Bilingual recap sheet with built-in audio pronunciation covering essential English-only classroom phrases, numbers, days, and daily habits."
-  },
-  {
-    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Fluency-Plan-Core.html",
-    "level": "B1",
-    "school": "SGI",
-    "category": "Foundations & SGI",
-    "title": "SGI FSE Lesson 01: Diagnostic Fluency Plan (Core)",
-    "desc": "Core 3-hour session plan focused on diagnostic icebreakers, moving beyond yes/no answers, and stealth grammar auditing."
-  },
-  {
-    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-And-Exercises.html",
-    "level": "B1",
-    "school": "SGI",
-    "category": "Foundations & SGI",
-    "title": "SGI FSE Lesson 01: Diagnostic Plan & Exercises",
-    "desc": "Session 01 diagnostic lesson plan paired with hands-on classroom fluency and confidence-building exercises."
-  },
-  {
-    "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-Expanded.html",
-    "level": "B1",
-    "school": "SGI",
-    "category": "Foundations & SGI",
-    "title": "SGI FSE Lesson 01: Diagnostic Plan (Expanded)",
-    "desc": "Expanded version of the SGI FSE Session 01 teaching schedule with detailed timing, prompts, and hidden-English confidence boosters."
-  },
-  {
-    "file": "Group_A1_Lezione_2_10_Dicembre.html",
-    "level": "A1",
-    "school": "Britannia",
-    "category": "Grammar & Student Lessons",
-    "title": "Group A1 (B1 ED 3) — Lesson 2: 10 December (15:00 - 18:00)",
-    "desc": "3-hour Britannia lesson (10 Dec, 15:00 - 18:00 • also called B1 ED 3) covering review, verb To Be, possessives, countries & nationalities, and numbers 0-100."
-  },
-  {
-    "file": "Group_A1_Lezione_3_17_Dicembre.html",
-    "level": "A1",
-    "school": "Britannia",
-    "category": "Grammar & Student Lessons",
-    "title": "Group A1 (B1 ED 3) — Lesson 3: 17 December (15:00 - 18:00)",
-    "desc": "3-hour Britannia lesson (17 Dec, 15:00 - 18:00 • also called B1 ED 3) covering review, this/that/these/those, have got, telling the time, and at/on/in."
-  },
-  {
-    "file": "Group_A2_Lezione_10_Dicembre.html",
-    "level": "A2",
-    "school": "Britannia",
-    "category": "Grammar & Student Lessons",
-    "title": "Group A2 (B2 ED 5) — Lesson: 10 December (18:00 - 20:00)",
-    "desc": "Britannia lesson (10 Dec, 18:00 - 20:00 • also called B2 ED 5) covering Present Simple vs. Continuous review, Past Simple, ago/last/yesterday, and some/any."
-  },
-  {
-    "file": "Group_A2_Lezione_17_Dicembre.html",
-    "level": "A2",
-    "school": "Britannia",
-    "category": "Grammar & Student Lessons",
-    "title": "Group A2 (B2 ED 5) — Lesson: 17 December (18:00 - 20:00)",
-    "desc": "Britannia lesson (17 Dec, 18:00 - 20:00 • also called B2 ED 5) covering Past Simple & some/any review, comparatives/superlatives, going to/will, and should/have to."
-  },
-  {
-    "file": "B1_Lesson_Giorgia-01_Reported-Speech-Get-Quantifiers.html",
-    "level": "B1",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1 Reported Speech, 'Get' & Quantifiers",
-    "desc": "Interactive B1 lesson notes and exercises on say vs. tell, uses of 'get', countable/uncountable nouns, modals, and third-person -s."
-  },
-  {
-    "file": "B1-B1+_Lesson_Grammar-Foundations-Reported-Speech-Get.html",
-    "level": "B1-B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "Grammar Foundations: Reported Speech & Get (29 Questions)",
-    "desc": "Comprehensive grammar rules and 29 practice questions covering reported speech, patterns of 'get', quantifiers, and modal verbs."
-  },
-  {
-    "file": "B1+_Lesson_Giorgia-02_Habits-Verb-Patterns-Meaning-Shifts.html",
-    "level": "B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1+ Habits, Verb Patterns & Meaning Shifts",
-    "desc": "Interactive B1+ practice suite covering present/past habits, gerund vs. infinitive combinations, meaning shifts, and a fable exercise."
-  },
-  {
-    "file": "B1+_Lesson_Habits-Verb-Patterns-Transformations.html",
-    "level": "B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "Habits, Verb Patterns & Sentence Transformations",
-    "desc": "B1+ interactive practice on present/past habits, verbs that change meaning, sentence transformations, and video reflection prompts."
-  },
-  {
-    "file": "B1+_FollowUp_Giorgia-02-Extra_Clockmakers-Secret-Fable.html",
-    "level": "B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1+ Reading & Grammar: The Clockmaker's Secret",
-    "desc": "Original short fable illustrating B1+ habits and verb patterns, accompanied by grammar notes, reading comprehension, and exercises."
-  },
-  {
-    "file": "B1+_FollowUp_Clockmakers-Secret-Reading-Verb-Patterns.html",
-    "level": "B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "The Clockmaker's Secret: Reading & Verb Patterns",
-    "desc": "Standalone reading and grammar worksheet based on 'The Clockmaker's Secret' with comprehension checks and verb pattern drills."
-  },
-  {
-    "file": "B1-B1+_Lesson_Giorgia-03_Adjectives-Adverbs-Quantifiers.html",
-    "level": "B1-B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1-B1+ Adjectives, Adverbs, Quantifiers & Past Perfect",
-    "desc": "Interactive lesson notes and exercises contrasting adjectives vs. adverbs (good vs. well), quantifiers, and narrative Past Perfect."
-  },
-  {
-    "file": "B1-B1+_Lesson_Adjectives-Adverbs-Quantifiers-Past-Perfect.html",
-    "level": "B1-B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "Adjectives, Adverbs, Quantifiers & Past Perfect",
-    "desc": "General B1-B1+ grammar guide and practice covering good vs. well, much/a lot of/all of, and narrative Past Perfect usage."
-  },
-  {
-    "file": "B1-B1+_FollowUp_Giorgia-04_Cumulative-Review-Lessons-1-3.html",
-    "level": "B1-B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1-B1+ Cumulative Review: Transformations & Core Grammar",
-    "desc": "Consolidation module reviewing core intermediate grammar with a cumulative sentence transformation challenge."
-  },
-  {
-    "file": "B1-B1+_FollowUp_Cumulative-Review-Lessons-1-3.html",
-    "level": "B1-B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "Cumulative Grammar & Sentence Transformations (Lessons 1-3)",
-    "desc": "Consolidated review sheet featuring sentence transformations and a short story grammar challenge across Lessons 1-3 topics."
-  },
-  {
-    "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Renaissance-Art.html",
-    "level": "B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1+ Participle Adjectives, Bring/Take & Renaissance Art",
-    "desc": "Interactive B1+ lesson on -ed/-ing adjectives, bring vs. take, quantifiers, and a Renaissance perspective reading/video on Masaccio."
-  },
-  {
-    "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Art-ImgDraft.html",
-    "level": "B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1+ Participle Adjectives, Bring/Take & Art (Visual Edition)",
-    "desc": "Visual edition of the B1+ lesson covering participle adjectives, bring vs. take, quantifiers, and Renaissance perspective."
-  },
-  {
-    "file": "B1+_Lesson_Participle-Adjectives-Bring-Take-Quantifiers.html",
-    "level": "B1+",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "Participle Adjectives, Bring vs. Take & Quantifiers",
-    "desc": "General B1+ vocabulary and grammar worksheet on -ed/-ing adjectives, directional verbs, quantifiers, and Renaissance art."
-  },
-  {
-    "file": "B1+-B2_Lesson_Giorgia-09_Habits-Verb-Patterns-Past-Perfect.html",
-    "level": "B1+-B2",
-    "school": "General",
-    "category": "Grammar & Student Lessons",
-    "title": "B1+-B2 Habits, Verb Patterns & Past Perfect Forms",
-    "desc": "Extended study pack contrasting present/past habits, verb pattern meaning shifts, and Past Perfect Simple vs. Continuous."
-  },
-  {
-    "file": "B1+-B2_Notes_Pietro_Word-Order-SVOMPT-Itanglish-121126.html",
-    "level": "B1+-B2",
-    "school": "General",
-    "category": "Itanglish & Syntax",
-    "title": "B1+-B2 Word Order (SVOMPT) & Itanglish Corrections",
-    "desc": "Targeted feedback and exercises correcting Italian-to-English interference, SVOMPT word order, and natural phrasing."
-  },
-  {
-    "file": "B1+-B2_FollowUp_Word-Order-SVOMPT-Itanglish-Corrections.html",
-    "level": "B1+-B2",
-    "school": "General",
-    "category": "Itanglish & Syntax",
-    "title": "Word Order (SVOMPT) & Itanglish Corrections",
-    "desc": "General follow-up guide addressing common 'Itanglish' phrasing errors, SVOMPT sentence structure, and targeted practice drills."
-  },
-  {
-    "file": "B1-B2_Notes_Pietro_Prepositions-False-Friends-Stare-vs-Be.html",
-    "level": "B1-B2",
-    "school": "General",
-    "category": "Itanglish & Syntax",
-    "title": "B1-B2 Prepositions, False Friends & 'Stare' vs. 'To Be'",
-    "desc": "Detailed breakdown of preposition traps, false friends, translation nuances, and an interactive quiz on 'stare' vs. 'to be'."
-  },
-  {
-    "file": "B1-B2_Notes_Prepositions-False-Friends-Stare-vs-Be-Quiz.html",
-    "level": "B1-B2",
-    "school": "General",
-    "category": "Itanglish & Syntax",
-    "title": "Prepositions, False Friends & Stare vs. Be Quiz",
-    "desc": "Reference notes and interactive quiz tackling Italian-English false friends, phrasal prepositions, and translating 'stare'."
-  },
-  {
-    "file": "B1-B2_Lesson_Days-Of-The-Week-Planets-Etymology.html",
-    "level": "B1-B2",
-    "school": "General",
-    "category": "Culture, History & Etymology",
-    "title": "Days of the Week: Planets, Romans & Norse Gods",
-    "desc": "Etymological reading comparing English and Italian weekday names through ancient astronomy, Roman emperors, and Norse mythology."
-  },
-  {
-    "file": "B1-B2_Lesson_Deja-Vu-Memory-French-Loanwords.html",
-    "level": "B1-B2",
-    "school": "General",
-    "category": "Culture, History & Etymology",
-    "title": "D\u00e9j\u00e0 Vu: Memory Glitches & French Loanwords",
-    "desc": "Reading lesson exploring the neuroscience of d\u00e9j\u00e0 vu, common French loanwords in English, key verbs, and comprehension testing."
-  },
-  {
-    "file": "B1-B2_Lesson_English-Spelling-Pronunciation-Double-O-Lab.html",
-    "level": "B1-B2",
-    "school": "General",
-    "category": "Culture, History & Etymology",
-    "title": "Why Is English Spelling So Difficult? (Double-O Audio Lab)",
-    "desc": "Historical look at scribes, printing presses, and the Great Vowel Shift, paired with an interactive audio lab for 'oo' pronunciations."
-  },
-  {
-    "file": "B2-C1_Lesson_British-History-Beer-And-Gin-Craze.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "Culture, History & Etymology",
-    "title": "Wrong William, Right Pint: Britain's Beer & Gin Craze",
-    "desc": "Upper-intermediate/advanced reading on 17th-century British history, the Gin Craze, cultural idioms, and comprehension exercises."
-  },
-  {
-    "file": "B2-C1_Notes_Max-Weber-Group-Identity-Stratification.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "Culture, History & Etymology",
-    "title": "Max Weber: Group Identity & Social Stratification",
-    "desc": "Concise sociological reference notes breaking down Max Weber's three dimensions of power: Class, Status, and Party."
-  },
-  {
-    "file": "C1_Notes_False-Polarization-Affect-Bilingual-Scripts.html",
-    "level": "C1",
-    "school": "General",
-    "category": "Culture, History & Etymology",
-    "title": "False Polarization, False Affect & Bilingual Scripts",
-    "desc": "Advanced psychological and sociopolitical study notes accompanied by five bilingual English-Italian vlog/discussion scripts."
-  },
-  {
-    "file": "B2-C1_Lesson_Pietro_IELTS-Masterclass-Reading-Listening-151126.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "B2-C1 IELTS Masterclass: Reading & Listening Strategy",
-    "desc": "Upper-intermediate/advanced IELTS workshop covering Reading strategies, false friends, 4-part Listening traps, and practice tasks."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Guided Simulation & Strategy Guide - Round 1",
-    "desc": "Diagnostic IELTS Academic pack with section-by-section survival rules, Writing blueprints, Speaking structures, and full tasks."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1-Audio.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Guided Simulation - Round 1 (With Audio)",
-    "desc": "Audio-enabled edition of the Round 1 IELTS diagnostic simulation, strategy blueprint, and reusable Speaking/Writing toolkits."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Guided Simulation & Strategy Guide - Round 2",
-    "desc": "Higher-difficulty IELTS simulation focusing on map labeling, matching headings, summary gaps, data comparison, and error recovery."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2-Audio.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Guided Simulation - Round 2 (With Audio)",
-    "desc": "Audio-enabled edition of the Round 2 advanced IELTS simulation and strategy guide across all four exam papers."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-01.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Full Simulation Test 01",
-    "desc": "Complete timed-style IELTS Academic practice exam featuring Listening, three Reading passages, and Writing Tasks 1 & 2."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-02.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Full Simulation Test 02",
-    "desc": "Second full-length IELTS Academic mock exam covering Listening, Reading Passages 1-3, and Academic Writing Tasks 1 & 2."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-03.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Full Simulation Test 03",
-    "desc": "Third full-length IELTS Academic simulation test with complete Listening, Reading, and Writing sections."
-  },
-  {
-    "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-04.html",
-    "level": "B2-C1",
-    "school": "General",
-    "category": "IELTS Exam Prep",
-    "title": "IELTS Full Simulation Test 04",
-    "desc": "Fourth full-length IELTS Academic simulation test featuring full Listening, Reading Passages 1-3, and Writing Tasks 1 & 2."
-  },
-  {
-    "file": "A1-C2_Notes_Trinity-GESE-ISE-Teachers-Study-Guide.html",
-    "level": "A1-C2",
-    "school": "Britannia",
-    "category": "Trinity GESE & ISE",
-    "title": "Trinity College London: Teacher's Study & Exam Guide",
-    "desc": "Comprehensive A1-C2 reference comparing Trinity GESE & ISE with Cambridge/IELTS, grading scales, grammar checklists, and dialogues."
-  },
-  {
-    "file": "B1-C2_Notes_Trinity-ISE-Training-Study-Notes-011226.html",
-    "level": "B1-C2",
-    "school": "Britannia",
-    "category": "Trinity GESE & ISE",
-    "title": "Trinity ISE Training & Study Notes (B1-C2)",
-    "desc": "Step-by-step walkthrough of Trinity ISE Module 1 (Reading & Writing) and Module 2 (Speaking & Listening) with prep links."
-  },
-  {
-    "file": "B2_Lesson_Trinity-ISE-II-GESE-7-8-Evening-Plan-031226.html",
-    "level": "B2",
-    "school": "Britannia",
-    "category": "Trinity GESE & ISE",
-    "title": "Trinity ISE II / GESE 7-8 Evening Lesson Plan",
-    "desc": "2-hour flexible evening lesson plan tailored for B2 Trinity candidates focusing on interactive speaking, listening, and writing."
-  }
-];
+      {
+        "file": "multi_level_first.html",
+        "level": "A1-C1",
+        "school": "General",
+        "category": "Emergency & Multi-Level",
+        "special": "emergency",
+        "title": "Emergency Lesson Saver: 3-Hour Multi-Level Modules (A1 - B1 - B1+ - C1)",
+        "desc": "Go-to emergency 3-hour lesson saver covering A1, A2, B1, B1+, and C1 with full reading passages, speaking prompts, games, and interactive quizzes.",
+        "functions": ["3-Hr Emergency Plan", "Reading", "Speaking & Games", "Grammar & Quiz"]
+      },
+      {
+        "file": "B1-B2_Portal_Giorgia-PWA-Index-Main.html",
+        "level": "B1-B2",
+        "school": "General",
+        "category": "Portals & Templates",
+        "title": "B1-B2 Student Portal & Lesson Index (Main)",
+        "desc": "Main interactive portal linking dated lesson notes, grammar summaries, and practice exercises across B1-B2 topics."
+      },
+      {
+        "file": "B1-B1+_Portal_Giorgia-PWA-Index-v1.html",
+        "level": "B1-B1+",
+        "school": "General",
+        "category": "Portals & Templates",
+        "title": "B1-B1+ Student Portal & Lesson Index (v1)",
+        "desc": "Structured lesson index organizing early intermediate grammar notes, review modules, and interactive exercises."
+      },
+      {
+        "file": "ALL_Template_IELTS-Reading-Analysis-Corrections.html",
+        "level": "ALL",
+        "school": "General",
+        "category": "Portals & Templates",
+        "title": "IELTS Reading Analysis & Corrections Template",
+        "desc": "Reusable HTML template for structuring IELTS Reading passage breakdowns, error analysis, and student feedback."
+      },
+      {
+        "file": "sgi_lessons_2_3.html",
+        "level": "A1-A2",
+        "school": "SGI",
+        "category": "Foundations & SGI",
+        "title": "SGI Lessons 2 & 3 (Wed 9 Dec & Wed 16 Dec)",
+        "desc": "Progressive 3-hour interactive lessons for SGI with 1-hour recaps, telling the time, Present Simple he/she, and Simple Past."
+      },
+      {
+        "file": "A2_FollowUp_Foundations-Routines-Past-Simple-Feelings.html",
+        "level": "A2",
+        "school": "SGI",
+        "category": "Foundations & SGI",
+        "title": "Foundations: Routines, Past Simple & Feelings",
+        "desc": "Lesson recap covering letters, numbers, days, everyday habits, work vocabulary, feelings, and an introduction to the Simple Past."
+      },
+      {
+        "file": "A2-B1_FollowUp_SGI-Lesson-01-Classroom-Phrases-Basics.html",
+        "level": "A2-B1",
+        "school": "SGI",
+        "category": "Foundations & SGI",
+        "title": "SGI Lesson 01: Classroom Phrases & Basics",
+        "desc": "Bilingual recap sheet with built-in audio pronunciation covering essential English-only classroom phrases, numbers, days, and daily habits."
+      },
+      {
+        "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Fluency-Plan-Core.html",
+        "level": "B1",
+        "school": "SGI",
+        "category": "Foundations & SGI",
+        "title": "SGI FSE Lesson 01: Diagnostic Fluency Plan (Core)",
+        "desc": "Core 3-hour session plan focused on diagnostic icebreakers, moving beyond yes/no answers, and stealth grammar auditing."
+      },
+      {
+        "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-And-Exercises.html",
+        "level": "B1",
+        "school": "SGI",
+        "category": "Foundations & SGI",
+        "title": "SGI FSE Lesson 01: Diagnostic Plan & Exercises",
+        "desc": "Session 01 diagnostic lesson plan paired with hands-on classroom fluency and confidence-building exercises."
+      },
+      {
+        "file": "B1_Lesson_SGI-FSE-01_Diagnostic-Plan-Expanded.html",
+        "level": "B1",
+        "school": "SGI",
+        "category": "Foundations & SGI",
+        "title": "SGI FSE Lesson 01: Diagnostic Plan (Expanded)",
+        "desc": "Expanded version of the SGI FSE Session 01 teaching schedule with detailed timing, prompts, and hidden-English confidence boosters."
+      },
+      {
+        "file": "Group_A1_Lezione_2_10_Dicembre.html",
+        "level": "A1",
+        "school": "Britannia",
+        "category": "Grammar & Student Lessons",
+        "title": "Group A1 (B1 ED 3) - Lesson 2: 10 December (15:00 - 18:00)",
+        "desc": "3-hour Britannia lesson (10 Dec, 15:00 - 18:00 - also called B1 ED 3) covering review, verb To Be, possessives, countries & nationalities, and numbers 0-100."
+      },
+      {
+        "file": "Group_A1_Lezione_3_17_Dicembre.html",
+        "level": "A1",
+        "school": "Britannia",
+        "category": "Grammar & Student Lessons",
+        "title": "Group A1 (B1 ED 3) - Lesson 3: 17 December (15:00 - 18:00)",
+        "desc": "3-hour Britannia lesson (17 Dec, 15:00 - 18:00 - also called B1 ED 3) covering review, this/that/these/those, have got, telling the time, and at/on/in."
+      },
+      {
+        "file": "Group_A2_Lezione_10_Dicembre.html",
+        "level": "A2",
+        "school": "Britannia",
+        "category": "Grammar & Student Lessons",
+        "title": "Group A2 (B2 ED 5) - Lesson: 10 December (18:00 - 20:00)",
+        "desc": "Britannia lesson (10 Dec, 18:00 - 20:00 - also called B2 ED 5) covering Present Simple vs. Continuous review, Past Simple, ago/last/yesterday, and some/any."
+      },
+      {
+        "file": "Group_A2_Lezione_17_Dicembre.html",
+        "level": "A2",
+        "school": "Britannia",
+        "category": "Grammar & Student Lessons",
+        "title": "Group A2 (B2 ED 5) - Lesson: 17 December (18:00 - 20:00)",
+        "desc": "Britannia lesson (17 Dec, 18:00 - 20:00 - also called B2 ED 5) covering Past Simple & some/any review, comparatives/superlatives, going to/will, and should/have to."
+      },
+      {
+        "file": "B1_Lesson_Giorgia-01_Reported-Speech-Get-Quantifiers.html",
+        "level": "B1",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1 Reported Speech, 'Get' & Quantifiers",
+        "desc": "Interactive B1 lesson notes and exercises on say vs. tell, uses of 'get', countable/uncountable nouns, modals, and third-person -s."
+      },
+      {
+        "file": "B1-B1+_Lesson_Grammar-Foundations-Reported-Speech-Get.html",
+        "level": "B1-B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "Grammar Foundations: Reported Speech & Get (29 Questions)",
+        "desc": "Comprehensive grammar rules and 29 practice questions covering reported speech, patterns of 'get', quantifiers, and modal verbs."
+      },
+      {
+        "file": "B1+_Lesson_Giorgia-02_Habits-Verb-Patterns-Meaning-Shifts.html",
+        "level": "B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1+ Habits, Verb Patterns & Meaning Shifts",
+        "desc": "Interactive B1+ practice suite covering present/past habits, gerund vs. infinitive combinations, meaning shifts, and a fable exercise."
+      },
+      {
+        "file": "B1+_Lesson_Habits-Verb-Patterns-Transformations.html",
+        "level": "B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "Habits, Verb Patterns & Sentence Transformations",
+        "desc": "B1+ interactive practice on present/past habits, verbs that change meaning, sentence transformations, and video reflection prompts."
+      },
+      {
+        "file": "B1+_FollowUp_Giorgia-02-Extra_Clockmakers-Secret-Fable.html",
+        "level": "B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1+ Reading & Grammar: The Clockmaker's Secret",
+        "desc": "Original short fable illustrating B1+ habits and verb patterns, accompanied by grammar notes, reading comprehension, and exercises."
+      },
+      {
+        "file": "B1+_FollowUp_Clockmakers-Secret-Reading-Verb-Patterns.html",
+        "level": "B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "The Clockmaker's Secret: Reading & Verb Patterns",
+        "desc": "Standalone reading and grammar worksheet based on 'The Clockmaker's Secret' with comprehension checks and verb pattern drills."
+      },
+      {
+        "file": "B1-B1+_Lesson_Giorgia-03_Adjectives-Adverbs-Quantifiers.html",
+        "level": "B1-B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1-B1+ Adjectives, Adverbs, Quantifiers & Past Perfect",
+        "desc": "Interactive lesson notes and exercises contrasting adjectives vs. adverbs (good vs. well), quantifiers, and narrative Past Perfect."
+      },
+      {
+        "file": "B1-B1+_Lesson_Adjectives-Adverbs-Quantifiers-Past-Perfect.html",
+        "level": "B1-B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "Adjectives, Adverbs, Quantifiers & Past Perfect",
+        "desc": "General B1-B1+ grammar guide and practice covering good vs. well, much/a lot of/all of, and narrative Past Perfect usage."
+      },
+      {
+        "file": "B1-B1+_FollowUp_Giorgia-04_Cumulative-Review-Lessons-1-3.html",
+        "level": "B1-B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1-B1+ Cumulative Review: Transformations & Core Grammar",
+        "desc": "Consolidation module reviewing core intermediate grammar with a cumulative sentence transformation challenge."
+      },
+      {
+        "file": "B1-B1+_FollowUp_Cumulative-Review-Lessons-1-3.html",
+        "level": "B1-B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "Cumulative Grammar & Sentence Transformations (Lessons 1-3)",
+        "desc": "Consolidated review sheet featuring sentence transformations and a short story grammar challenge across Lessons 1-3 topics."
+      },
+      {
+        "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Renaissance-Art.html",
+        "level": "B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1+ Participle Adjectives, Bring/Take & Renaissance Art",
+        "desc": "Interactive B1+ lesson on -ed/-ing adjectives, bring vs. take, quantifiers, and a Renaissance perspective reading/video on Masaccio."
+      },
+      {
+        "file": "B1+_Lesson_Giorgia-05_Adjectives-Bring-Take-Art-ImgDraft.html",
+        "level": "B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1+ Participle Adjectives, Bring/Take & Art (Visual Edition)",
+        "desc": "Visual edition of the B1+ lesson covering participle adjectives, bring vs. take, quantifiers, and Renaissance perspective."
+      },
+      {
+        "file": "B1+_Lesson_Participle-Adjectives-Bring-Take-Quantifiers.html",
+        "level": "B1+",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "Participle Adjectives, Bring vs. Take & Quantifiers",
+        "desc": "General B1+ vocabulary and grammar worksheet on -ed/-ing adjectives, directional verbs, quantifiers, and Renaissance art."
+      },
+      {
+        "file": "B1+-B2_Lesson_Giorgia-09_Habits-Verb-Patterns-Past-Perfect.html",
+        "level": "B1+-B2",
+        "school": "General",
+        "category": "Grammar & Student Lessons",
+        "title": "B1+-B2 Habits, Verb Patterns & Past Perfect Forms",
+        "desc": "Extended study pack contrasting present/past habits, verb pattern meaning shifts, and Past Perfect Simple vs. Continuous."
+      },
+      {
+        "file": "B1+-B2_Notes_Pietro_Word-Order-SVOMPT-Itanglish-121126.html",
+        "level": "B1+-B2",
+        "school": "General",
+        "category": "Itanglish & Syntax",
+        "title": "B1+-B2 Word Order (SVOMPT) & Itanglish Corrections",
+        "desc": "Targeted feedback and exercises correcting Italian-to-English interference, SVOMPT word order, and natural phrasing."
+      },
+      {
+        "file": "B1+-B2_FollowUp_Word-Order-SVOMPT-Itanglish-Corrections.html",
+        "level": "B1+-B2",
+        "school": "General",
+        "category": "Itanglish & Syntax",
+        "title": "Word Order (SVOMPT) & Itanglish Corrections",
+        "desc": "General follow-up guide addressing common 'Itanglish' phrasing errors, SVOMPT sentence structure, and targeted practice drills."
+      },
+      {
+        "file": "B1-B2_Notes_Pietro_Prepositions-False-Friends-Stare-vs-Be.html",
+        "level": "B1-B2",
+        "school": "General",
+        "category": "Itanglish & Syntax",
+        "title": "B1-B2 Prepositions, False Friends & 'Stare' vs. 'To Be'",
+        "desc": "Detailed breakdown of preposition traps, false friends, translation nuances, and an interactive quiz on 'stare' vs. 'to be'."
+      },
+      {
+        "file": "B1-B2_Notes_Prepositions-False-Friends-Stare-vs-Be-Quiz.html",
+        "level": "B1-B2",
+        "school": "General",
+        "category": "Itanglish & Syntax",
+        "title": "Prepositions, False Friends & Stare vs. Be Quiz",
+        "desc": "Reference notes and interactive quiz tackling Italian-English false friends, phrasal prepositions, and translating 'stare'."
+      },
+      {
+        "file": "B1-B2_Lesson_Days-Of-The-Week-Planets-Etymology.html",
+        "level": "B1-B2",
+        "school": "General",
+        "category": "Culture, History & Etymology",
+        "title": "Days of the Week: Planets, Romans & Norse Gods",
+        "desc": "Etymological reading comparing English and Italian weekday names through ancient astronomy, Roman emperors, and Norse mythology."
+      },
+      {
+        "file": "B1-B2_Lesson_Deja-Vu-Memory-French-Loanwords.html",
+        "level": "B1-B2",
+        "school": "General",
+        "category": "Culture, History & Etymology",
+        "title": "Deja Vu: Memory Glitches & French Loanwords",
+        "desc": "Reading lesson exploring the neuroscience of deja vu, common French loanwords in English, key verbs, and comprehension testing."
+      },
+      {
+        "file": "B1-B2_Lesson_English-Spelling-Pronunciation-Double-O-Lab.html",
+        "level": "B1-B2",
+        "school": "General",
+        "category": "Culture, History & Etymology",
+        "title": "Why Is English Spelling So Difficult? (Double-O Audio Lab)",
+        "desc": "Historical look at scribes, printing presses, and the Great Vowel Shift, paired with an interactive audio lab for 'oo' pronunciations."
+      },
+      {
+        "file": "B2-C1_Lesson_British-History-Beer-And-Gin-Craze.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "Culture, History & Etymology",
+        "title": "Wrong William, Right Pint: Britain's Beer & Gin Craze",
+        "desc": "Upper-intermediate/advanced reading on 17th-century British history, the Gin Craze, cultural idioms, and comprehension exercises."
+      },
+      {
+        "file": "B2-C1_Notes_Max-Weber-Group-Identity-Stratification.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "Culture, History & Etymology",
+        "title": "Max Weber: Group Identity & Social Stratification",
+        "desc": "Concise sociological reference notes breaking down Max Weber's three dimensions of power: Class, Status, and Party."
+      },
+      {
+        "file": "C1_Notes_False-Polarization-Affect-Bilingual-Scripts.html",
+        "level": "C1",
+        "school": "General",
+        "category": "Culture, History & Etymology",
+        "title": "False Polarization, False Affect & Bilingual Scripts",
+        "desc": "Advanced psychological and sociopolitical study notes accompanied by five bilingual English-Italian vlog/discussion scripts."
+      },
+      {
+        "file": "B2-C1_Lesson_Pietro_IELTS-Masterclass-Reading-Listening-151126.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "B2-C1 IELTS Masterclass: Reading & Listening Strategy",
+        "desc": "Upper-intermediate/advanced IELTS workshop covering Reading strategies, false friends, 4-part Listening traps, and practice tasks."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Guided Simulation & Strategy Guide - Round 1",
+        "desc": "Diagnostic IELTS Academic pack with section-by-section survival rules, Writing blueprints, Speaking structures, and full tasks."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-1-Audio.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Guided Simulation - Round 1 (With Audio)",
+        "desc": "Audio-enabled edition of the Round 1 IELTS diagnostic simulation, strategy blueprint, and reusable Speaking/Writing toolkits."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Guided Simulation & Strategy Guide - Round 2",
+        "desc": "Higher-difficulty IELTS simulation focusing on map labeling, matching headings, summary gaps, data comparison, and error recovery."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Guided-Simulation-Round-2-Audio.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Guided Simulation - Round 2 (With Audio)",
+        "desc": "Audio-enabled edition of the Round 2 advanced IELTS simulation and strategy guide across all four exam papers."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-01.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Full Simulation Test 01",
+        "desc": "Complete timed-style IELTS Academic practice exam featuring Listening, three Reading passages, and Writing Tasks 1 & 2."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-02.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Full Simulation Test 02",
+        "desc": "Second full-length IELTS Academic mock exam covering Listening, Reading Passages 1-3, and Academic Writing Tasks 1 & 2."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-03.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Full Simulation Test 03",
+        "desc": "Third full-length IELTS Academic simulation test with complete Listening, Reading, and Writing sections."
+      },
+      {
+        "file": "B2-C1_Lesson_IELTS-Full-Simulation-Test-04.html",
+        "level": "B2-C1",
+        "school": "General",
+        "category": "IELTS Exam Prep",
+        "title": "IELTS Full Simulation Test 04",
+        "desc": "Fourth full-length IELTS Academic simulation test featuring full Listening, Reading Passages 1-3, and Writing Tasks 1 & 2."
+      },
+      {
+        "file": "A1-C2_Notes_Trinity-GESE-ISE-Teachers-Study-Guide.html",
+        "level": "A1-C2",
+        "school": "Britannia",
+        "category": "Trinity GESE & ISE",
+        "title": "Trinity College London: Teacher's Study & Exam Guide",
+        "desc": "Comprehensive A1-C2 reference comparing Trinity GESE & ISE with Cambridge/IELTS, grading scales, grammar checklists, and dialogues."
+      },
+      {
+        "file": "B1-C2_Notes_Trinity-ISE-Training-Study-Notes-011226.html",
+        "level": "B1-C2",
+        "school": "Britannia",
+        "category": "Trinity GESE & ISE",
+        "title": "Trinity ISE Training & Study Notes (B1-C2)",
+        "desc": "Step-by-step walkthrough of Trinity ISE Module 1 (Reading & Writing) and Module 2 (Speaking & Listening) with prep links."
+      },
+      {
+        "file": "B2_Lesson_Trinity-ISE-II-GESE-7-8-Evening-Plan-031226.html",
+        "level": "B2",
+        "school": "Britannia",
+        "category": "Trinity GESE & ISE",
+        "title": "Trinity ISE II / GESE 7-8 Evening Lesson Plan",
+        "desc": "2-hour flexible evening lesson plan tailored for B2 Trinity candidates focusing on interactive speaking, listening, and writing."
+      }
+    ];
 
     const CATEGORY_ORDER = [
+      "Emergency & Multi-Level",
       "Portals & Templates",
       "Foundations & SGI",
       "Grammar & Student Lessons",
@@ -1270,6 +1499,7 @@
     let activeSchool = 'ALL';
 
     function getResourceType(filename) {
+      if (filename === 'multi_level_first.html') return 'Emergency Saver';
       if (filename.includes('_Portal_')) return 'Portal';
       if (filename.includes('_Template_')) return 'Template';
       if (filename.includes('_FollowUp_')) return 'Follow-Up';
@@ -1277,13 +1507,74 @@
       return 'Lesson';
     }
 
+    function getFunctionColorClass(item) {
+      if (item.special === 'emergency' || item.file === 'multi_level_first.html') {
+        return 'fn-emergency';
+      }
+      if (item.category === 'IELTS Exam Prep' || item.category === 'Trinity GESE & ISE') {
+        return 'fn-exam';
+      }
+      if (item.file.includes('_Portal_') || item.file.includes('_Template_')) {
+        return 'fn-portal';
+      }
+      const text = `${item.title} ${item.desc} ${item.file}`.toLowerCase();
+      if (text.includes('quiz') || text.includes('questions') || text.includes('drills') || text.includes('transformation')) {
+        return 'fn-quiz';
+      }
+      if (text.includes('reading') || text.includes('fable') || text.includes('passage') || text.includes('etymology') || text.includes('history')) {
+        return 'fn-reading';
+      }
+      if (text.includes('fluency') || text.includes('speaking') || text.includes('diagnostic') || text.includes('phrases') || text.includes('evening lesson')) {
+        return 'fn-speaking';
+      }
+      if (item.file.includes('_Notes_')) {
+        return 'fn-notes';
+      }
+      return 'fn-quiz';
+    }
+
+    function inferFunctions(item) {
+      if (Array.isArray(item.functions) && item.functions.length > 0) {
+        return item.functions;
+      }
+      const text = `${item.title} ${item.desc} ${item.category}`.toLowerCase();
+      const funcs = [];
+
+      if (text.includes('grammar') || text.includes('tense') || text.includes('simple past') || text.includes('present simple') || text.includes('reported speech') || text.includes('verb patterns') || text.includes('quantifiers') || text.includes('adjectives') || text.includes('adverbs') || text.includes('past perfect') || text.includes('svompt') || text.includes('word order') || text.includes('prepositions') || text.includes('to be') || text.includes('going to')) {
+        funcs.push('Grammar');
+      }
+      if (text.includes('vocabulary') || text.includes('false friends') || text.includes('loanwords') || text.includes('etymology') || text.includes('spelling') || text.includes('pronunciation') || text.includes('audio')) {
+        funcs.push('Vocab & Pronunciation');
+      }
+      if (text.includes('reading') || text.includes('fable') || text.includes('passage') || text.includes('history') || text.includes('culture')) {
+        funcs.push('Reading & Context');
+      }
+      if (text.includes('speaking') || text.includes('fluency') || text.includes('phrases') || text.includes('diagnostic') || text.includes('scripts') || text.includes('icebreaker')) {
+        funcs.push('Speaking & Fluency');
+      }
+      if (text.includes('listening')) {
+        funcs.push('Listening');
+      }
+      if (text.includes('writing') || text.includes('itanglish') || text.includes('corrections') || text.includes('template')) {
+        funcs.push('Writing & Accuracy');
+      }
+      if (text.includes('quiz') || text.includes('exercises') || text.includes('questions') || text.includes('review') || text.includes('simulation') || text.includes('test')) {
+        funcs.push('Practice & Assessment');
+      }
+      if (text.includes('portal') || text.includes('index') || text.includes('study notes') || text.includes('guide')) {
+        funcs.push('Reference & Navigation');
+      }
+
+      return funcs.length > 0 ? funcs.slice(0, 4) : ['Core English Skills'];
+    }
+
     function matchesLevelGroup(itemLevel, selectedGroup) {
       if (selectedGroup === 'ALL_LEVELS') return true;
-      if (selectedGroup === 'A2') return itemLevel === 'A1' || itemLevel.startsWith('A2') || itemLevel === 'A1-A2';
-      if (selectedGroup === 'B1') return itemLevel === 'B1' || itemLevel === 'B1-B1+';
-      if (selectedGroup === 'B1+') return itemLevel === 'B1+' || itemLevel === 'B1+-B2';
+      if (selectedGroup === 'A2') return itemLevel === 'A1' || itemLevel.startsWith('A2') || itemLevel === 'A1-A2' || itemLevel === 'A1-C1';
+      if (selectedGroup === 'B1') return itemLevel === 'B1' || itemLevel === 'B1-B1+' || itemLevel === 'A1-C1';
+      if (selectedGroup === 'B1+') return itemLevel === 'B1+' || itemLevel === 'B1+-B2' || itemLevel === 'A1-C1';
       if (selectedGroup === 'B2') return itemLevel === 'B2' || itemLevel === 'B1-B2' || itemLevel === 'B2-C1';
-      if (selectedGroup === 'C1') return itemLevel === 'C1' || itemLevel === 'A1-C2' || itemLevel === 'B1-C2' || itemLevel === 'ALL';
+      if (selectedGroup === 'C1') return itemLevel === 'C1' || itemLevel === 'A1-C1' || itemLevel === 'A1-C2' || itemLevel === 'B1-C2' || itemLevel === 'ALL';
       return true;
     }
 
@@ -1295,13 +1586,15 @@
         const schoolMatch = activeSchool === 'ALL' || item.school === activeSchool;
         const catMatch = activeCategory === 'ALL' || item.category === activeCategory;
         const levelMatch = matchesLevelGroup(item.level, selectedLevel);
+        const fnText = inferFunctions(item).join(' ').toLowerCase();
         const searchMatch = !query ||
           item.title.toLowerCase().includes(query) ||
           item.desc.toLowerCase().includes(query) ||
           item.file.toLowerCase().includes(query) ||
           item.level.toLowerCase().includes(query) ||
           item.school.toLowerCase().includes(query) ||
-          item.category.toLowerCase().includes(query);
+          item.category.toLowerCase().includes(query) ||
+          fnText.includes(query);
         return schoolMatch && catMatch && levelMatch && searchMatch;
       });
 
@@ -1334,18 +1627,29 @@
 
         items.forEach(item => {
           const card = document.createElement('a');
-          card.className = 'card';
+          const colorClass = getFunctionColorClass(item);
+          card.className = `card ${colorClass}`;
           card.href = `./${encodeURI(item.file)}`;
+
           const schoolBadge = item.school === 'SGI'
             ? `<span class="school-pill">SGI</span>`
             : item.school === 'Britannia'
               ? `<span class="school-pill britannia">Britannia</span>`
               : '';
 
+          const emergencyBadge = colorClass === 'fn-emergency'
+            ? `<span class="emergency-badge">Go-To Emergency</span>`
+            : '';
+
+          const funcChips = inferFunctions(item)
+            .map(fn => `<span class="fn-chip">${fn}</span>`)
+            .join('');
+
           card.innerHTML = `
             <div class="card-top">
               <div class="card-meta">
                 <div class="badge-group">
+                  ${emergencyBadge}
                   <span class="level-badge">${item.level}</span>
                   ${schoolBadge}
                 </div>
@@ -1353,6 +1657,7 @@
               </div>
               <div class="card-title">${item.title}</div>
               <div class="card-desc">${item.desc}</div>
+              <div class="functions-row" aria-label="Functions taught or practiced">${funcChips}</div>
             </div>
             <div class="card-footer">
               <span class="filename" title="${item.file}">${item.file}</span>
