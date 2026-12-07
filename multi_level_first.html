@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Introductory English Lessons | 3-Hour CEFR Modules</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#fdfbf7',
+              100: '#f8f4ec',
+              200: '#efe7d8',
+              300: '#e2d5be',
+            },
+            forest: {
+              700: '#1f4e3d',
+              800: '#173d2f',
+              900: '#0f2b21',
+            },
+            navy: {
+              800: '#1e293b',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle, smooth animated cream / warm white gradient background */
+    @keyframes creamShimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+      50% {
+        background-position: 100% 50%;
+      }
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    body {
+      background: linear-gradient(125deg, #fdfbf7 0%, #f3ece0 28%, #ffffff 55%, #f6efe2 80%, #fdfbf7 100%);
+      background-size: 300% 300%;
+      animation: creamShimmer 18s ease-in-out infinite;
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    /* Smooth card fade-in transition */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    /* Custom scrollbar for horizontal pill bar on small mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-forest-700 selection:text-white pb-28 sm:pb-24">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Logo + Title -->
+      <div class="flex items-center gap-3">
+        <img
+          src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg"
+          alt="James Wynne English Logo"
+          onerror="this.onerror=null;this.src='https://placehold.co/80x80/1f4e3d/fdfbf7?text=JW';"
+          class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-forest-700 shadow-sm flex-shrink-0"
+        />
+        <div>
+          <h1 class="font-display font-bold text-base sm:text-xl text-navy-900 leading-tight">
+            Introductory English Lessons
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-medium">
+            3-Hour CEFR Course Modules (180 Minutes Each)
+          </p>
+        </div>
+      </div>
+
+      <!-- CTA Button: BBC Learning English -->
+      <a
+        href="https://www.bbc.co.uk/learningenglish"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-forest-700 hover:bg-forest-800 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition-all"
+      >
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span>BBC Learning English</span>
+        <svg class="w-3.5 h-3.5 opacity-85" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- CEFR Level Switcher Pills -->
+    <div class="bg-white/75 border-t border-cream-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 hidden sm:inline">
+          Select CEFR Level:
+        </span>
+        <div id="levelTabs" class="flex items-center gap-2 w-full sm:w-auto justify-between sm:justify-start" role="tablist">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8 space-y-8">
+    <!-- Dynamic Lesson Container -->
+    <section id="lessonContainer" aria-live="polite" class="space-y-6">
+      <!-- Lesson content rendered by JavaScript -->
+    </section>
+
+    <!-- Feedback Form Card -->
+    <section id="feedbackSection" class="bg-white/90 backdrop-blur-sm border border-cream-200 rounded-2xl shadow-sm p-5 sm:p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-cream-200">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-cream-100 text-forest-800 border border-cream-300 mb-1.5">
+            Lesson Feedback &amp; Inquiries
+          </span>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-navy-900">
+            Feedback Form
+          </h2>
+          <p class="text-sm text-slate-600 mt-0.5">
+            Manda il tuo feedback e domande. Il tuo messaggio verrà mandato a <span class="font-semibold text-forest-800">jwenglish@outlook.it</span>.
+          </p>
+        </div>
+      </div>
+
+      <form id="feedbackForm" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Name -->
+          <div>
+            <label for="studentName" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+              Your Name *
+            </label>
+            <input
+              type="text"
+              id="studentName"
+              required
+              placeholder="e.g. Marco Rossi"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50/70 border border-cream-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition"
+            />
+          </div>
+
+          <!-- Level Studied -->
+          <div>
+            <label for="studiedLevel" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+              CEFR Level Studied *
+            </label>
+            <select
+              id="studiedLevel"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50/70 border border-cream-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition"
+            >
+              <option value="A1">A1 (Beginner)</option>
+              <option value="A2">A2 (Elementary)</option>
+              <option value="B1">B1 (Intermediate)</option>
+              <option value="B1+">B1+ (Upper-Intermediate Foundation)</option>
+              <option value="C1">C1 (Advanced)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Comments -->
+        <div>
+          <label for="feedbackComments" class="block text-xs font-semibold uppercase tracking-wide text-slate-700 mb-1.5">
+            Comments, Favorite Activity, or Questions *
+          </label>
+          <textarea
+            id="feedbackComments"
+            rows="3"
+            required
+            placeholder="Write your reflections, questions about grammar/vocabulary, or notes from today's 3-hour class..."
+            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50/70 border border-cream-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 focus:border-transparent transition"
+          ></textarea>
+        </div>
+
+        <!-- Submit & Toast Message -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-navy-900 hover:bg-forest-800 text-white font-semibold text-sm shadow-sm transition-all cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+            </svg>
+            <span>Send</span>
+          </button>
+
+          <div id="feedbackToast" class="hidden text-xs sm:text-sm font-medium text-forest-800 bg-cream-100 border border-forest-700/30 px-3.5 py-2 rounded-xl">
+            Opening your email client with your pre-filled feedback...
+          </div>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Always-Visible Small Fixed Footer -->
+  <footer
+    style="position: fixed; bottom: 0; left: 0; width: 100%; z-index: 1000;"
+    class="bg-cream-50/95 backdrop-blur-md border-t border-cream-300 shadow-[0_-2px_10px_rgba(0,0,0,0.04)] px-3 py-2"
+  >
+    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-x-4 gap-y-1.5 text-xs">
+      <!-- Mini Logo -->
+      <div class="flex items-center gap-2">
+        <img
+          src="https://jiwynne72-tech.github.io/class_read/generic%20logo.jpg"
+          alt="Logo"
+          onerror="this.onerror=null;this.src='https://placehold.co/40x40/1f4e3d/fdfbf7?text=JW';"
+          class="w-6 h-6 rounded-full object-cover border border-forest-700"
+        />
+        <span class="font-semibold text-navy-900 hidden md:inline">JW English</span>
+      </div>
+
+      <!-- 6 Required Social & Contact Links with Icons -->
+      <nav aria-label="Footer Contact Links" class="flex flex-wrap items-center justify-center gap-x-3.5 sm:gap-x-5 gap-y-1">
+        <!-- 1. web -->
+        <a
+          href="https://jiwynne72-tech.github.io/james/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-slate-700 hover:text-forest-700 font-medium transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-forest-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+          </svg>
+          <span>web</span>
+        </a>
+
+        <!-- 2. email -->
+        <a
+          href="mailto:jwenglish@outlook.it"
+          class="inline-flex items-center gap-1 text-slate-700 hover:text-forest-700 font-medium transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-forest-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+          </svg>
+          <span>email</span>
+        </a>
+
+        <!-- 3. whatsapp -->
+        <a
+          href="https://wa.me/393515316723"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-slate-700 hover:text-emerald-700 font-medium transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.474 1.331 4.988L2 22l5.184-1.359a9.934 9.934 0 004.847 1.242h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.904 9.904 0 0012.031 2zm5.818 14.274c-.246.693-1.43 1.326-1.979 1.409-.506.076-1.147.108-1.852-.116-.428-.136-.977-.317-1.681-.621-2.957-1.276-4.888-4.253-5.036-4.45-.148-.197-1.203-1.601-1.203-3.054 0-1.453.762-2.168 1.033-2.463.271-.296.591-.37.788-.37.197 0 .394.002.566.01.182.009.426-.069.666.508.246.591.837 2.044.911 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.047 1.13 1.007 2.083 1.32 2.379 1.468.296.148.468.123.64-.074.172-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.724.813 2.02.961.296.148.493.222.566.345.074.123.074.714-.172 1.407z" />
+          </svg>
+          <span>whatsapp</span>
+        </a>
+
+        <!-- 4. fb -->
+        <a
+          href="https://www.facebook.com/profile.php?id=100082984219547"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-slate-700 hover:text-blue-700 font-medium transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+          </svg>
+          <span>fb</span>
+        </a>
+
+        <!-- 5. YouTube -->
+        <a
+          href="https://www.youtube.com/@jameswynne72"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-slate-700 hover:text-red-700 font-medium transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+          </svg>
+          <span>YouTube</span>
+        </a>
+
+        <!-- 6. linkedin -->
+        <a
+          href="https://www.linkedin.com/in/james-wynne-2623886/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1 text-slate-700 hover:text-sky-700 font-medium transition-colors"
+        >
+          <svg class="w-3.5 h-3.5 text-sky-700" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+          </svg>
+          <span>linkedin</span>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Application Data & Interactive Logic -->
+  <script>
+    const LESSON_DATA = {
+      A1: {
+        code: "A1",
+        badge: "CEFR A1 | Beginner",
+        title: "First Steps in English: Introductions, Routines & Everyday Essentials",
+        duration: "3 Hours (180 Minutes)",
+        overview: "This 3-hour introductory lesson builds confidence from zero or near-zero. Students master basic greetings, personal profiles, numbers, telling the time, and simple daily routines using the verb 'to be' and Present Simple.",
+        objectives: [
+          "Introduce yourself, spell your name, and ask basic personal questions (origin, job, age).",
+          "Use the verb 'to be' (am, is, are) and subject pronouns accurately in affirmative and question forms.",
+          "Talk about everyday objects, numbers 1 to 100, and simple daily habits."
+        ],
+        reading: {
+          title: "A Day in the Life of Sofia",
+          estimatedTime: "15 Minutes",
+          passage: [
+            "Hello! My name is Sofia and I am twenty-six years old. I am from Madrid in Spain, but now I live in a small flat in Dublin, Ireland. I am a graphic designer in a busy office near the city centre.",
+            "Every weekday, I wake up at seven o'clock in the morning. First, I drink a big cup of coffee and eat toast with jam. I do not drive a car. I walk to work because my office is only fifteen minutes from my flat.",
+            "In the evening, I go to an English class on Tuesday and Thursday. My teacher is from London and my classmates are very friendly. On weekends, I cook dinner with my friends or walk in the park."
+          ],
+          trueFalse: [
+            {
+              statement: "1. Sofia is originally from Dublin, Ireland.",
+              answer: false,
+              explanation: "False. Sofia lives in Dublin now, but she is from Madrid in Spain."
+            },
+            {
+              statement: "2. She works as a graphic designer in an office.",
+              answer: true,
+              explanation: "True. The text says she is a graphic designer in a busy office near the city centre."
+            },
+            {
+              statement: "3. Sofia drives her car to work every morning.",
+              answer: false,
+              explanation: "False. She does not drive a car; she walks to work."
+            },
+            {
+              statement: "4. Her walk from her flat to the office takes fifteen minutes.",
+              answer: true,
+              explanation: "True. Her office is only fifteen minutes on foot from her flat."
+            },
+            {
+              statement: "5. She has English lessons two evenings a week.",
+              answer: true,
+              explanation: "True. She goes to an English class on Tuesday and Thursday evenings."
+            }
+          ]
+        },
+        blocks: [
+          {
+            hour: "Hour 1 (00:00 - 01:00)",
+            title: "Warm-Up, Greetings & Personal Identity",
+            focus: "Icebreakers, Alphabet, Numbers & Verb 'To Be'",
+            prompts: [
+              {
+                tag: "Pair Icebreaker (15 min)",
+                prompt: "Hello! My name is [Name]. I am from [City/Country]. I am a [Job/Student]. What is your name? Where are you from?",
+                instructions: "Students stand up or pair up in breakout rooms. Interview 3 classmates and write down their names and cities."
+              },
+              {
+                tag: "Speaking Prompt (15 min)",
+                prompt: "Spell your first name and last name slowly. What is your phone number or lucky number?",
+                instructions: "Focus on clear vowel pronunciation (A, E, I, O, U) and digits 0 to 9."
+              }
+            ],
+            guidedTask: "Pronoun & 'To Be' Builder: Write 4 true sentences about yourself and your partner using I am, He/She is, and We are."
+          },
+          {
+            hour: "Hour 2 (01:00 - 02:00)",
+            title: "Interactive Practice: Reading, Everyday World & Present Simple",
+            focus: "Reading Comprehension, Articles (a/an) & Daily Routines",
+            prompts: [
+              {
+                tag: "Desk & Bag Check (15 min)",
+                prompt: "What is in your bag or on your desk right now? Example: 'I have a notebook, an umbrella, and two pens.'",
+                instructions: "Practice singular vs. plural nouns and 'a' vs. 'an' before vowel sounds."
+              }
+            ],
+            guidedTask: "Daily Routine Timeline: Match 6 daily verbs (wake up, drink coffee, work/study, eat lunch, relax, sleep) with times of the day."
+          },
+          {
+            hour: "Hour 3 (02:00 - 03:00)",
+            title: "Communicative Tasks & Fun Classroom Games",
+            focus: "Real-Life Cafe Roleplay & Interactive Vocabulary Games",
+            activities: [
+              {
+                name: "Two Truths and One Lie (A1 Edition)",
+                timing: "25 Minutes",
+                rules: "Each student writes 3 very simple sentences about themselves (e.g., 'I am 28 years old. I have a dog. I am from Brazil.'). Two are true and one is false. The class asks 'Is number 2 true?' to guess the lie."
+              },
+              {
+                name: "Coffee Shop Survival Roleplay",
+                timing: "35 Minutes",
+                rules: "Student A is a barista; Student B is a customer. Order 1 drink and 1 snack, ask for the price ('How much is it?'), and say thank you. Switch roles after 10 minutes."
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            q: "1. Hello! Maria and Luca _____ from Italy.",
+            options: ["am", "is", "are"],
+            answer: 2,
+            explanation: "'Maria and Luca' is plural (they), so we use 'are'."
+          },
+          {
+            q: "2. Excuse me, is this _____ umbrella?",
+            options: ["a", "an", "two"],
+            answer: 1,
+            explanation: "'Umbrella' begins with a vowel sound (/ʌ/), so we use 'an'."
+          },
+          {
+            q: "3. What time _____ you wake up on Monday?",
+            options: ["do", "does", "are"],
+            answer: 0,
+            explanation: "With 'you' in Present Simple questions, we use the auxiliary 'do'."
+          },
+          {
+            q: "4. My brother _____ in a bank in London.",
+            options: ["work", "works", "working"],
+            answer: 1,
+            explanation: "Third-person singular (he/she/it) takes an '-s' in Present Simple affirmative."
+          },
+          {
+            q: "5. Choose the correct negative sentence:",
+            options: ["She no likes coffee.", "She doesn't like coffee.", "She don't likes coffee."],
+            answer: 1,
+            explanation: "With 'she', Present Simple negative uses 'doesn't + base verb (like)'."
+          },
+          {
+            q: "6. '_____ are you from?' 'I am from Valencia.'",
+            options: ["Who", "Where", "When"],
+            answer: 1,
+            explanation: "'Where' asks about places, cities, and countries."
+          }
+        ],
+        gapFill: [
+          {
+            sentenceBefore: "1. My parents",
+            sentenceAfter: "teachers at a primary school. (to be)",
+            answer: "are",
+            hint: "Plural subject (they)"
+          },
+          {
+            sentenceBefore: "2. Carlos",
+            sentenceAfter: "breakfast at 7:30 every morning. (eat)",
+            answer: "eats",
+            hint: "He/she/it + -s"
+          },
+          {
+            sentenceBefore: "3. There are",
+            sentenceAfter: "apples on the kitchen table. (number: 3)",
+            answer: "three",
+            hint: "Spell the number 3"
+          },
+          {
+            sentenceBefore: "4. Excuse me,",
+            sentenceAfter: "you speak English? (auxiliary)",
+            answer: "do",
+            hint: "Present Simple question with 'you'"
+          }
+        ]
+      },
+
+      A2: {
+        code: "A2",
+        badge: "CEFR A2 | Elementary",
+        title: "Connecting Experiences: Past Stories, Plans & City Life",
+        duration: "3 Hours (180 Minutes)",
+        overview: "Designed for elementary learners ready to move beyond the present tense. This 3-hour session connects past weekend stories (Past Simple), future intentions ('going to'), and comparative descriptions of places and lifestyles.",
+        objectives: [
+          "Describe past events and weekend activities using regular and common irregular Past Simple verbs.",
+          "Compare cities, transport, and food using comparative adjectives (-er than / more ... than).",
+          "Express future plans and ask for directions or recommendations politely."
+        ],
+        reading: {
+          title: "A Weekend Trip to Edinburgh",
+          estimatedTime: "15 Minutes",
+          passage: [
+            "Last Saturday, Daniel and his sister Claire took an early train from Manchester to Edinburgh for a short weekend break. The journey took about three hours, and the views of the green hills were much prettier than the motorway.",
+            "When they arrived, it was cold and windy, so they bought warm scarves near the station. In the afternoon, they walked up to Edinburgh Castle and took dozens of photos of the old stone streets. For dinner, they tried traditional Scottish soup and fresh fish at a small pub.",
+            "On Sunday morning, they visited the National Museum, which was free and very interesting. They caught the 6:00 PM train home. Both of them were tired, but they decided they are going to visit Scotland again next summer."
+          ],
+          trueFalse: [
+            {
+              statement: "1. Daniel and Claire travelled to Edinburgh by car.",
+              answer: false,
+              explanation: "False. They took an early train from Manchester to Edinburgh."
+            },
+            {
+              statement: "2. The weather in Edinburgh was warm and sunny when they arrived.",
+              answer: false,
+              explanation: "False. It was cold and windy, so they bought warm scarves."
+            },
+            {
+              statement: "3. They visited Edinburgh Castle on Saturday afternoon.",
+              answer: true,
+              explanation: "True. In the afternoon, they walked up to Edinburgh Castle and took photos."
+            },
+            {
+              statement: "4. They had to pay an expensive ticket price to enter the National Museum.",
+              answer: false,
+              explanation: "False. The passage states that the National Museum was free."
+            },
+            {
+              statement: "5. They plan to return to Scotland next summer.",
+              answer: true,
+              explanation: "True. They decided they are going to visit Scotland again next summer."
+            }
+          ]
+        },
+        blocks: [
+          {
+            hour: "Hour 1 (00:00 - 01:00)",
+            title: "Warm-Up & Past Simple Storytelling",
+            focus: "Weekend Recap, Irregular Verbs & Follow-Up Questions",
+            prompts: [
+              {
+                tag: "Past Simple Partner Interview (20 min)",
+                prompt: "What did you do last weekend? Did you cook, watch a film, meet friends, or travel somewhere new?",
+                instructions: "Partners must ask at least 3 follow-up questions using 'Where did you...?', 'Who did you go with?', and 'Did you like it?'"
+              },
+              {
+                tag: "Memory Prompt (15 min)",
+                prompt: "Talk about a memorable trip or holiday from your childhood. What was the weather like and what food did you eat?",
+                instructions: "Focus on switching smoothly between 'was/were' and action verbs like 'went, saw, ate, visited'."
+              }
+            ],
+            guidedTask: "Irregular Verb Sprint: Convert 10 base verbs (go, buy, eat, see, take, make, meet, come, drink, have) into Past Simple and build a 4-sentence mini-story."
+          },
+          {
+            hour: "Hour 2 (01:00 - 02:00)",
+            title: "Interactive Practice: Reading, Comparisons & Future Plans",
+            focus: "Reading Comprehension, Comparatives & 'Going To' Intentions",
+            prompts: [
+              {
+                tag: "City vs. Countryside Debate (20 min)",
+                prompt: "Is life in a big city better than life in a small town? Compare transport, noise, cost, and entertainment.",
+                instructions: "Use structures like 'cheaper than', 'more crowded than', and 'the best thing about...'."
+              }
+            ],
+            guidedTask: "Next Month Bucket List: Write 3 things you are 'going to' do next month and 1 thing you are 'not going to' do."
+          },
+          {
+            hour: "Hour 3 (02:00 - 03:00)",
+            title: "Communicative Tasks & Fun Classroom Games",
+            focus: "Alibi Mystery Game & Travel Agency Pitch",
+            activities: [
+              {
+                name: "The Alibi Detective Game",
+                timing: "35 Minutes",
+                rules: "Two students are 'suspects' who claim they were together yesterday evening from 7 PM to 10 PM. They leave for 3 minutes to invent an identical story. The rest of the class acts as detectives, interviewing them separately to find contradictions!"
+              },
+              {
+                name: "Design a Weekend City Break",
+                timing: "25 Minutes",
+                rules: "In pairs, create a 2-day itinerary for a visitor coming to your hometown. Include morning, afternoon, and evening activities and present your plan to the group."
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            q: "1. Yesterday evening, we _____ dinner at a new Japanese restaurant.",
+            options: ["eat", "eated", "ate"],
+            answer: 2,
+            explanation: "'Eat' is an irregular verb; its Past Simple form is 'ate'."
+          },
+          {
+            q: "2. Travelling by train is usually _____ than driving in rush hour.",
+            options: ["more fast", "faster", "fastest"],
+            answer: 1,
+            explanation: "One-syllable adjectives like 'fast' take '-er' in comparative form."
+          },
+          {
+            q: "3. Look at those dark clouds! It _____ rain soon.",
+            options: ["is going to", "going to", "will be"],
+            answer: 0,
+            explanation: "We use 'be + going to' for predictions based on visible present evidence."
+          },
+          {
+            q: "4. How _____ tickets did you buy for the concert?",
+            options: ["much", "many", "any"],
+            answer: 1,
+            explanation: "'Tickets' is a plural countable noun, so we ask 'How many'."
+          },
+          {
+            q: "5. Where _____ you go on holiday last August?",
+            options: ["did", "were", "do"],
+            answer: 0,
+            explanation: "Past Simple questions with action verbs ('go') require 'did + subject + base verb'."
+          },
+          {
+            q: "6. That was the _____ film I have seen all year!",
+            options: ["more funny", "funnier", "funniest"],
+            answer: 2,
+            explanation: "After 'the', we use the superlative form ('funniest')."
+          }
+        ],
+        gapFill: [
+          {
+            sentenceBefore: "1. Last night I",
+            sentenceAfter: "a great documentary about wildlife. (watch)",
+            answer: "watched",
+            hint: "Regular Past Simple (-ed)"
+          },
+          {
+            sentenceBefore: "2. This hotel is much",
+            sentenceAfter: "comfortable than the hostel. (comparative)",
+            answer: "more",
+            hint: "Long adjective comparative word"
+          },
+          {
+            sentenceBefore: "3. They didn't",
+            sentenceAfter: "the bus because they left early. (miss)",
+            answer: "miss",
+            hint: "Base form after 'didn't'"
+          },
+          {
+            sentenceBefore: "4. We are",
+            sentenceAfter: "to visit my grandparents this Sunday. (future plan)",
+            answer: "going",
+            hint: "be + _____ + to"
+          }
+        ]
+      },
+
+      B1: {
+        code: "B1",
+        badge: "CEFR B1 | Intermediate",
+        title: "Fluency Bridge: Experiences, Advice & Hypothetical Scenarios",
+        duration: "3 Hours (180 Minutes)",
+        overview: "At B1, learners transition from survival communication to independent expression. This 3-hour lesson contrasts Present Perfect with Past Simple, introduces modal verbs for advice/obligation, and explores First & Second Conditionals.",
+        objectives: [
+          "Distinguish between unfinished life experiences (Present Perfect) and finished past events (Past Simple).",
+          "Give structured advice and express obligation using should, must, and have to.",
+          "Discuss real possibilities and imaginary situations using First and Second Conditionals."
+        ],
+        reading: {
+          title: "The Rise of the Four-Day Workweek",
+          estimatedTime: "15 Minutes",
+          passage: [
+            "Over the past few years, dozens of companies in Europe and North America have tested a four-day workweek without reducing employee salaries. The idea is simple: if staff have an extra day off to rest and manage personal tasks, they will feel less stressed and work more productively during their four office days.",
+            "In 2022, over sixty British firms took part in a six-month trial. By the end of the experiment, more than ninety percent of those companies decided to keep the shorter schedule. Managers reported fewer sick days, and employees said they finally had time to exercise, study new skills, or spend quality hours with family.",
+            "However, experts warn that a four-day model does not suit every industry. Hospitals, emergency services, and small retail shops still have to cover seven days a week. If a company wants the transition to succeed, it must reorganize meetings and eliminate unnecessary administrative tasks first."
+          ],
+          trueFalse: [
+            {
+              statement: "1. Employees in the four-day workweek trials received 20% less salary.",
+              answer: false,
+              explanation: "False. Companies tested the four-day workweek without reducing employee salaries."
+            },
+            {
+              statement: "2. More than 90% of the British companies in the 2022 trial kept the four-day schedule.",
+              answer: true,
+              explanation: "True. Over ninety percent decided to continue with the shorter schedule."
+            },
+            {
+              statement: "3. Workers experienced higher stress levels because they had to rush their tasks.",
+              answer: false,
+              explanation: "False. Staff felt less stressed, took fewer sick days, and had better work-life balance."
+            },
+            {
+              statement: "4. According to experts, the four-day model works easily for hospitals and emergency services.",
+              answer: false,
+              explanation: "False. Experts warn that hospitals and emergency services still have to operate seven days a week."
+            },
+            {
+              statement: "5. Cutting unnecessary meetings helps companies make a four-day schedule successful.",
+              answer: true,
+              explanation: "True. Companies must reorganize meetings and eliminate unnecessary tasks for the transition to succeed."
+            }
+          ]
+        },
+        blocks: [
+          {
+            hour: "Hour 1 (00:00 - 01:00)",
+            title: "Warm-Up & Life Experiences (Present Perfect vs. Past Simple)",
+            focus: "'Have You Ever...?' Mixer & Storytelling Depth",
+            prompts: [
+              {
+                tag: "Find Someone Who... (20 min)",
+                prompt: "Have you ever tried an extreme sport, lived abroad, met someone famous, or cooked a dish from another culture?",
+                instructions: "Start with 'Have you ever + past participle?' When a partner says 'Yes, I have', immediately switch to Past Simple: 'When did you do it? How did you feel?'"
+              },
+              {
+                tag: "Work & Study Reflection (15 min)",
+                prompt: "How long have you studied English, and what is the most useful skill you have learned in the past year?",
+                instructions: "Practice 'for' (duration) and 'since' (starting point)."
+              }
+            ],
+            guidedTask: "Timeline Contrast Drill: Write 3 pairs of sentences showing a general experience ('I have visited Paris') followed by a specific detail ('I went there in 2023')."
+          },
+          {
+            hour: "Hour 2 (01:00 - 02:00)",
+            title: "Interactive Practice: Reading, Conditionals & Problem Solving",
+            focus: "Reading Comprehension, First & Second Conditionals + Modal Advice",
+            prompts: [
+              {
+                tag: "Dilemma Clinic (20 min)",
+                prompt: "If you could change one rule at your workplace or school, what would you change and why?",
+                instructions: "Focus on Second Conditional structure: 'If + Past Simple, ... would + base verb'."
+              }
+            ],
+            guidedTask: "Agony Aunt Advice Column: Read 3 short everyday dilemmas (e.g., noisy neighbor, career change, digital detox) and write 2 pieces of advice using 'If I were you, I would...' and 'You should...'."
+          },
+          {
+            hour: "Hour 3 (02:00 - 03:00)",
+            title: "Communicative Tasks & Fun Classroom Games",
+            focus: "Desert Island Survival & Pitch Tank",
+            activities: [
+              {
+                name: "Desert Island Negotiation",
+                timing: "30 Minutes",
+                rules: "Your group is stranded on an island and can only rescue 4 items from a list of 12 (e.g., magnifying glass, waterproof matches, solar radio, rope, first-aid kit, fishing net). Negotiate, disagree politely, and reach a unanimous group decision."
+              },
+              {
+                name: "60-Second Invention Pitch",
+                timing: "30 Minutes",
+                rules: "In pairs, invent a gadget that solves an annoying everyday problem. Explain what happens 'if you use it' and why people 'should buy it'. The class votes on the most practical invention."
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            q: "1. I _____ in this city since 2021, and I really enjoy it.",
+            options: ["lived", "have lived", "am living"],
+            answer: 1,
+            explanation: "An action that started in the past and continues into the present uses Present Perfect with 'since'."
+          },
+          {
+            q: "2. If I _____ more free time, I would learn to play the piano.",
+            options: ["have", "had", "will have"],
+            answer: 1,
+            explanation: "Second Conditional uses Past Simple ('had') in the 'if' clause to describe an unreal or unlikely present situation."
+          },
+          {
+            q: "3. You _____ wear a seatbelt in the car; it is the law.",
+            options: ["might", "have to", "could"],
+            answer: 1,
+            explanation: "'Have to' expresses external rules and legal obligations."
+          },
+          {
+            q: "4. By the time we arrived at the cinema, the film _____ already started.",
+            options: ["has", "had", "was"],
+            answer: 1,
+            explanation: "Past Perfect ('had started') shows an action completed before another past action."
+          },
+          {
+            q: "5. If it rains tomorrow afternoon, we _____ the picnic indoors.",
+            options: ["will have", "would have", "had"],
+            answer: 0,
+            explanation: "First Conditional ('If + Present Simple, will + verb') describes a real future possibility."
+          },
+          {
+            q: "6. She has worked at the hospital _____ eight years.",
+            options: ["since", "for", "during"],
+            answer: 1,
+            explanation: "We use 'for' with a duration of time ('eight years')."
+          }
+        ],
+        gapFill: [
+          {
+            sentenceBefore: "1. Have you",
+            sentenceAfter: "eaten sushi before? (at any time in your life)",
+            answer: "ever",
+            hint: "4-letter adverb used in Present Perfect questions"
+          },
+          {
+            sentenceBefore: "2. If I",
+            sentenceAfter: "you, I would accept that job offer immediately. (be)",
+            answer: "were",
+            hint: "Subjunctive 'be' in Second Conditional advice"
+          },
+          {
+            sentenceBefore: "3. We have known each other",
+            sentenceAfter: "university. (starting point)",
+            answer: "since",
+            hint: "Used before a specific point in time"
+          },
+          {
+            sentenceBefore: "4. You",
+            sentenceAfter: "drink so much coffee late at night if you want to sleep well. (advice)",
+            answer: "shouldn't",
+            hint: "Negative modal for advice (contraction)"
+          }
+        ]
+      },
+
+      "B1+": {
+        code: "B1+",
+        badge: "CEFR B1+ | Strong Intermediate",
+        title: "Sharpening Nuance: Narrative Tenses, Passive Voice & Persuasion",
+        duration: "3 Hours (180 Minutes)",
+        overview: "B1+ bridges the gap between comfortable conversation and upper-intermediate precision. This 3-hour module upgrades storytelling with combined narrative tenses, introduces passive structures for formal contexts, and develops structured argumentation.",
+        objectives: [
+          "Combine Past Simple, Past Continuous, and Past Perfect to tell engaging, well-paced anecdotes.",
+          "Use passive voice across tenses to describe processes, news events, and innovations.",
+          "Express nuanced opinions, concessions, and counterarguments using cohesive linkers (although, despite, whereas)."
+        ],
+        reading: {
+          title: "Urban Vertical Farming: Growing Food in Skyscrapers",
+          estimatedTime: "15 Minutes",
+          passage: [
+            "As global urban populations continue to expand, traditional agriculture faces mounting pressure from limited land and unpredictable weather. In response, vertical farms are being constructed inside converted warehouses and high-rise buildings across cities like Singapore, London, and Chicago.",
+            "Inside these controlled environments, crops such as lettuce, herbs, and strawberries are grown in stacked layers under energy-efficient LED lights. Instead of soil, nutrient-rich water mist is delivered directly to the roots, which reduces water consumption by up to ninety percent compared to conventional fields. Furthermore, because pesticides are completely unnecessary indoors, produce can be harvested year-round just miles from consumers.",
+            "Despite these impressive environmental advantages, vertical farming still struggles with high electricity costs. While leafy greens thrive under artificial lighting, staple calorie crops like wheat and rice remain too expensive to cultivate indoors. Nevertheless, engineers believe that as renewable energy becomes cheaper, vertical agriculture will play a vital role in feeding future cities."
+          ],
+          trueFalse: [
+            {
+              statement: "1. Vertical farms are typically built in rural areas far outside major cities.",
+              answer: false,
+              explanation: "False. They are constructed inside warehouses and high-rise buildings within major cities."
+            },
+            {
+              statement: "2. Vertical farming uses up to 90% less water than traditional outdoor agriculture.",
+              answer: true,
+              explanation: "True. Nutrient-rich water mist delivered directly to roots reduces water use by up to 90%."
+            },
+            {
+              statement: "3. Heavy chemical pesticides are required to protect indoor vertical crops from insects.",
+              answer: false,
+              explanation: "False. The passage notes that pesticides are completely unnecessary indoors."
+            },
+            {
+              statement: "4. Wheat and rice are currently the most profitable crops grown in vertical farms.",
+              answer: false,
+              explanation: "False. Staple crops like wheat and rice remain too expensive to cultivate indoors."
+            },
+            {
+              statement: "5. Lower renewable energy prices could help vertical farms expand in the future.",
+              answer: true,
+              explanation: "True. Engineers believe cheaper renewable energy will make vertical farming vital for future cities."
+            }
+          ]
+        },
+        blocks: [
+          {
+            hour: "Hour 1 (00:00 - 01:00)",
+            title: "Warm-Up & Multi-Layered Storytelling",
+            focus: "Narrative Tenses & Cohesive Discourse Markers",
+            prompts: [
+              {
+                tag: "Coincidence & Turning Point Prompt (20 min)",
+                prompt: "Tell a story about an unexpected coincidence, a travel delay, or a moment when a small decision changed your plans.",
+                instructions: "Set the scene with Past Continuous ('It was raining heavily...'), introduce the main event with Past Simple, and add background with Past Perfect ('I had forgotten my charger...')."
+              },
+              {
+                tag: "Modern Habits Debate (15 min)",
+                prompt: "Despite having more communication tools than ever, are people becoming better or worse at real-life conversation?",
+                instructions: "Require every speaker to include at least one contrast linker: 'although', 'however', 'whereas', or 'on the other hand'."
+              }
+            ],
+            guidedTask: "Story Upgrade Workshop: Rewrite a flat 4-sentence paragraph by adding descriptive adverbs, relative clauses ('which', 'who', 'where'), and Past Perfect background."
+          },
+          {
+            hour: "Hour 2 (01:00 - 02:00)",
+            title: "Interactive Practice: Reading, Passive Voice & Reported Speech",
+            focus: "Reading Comprehension, Passive Transformations & Indirect Questions",
+            prompts: [
+              {
+                tag: "Behind the Scenes Analysis (20 min)",
+                prompt: "Choose a famous product, movie, or landmark. Explain how it was created, developed, and recognized globally without naming it until the end.",
+                instructions: "Use passive forms ('It was founded in...', 'Millions of units are sold every year...')."
+              }
+            ],
+            guidedTask: "Polite & Indirect Transformation: Convert 5 direct questions ('Where is the station?', 'Why did the meeting change?') into polite indirect questions ('Could you tell me where...?', 'Do you know why...?')."
+          },
+          {
+            hour: "Hour 3 (02:00 - 03:00)",
+            title: "Communicative Tasks & Fun Classroom Games",
+            focus: "Crisis Management Simulation & Lateral Thinking Mysteries",
+            activities: [
+              {
+                name: "PR Crisis Management Roleplay",
+                timing: "35 Minutes",
+                rules: "Teams represent an eco-friendly airline whose flagship flight was delayed 12 hours due to a software glitch. Prepare a 2-minute press statement using passive voice and diplomatic hedging, then answer tough questions from 'journalists'."
+              },
+              {
+                name: "Lateral Thinking Logic Puzzles",
+                timing: "25 Minutes",
+                rules: "The teacher presents 3 mysterious scenarios (e.g., 'A man pushes his car to a hotel and immediately knows he is bankrupt. Why?'). Students ask Yes/No deduction questions using Past Simple and Modal deduction ('Could he have been playing Monopoly?')."
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            q: "1. While I _____ through the airport, I realized I had left my passport at security.",
+            options: ["walked", "was walking", "had walked"],
+            answer: 1,
+            explanation: "Past Continuous ('was walking') describes an ongoing background action interrupted by a single past event."
+          },
+          {
+            q: "2. _____ the heavy rain, the outdoor festival went ahead as scheduled.",
+            options: ["Although", "Despite", "However"],
+            answer: 1,
+            explanation: "'Despite' is followed by a noun phrase ('the heavy rain'), whereas 'although' requires a full clause."
+          },
+          {
+            q: "3. Several new renewable energy plants _____ across the region next year.",
+            options: ["will build", "will be built", "are building"],
+            answer: 1,
+            explanation: "Future Passive ('will be built') is used because the plants receive the action."
+          },
+          {
+            q: "4. Could you let me know what time _____?",
+            options: ["does the workshop start", "the workshop starts", "starts the workshop"],
+            answer: 1,
+            explanation: "Indirect questions use affirmative word order (subject + verb) without auxiliary 'does'."
+          },
+          {
+            q: "5. That's the architect _____ designed the new sustainable library.",
+            options: ["which", "who", "whose"],
+            answer: 1,
+            explanation: "'Who' is the relative pronoun used for people."
+          },
+          {
+            q: "6. He looks exhausted; he _____ been working on that presentation all night.",
+            options: ["must have", "can't have", "shouldn't have"],
+            answer: 0,
+            explanation: "'Must have + past participle' expresses a strong logical deduction about the past."
+          }
+        ],
+        gapFill: [
+          {
+            sentenceBefore: "1. When we got to the station, the train had already",
+            sentenceAfter: ". (leave - past participle)",
+            answer: "left",
+            hint: "Irregular past participle of 'leave'"
+          },
+          {
+            sentenceBefore: "2. The bridge was",
+            sentenceAfter: "in 1894 and is still used today. (build - passive)",
+            answer: "built",
+            hint: "Past participle of 'build'"
+          },
+          {
+            sentenceBefore: "3.",
+            sentenceAfter: "she was tired, she stayed to help us finish the project. (contrast linker)",
+            answer: "Although",
+            hint: "Used before subject + verb (capitalized)"
+          },
+          {
+            sentenceBefore: "4. She asked me if I",
+            sentenceAfter: "help her translate the contract. (reported speech: can -> ?)",
+            answer: "could",
+            hint: "Past modal equivalent of 'can'"
+          }
+        ]
+      },
+
+      C1: {
+        code: "C1",
+        badge: "CEFR C1 | Advanced",
+        title: "Rhetorical Precision: Idiomatic Fluency, Inversion & Critical Debate",
+        duration: "3 Hours (180 Minutes)",
+        overview: "C1 focuses on sophistication, register flexibility, and persuasive clarity. Over 3 hours, learners refine advanced syntax (negative inversion, cleft sentences, mixed conditionals), unpack idiomatic collocations, and engage in high-level analytical debate.",
+        objectives: [
+          "Deploy stylistic inversion and cleft sentences to add rhetorical emphasis in speech and writing.",
+          "Evaluate complex social, technological, and ethical dilemmas using nuanced hedging and idiomatic collocations.",
+          "Adapt register effortlessly between diplomatic professional discourse and crisp, natural conversational English."
+        ],
+        reading: {
+          title: "The Paradox of Choice in the Algorithmic Age",
+          estimatedTime: "15 Minutes",
+          passage: [
+            "Conventional economic wisdom long held that expanding consumer choice inevitably maximizes individual freedom and well-being. Yet psychologist Barry Schwartz famously argued that beyond a certain threshold, an abundance of options induces decision paralysis, heightened anxiety, and chronic post-decision regret. Never before has this paradox been more acute than in today's algorithmically curated digital landscape.",
+            "Modern streaming platforms, news aggregators, and career portals present users with seemingly infinite possibilities while simultaneously steering attention through opaque recommendation engines. Had these systems been designed purely to broaden intellectual horizons, users might encounter genuinely diverse perspectives. Instead, engagement-driven algorithms tend to reinforce existing preferences, creating the illusion of autonomy within an increasingly narrow echo chamber.",
+            "Overcoming this cognitive fatigue requires deliberate curation rather than passive consumption. What distinguishes discerning digital citizens is not their access to limitless information, but their willingness to impose self-directed boundaries on when, how, and why they engage with it."
+          ],
+          trueFalse: [
+            {
+              statement: "1. Barry Schwartz argued that having more options always increases happiness and satisfaction.",
+              answer: false,
+              explanation: "False. He argued that excessive choice causes decision paralysis, anxiety, and post-decision regret."
+            },
+            {
+              statement: "2. The author suggests that modern algorithms both offer vast choice and subtly direct user behavior.",
+              answer: true,
+              explanation: "True. Platforms present vast possibilities while steering attention via opaque recommendation engines."
+            },
+            {
+              statement: "3. Engagement-driven algorithms are primarily built to expose users to opposing viewpoints.",
+              answer: false,
+              explanation: "False. They tend to reinforce existing preferences and create narrow echo chambers."
+            },
+            {
+              statement: "4. The passage implies that users feel autonomous even when their choices are subtly narrowed.",
+              answer: true,
+              explanation: "True. The text refers to 'the illusion of autonomy within an increasingly narrow echo chamber'."
+            },
+            {
+              statement: "5. Setting intentional personal limits is presented as an effective antidote to digital overload.",
+              answer: true,
+              explanation: "True. Discerning citizens impose self-directed boundaries rather than consuming passively."
+            }
+          ]
+        },
+        blocks: [
+          {
+            hour: "Hour 1 (00:00 - 01:00)",
+            title: "Warm-Up & Rhetorical Framing",
+            focus: "Abstract Prompts, Hedging & Idiomatic Precision",
+            prompts: [
+              {
+                tag: "Socratic Opening Prompt (20 min)",
+                prompt: "To what extent does language shape the limits of human thought, and what gets lost when a society relies on a single global lingua franca?",
+                instructions: "Encourage precise stance markers: 'It could be argued that...', 'What strikes me most is...', 'That is not to say that...'."
+              },
+              {
+                tag: "Paradox & Perspective (15 min)",
+                prompt: "Discuss an aspect of modern productivity culture that is counterproductive. Use at least two idiomatic expressions naturally.",
+                instructions: "Target collocations: 'diminishing returns', 'a double-edged sword', 'move the goalposts', 'miss the forest for the trees'."
+              }
+            ],
+            guidedTask: "Syntactic Elevation Drill: Transform 4 standard sentences into emphatic C1 structures using cleft clauses ('What really matters is...') and negative inversion ('Not only did they..., but they also...')."
+          },
+          {
+            hour: "Hour 2 (01:00 - 02:00)",
+            title: "Interactive Practice: Reading, Mixed Conditionals & Register Shift",
+            focus: "Reading Comprehension, Past-to-Present Hypotheticals & Diplomatic Tone",
+            prompts: [
+              {
+                tag: "Counterfactual History & Career (20 min)",
+                prompt: "If a major historical invention (such as the printing press or the smartphone) had arrived 50 years later, how would our daily lives be different today?",
+                instructions: "Combine Past Perfect in the condition with 'would + base verb' in the present result."
+              }
+            ],
+            guidedTask: "Diplomatic De-escalation: Rewrite 4 blunt workplace emails (e.g., 'Your report is late and full of errors') into tactful C1 executive communication using modal hedging and passive framing."
+          },
+          {
+            hour: "Hour 3 (02:00 - 03:00)",
+            title: "Communicative Tasks & Fun Classroom Games",
+            focus: "Oxford-Style Ethical Debate & Devil's Advocate",
+            activities: [
+              {
+                name: "Oxford-Style Structured Debate",
+                timing: "35 Minutes",
+                rules: "Motion: 'Artificial intelligence in creative industries enhances human originality rather than eroding it.' Teams prepare 2-minute opening arguments, a 90-second rebuttal targeting logical fallacies, and a closing synthesis."
+              },
+              {
+                name: "The Devil's Advocate Gauntlet",
+                timing: "25 Minutes",
+                rules: "Each speaker draws an unconventional proposition (e.g., 'Boredom should be taught as a core university subject'). They must defend it convincingly for 90 seconds. When the teacher claps, they must immediately pivot ('Having said that...') and argue the exact opposite!"
+              }
+            ]
+          }
+        ],
+        quiz: [
+          {
+            q: "1. Not only _____ the deadline, but the team also delivered well under budget.",
+            options: ["they met", "did they meet", "they did meet"],
+            answer: 1,
+            explanation: "Negative adverbials like 'Not only' at the start of a clause require subject-auxiliary inversion ('did they meet')."
+          },
+          {
+            q: "2. If she _____ that scholarship five years ago, she wouldn't be leading the research lab in Zurich today.",
+            options: ["hadn't accepted", "didn't accept", "wouldn't accept"],
+            answer: 0,
+            explanation: "A Mixed Conditional linking an unreal past condition ('hadn't accepted') to a present consequence ('wouldn't be leading')."
+          },
+          {
+            q: "3. The committee recommended that the new data privacy policy _____ implemented immediately.",
+            options: ["is", "be", "was"],
+            answer: 1,
+            explanation: "Verbs of recommendation/demand trigger the mandative subjunctive ('be') in formal English."
+          },
+          {
+            q: "4. Remote work has proved to be _____, offering autonomy while blurring personal boundaries.",
+            options: ["a double-edged sword", "a piece of cake", "under the weather"],
+            answer: 0,
+            explanation: "'A double-edged sword' refers to something that has both significant advantages and disadvantages."
+          },
+          {
+            q: "5. Seldom _____ such a compelling synthesis of empirical data and ethical reasoning.",
+            options: ["we have witnessed", "have we witnessed", "we witnessed"],
+            answer: 1,
+            explanation: "Restrictive frequency adverbs ('Seldom', 'Rarely') in initial position trigger inversion ('have we witnessed')."
+          },
+          {
+            q: "6. _____ struck the audience most was the speaker's candor regarding early failures.",
+            options: ["That", "What", "Which"],
+            answer: 1,
+            explanation: "A Wh-cleft sentence ('What struck the audience most was...') foregrounds key information."
+          }
+        ],
+        gapFill: [
+          {
+            sentenceBefore: "1. No sooner",
+            sentenceAfter: "the conference begun than the fire alarm went off. (inversion auxiliary)",
+            answer: "had",
+            hint: "Past Perfect auxiliary in inverted structure"
+          },
+          {
+            sentenceBefore: "2.",
+            sentenceAfter: "I known about the traffic disruption, I would have taken the metro. (inverted conditional)",
+            answer: "Had",
+            hint: "Formal omission of 'If' (capitalized)"
+          },
+          {
+            sentenceBefore: "3. By focusing on minor formatting details, the team risked missing the",
+            sentenceAfter: "for the trees. (idiom)",
+            answer: "forest",
+            hint: "Common idiom meaning losing sight of the big picture"
+          },
+          {
+            sentenceBefore: "4. It is imperative that every applicant",
+            sentenceAfter: "notified prior to Friday. (subjunctive)",
+            answer: "be",
+            hint: "Base subjunctive form of 'to be'"
+          }
+        ]
+      }
+    };
+
+    let activeLevel = "A1";
+    const userQuizAnswers = {}; // Multiple-choice answers per level
+    const userReadingAnswers = {}; // True/False reading answers per level
+    const userGapAnswers = {}; // Gap-fill inputs & checked status per level
+
+    // Render top CEFR navigation tabs
+    function renderTabs() {
+      const tabContainer = document.getElementById("levelTabs");
+      const levels = ["A1", "A2", "B1", "B1+", "C1"];
+
+      tabContainer.innerHTML = levels
+        .map((lvl) => {
+          const isActive = lvl === activeLevel;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              onclick="selectLevel('${lvl}')"
+              class="px-4 py-1.5 sm:px-5 sm:py-2 rounded-full text-xs sm:text-sm font-bold tracking-wide transition-all cursor-pointer flex-shrink-0 ${
+                isActive
+                  ? "bg-forest-700 text-white shadow-sm ring-2 ring-forest-700/20"
+                  : "bg-cream-100/80 text-slate-700 hover:bg-cream-200 border border-cream-300/70"
+              }"
+            >
+              ${lvl}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    // Switch active level and sync feedback form dropdown
+    function selectLevel(lvl) {
+      activeLevel = lvl;
+      const studiedDropdown = document.getElementById("studiedLevel");
+      if (studiedDropdown) {
+        studiedDropdown.value = lvl;
+      }
+      renderTabs();
+      renderLesson();
+    }
+
+    // Handle Reading True/False Selection
+    function handleReadingTFSelect(level, qIndex, boolVal) {
+      if (!userReadingAnswers[level]) {
+        userReadingAnswers[level] = {};
+      }
+      userReadingAnswers[level][qIndex] = boolVal;
+      renderReadingSection(level);
+    }
+
+    // Reset Reading True/False
+    function resetReadingTF(level) {
+      userReadingAnswers[level] = {};
+      renderReadingSection(level);
+    }
+
+    // Render Reading Passage + True/False Comprehension Questions
+    function renderReadingSection(level) {
+      const wrapper = document.getElementById("readingPassageWrapper");
+      if (!wrapper) return;
+
+      const lesson = LESSON_DATA[level];
+      const reading = lesson.reading;
+      const answers = userReadingAnswers[level] || {};
+      const answeredCount = Object.keys(answers).length;
+      let score = 0;
+
+      reading.trueFalse.forEach((item, idx) => {
+        if (answers[idx] === item.answer) score++;
+      });
+
+      wrapper.innerHTML = `
+        <div class="bg-white/95 border border-cream-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-200">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-forest-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                </svg>
+                Reading Passage &amp; Comprehension
+              </span>
+              <h3 class="font-display font-bold text-xl sm:text-2xl text-navy-900 mt-0.5">
+                ${reading.title}
+              </h3>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-cream-100 text-slate-700 border border-cream-300">
+              Suggested Time: ${reading.estimatedTime}
+            </span>
+          </div>
+
+          <!-- Reading Text Box -->
+          <div class="mt-4 p-4 sm:p-6 rounded-xl bg-cream-50/90 border border-cream-300/80 space-y-3.5 text-slate-800 text-sm sm:text-base leading-relaxed">
+            ${reading.passage.map((para) => `<p>${para}</p>`).join("")}
+          </div>
+
+          <!-- True or False Questions -->
+          <div class="mt-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+              <h4 class="font-display font-bold text-base sm:text-lg text-navy-900">
+                Comprehension Check: True or False?
+              </h4>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cream-100 text-navy-900 border border-cream-300">
+                  Reading Score: ${score} / ${reading.trueFalse.length}
+                </span>
+                ${
+                  answeredCount > 0
+                    ? `<button type="button" onclick="resetReadingTF('${level}')" class="text-xs font-semibold text-slate-600 hover:text-forest-700 underline cursor-pointer">Reset</button>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              ${reading.trueFalse
+                .map((item, idx) => {
+                  const selected = answers[idx];
+                  const hasAnswered = selected !== undefined;
+
+                  const getBtnClass = (val) => {
+                    if (!hasAnswered) {
+                      return "bg-white border-cream-300 text-slate-800 hover:border-forest-700 hover:bg-cream-50";
+                    }
+                    if (val === item.answer) {
+                      return "bg-emerald-600 border-emerald-600 text-white font-bold shadow-xs";
+                    }
+                    if (val === selected && selected !== item.answer) {
+                      return "bg-rose-600 border-rose-600 text-white font-bold";
+                    }
+                    return "bg-white/60 border-cream-200 text-slate-400";
+                  };
+
+                  return `
+                    <div class="p-4 rounded-xl bg-cream-50/60 border border-cream-200">
+                      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <p class="font-medium text-sm sm:text-base text-navy-900">
+                          ${item.statement}
+                        </p>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                          <button
+                            type="button"
+                            onclick="handleReadingTFSelect('${level}', ${idx}, true)"
+                            class="px-4 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${getBtnClass(true)}"
+                          >
+                            True
+                          </button>
+                          <button
+                            type="button"
+                            onclick="handleReadingTFSelect('${level}', ${idx}, false)"
+                            class="px-4 py-1.5 rounded-lg border text-xs sm:text-sm font-semibold transition-all cursor-pointer ${getBtnClass(false)}"
+                          >
+                            False
+                          </button>
+                        </div>
+                      </div>
+                      ${
+                        hasAnswered
+                          ? `<p class="mt-2.5 text-xs sm:text-sm px-3 py-2 rounded-lg border ${
+                              selected === item.answer
+                                ? "bg-emerald-50/90 border-emerald-200 text-emerald-950"
+                                : "bg-rose-50/90 border-rose-200 text-rose-950"
+                            }">
+                              ${item.explanation}
+                            </p>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Handle Multiple-Choice Quiz Option Click
+    function handleQuizSelect(level, qIndex, optIndex) {
+      if (!userQuizAnswers[level]) {
+        userQuizAnswers[level] = {};
+      }
+      userQuizAnswers[level][qIndex] = optIndex;
+      renderQuizSection(level);
+    }
+
+    // Reset Multiple-Choice Quiz
+    function resetQuiz(level) {
+      userQuizAnswers[level] = {};
+      renderQuizSection(level);
+    }
+
+    // Handle Gap-Fill Input Change
+    function updateGapInput(level, idx, value) {
+      if (!userGapAnswers[level]) {
+        userGapAnswers[level] = { inputs: {}, checked: false };
+      }
+      userGapAnswers[level].inputs[idx] = value;
+      userGapAnswers[level].checked = false;
+    }
+
+    // Check Gap-Fill Answers
+    function checkGapFill(level) {
+      if (!userGapAnswers[level]) {
+        userGapAnswers[level] = { inputs: {}, checked: true };
+      } else {
+        userGapAnswers[level].checked = true;
+      }
+      renderQuizSection(level);
+    }
+
+    // Reset Gap-Fill Exercise
+    function resetGapFill(level) {
+      userGapAnswers[level] = { inputs: {}, checked: false };
+      renderQuizSection(level);
+    }
+
+    // Render Expanded Interactive Exercises (Multiple Choice + Sentence Completion)
+    function renderQuizSection(level) {
+      const quizWrapper = document.getElementById("interactiveQuizWrapper");
+      if (!quizWrapper) return;
+
+      const lesson = LESSON_DATA[level];
+      const answers = userQuizAnswers[level] || {};
+      const answeredCount = Object.keys(answers).length;
+      let mcScore = 0;
+
+      lesson.quiz.forEach((item, idx) => {
+        if (answers[idx] === item.answer) mcScore++;
+      });
+
+      const gapState = userGapAnswers[level] || { inputs: {}, checked: false };
+      let gapScore = 0;
+      if (gapState.checked) {
+        lesson.gapFill.forEach((g, idx) => {
+          const val = (gapState.inputs[idx] || "").trim().toLowerCase();
+          if (val === g.answer.toLowerCase()) gapScore++;
+        });
+      }
+
+      quizWrapper.innerHTML = `
+        <div class="space-y-6">
+          <!-- Exercise Part A: 6-Question Multiple Choice -->
+          <div class="bg-white/95 border border-cream-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-200">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Interactive Exercise 1</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900">
+                  ${level} Grammar &amp; Vocabulary Multiple-Choice Drill
+                </h3>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-cream-100 text-navy-900 border border-cream-300">
+                  Score: ${mcScore} / ${lesson.quiz.length}
+                </span>
+                ${
+                  answeredCount > 0
+                    ? `<button type="button" onclick="resetQuiz('${level}')" class="text-xs font-semibold text-slate-600 hover:text-forest-700 underline cursor-pointer">Reset</button>`
+                    : ""
+                }
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-4">
+              ${lesson.quiz
+                .map((item, qIdx) => {
+                  const selected = answers[qIdx];
+                  const hasAnswered = selected !== undefined;
+
+                  return `
+                    <div class="p-4 rounded-xl bg-cream-50/80 border border-cream-200">
+                      <p class="font-semibold text-sm sm:text-base text-navy-900 mb-3">${item.q}</p>
+                      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        ${item.options
+                          .map((opt, oIdx) => {
+                            let btnStyle =
+                              "bg-white border-cream-300 text-slate-800 hover:border-forest-700 hover:bg-cream-50";
+                            if (hasAnswered) {
+                              if (oIdx === item.answer) {
+                                btnStyle = "bg-emerald-50 border-emerald-600 text-emerald-900 font-semibold";
+                              } else if (oIdx === selected && selected !== item.answer) {
+                                btnStyle = "bg-rose-50 border-rose-500 text-rose-900";
+                              } else {
+                                btnStyle = "bg-white/60 border-cream-200 text-slate-400";
+                              }
+                            }
+
+                            return `
+                              <button
+                                type="button"
+                                onclick="handleQuizSelect('${level}', ${qIdx}, ${oIdx})"
+                                class="text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm transition-all cursor-pointer flex items-center justify-between ${btnStyle}"
+                              >
+                                <span>${opt}</span>
+                                ${
+                                  hasAnswered && oIdx === item.answer
+                                    ? '<span class="text-emerald-700 font-bold text-xs">Correct</span>'
+                                    : ""
+                                }
+                                ${
+                                  hasAnswered && oIdx === selected && selected !== item.answer
+                                    ? '<span class="text-rose-600 font-bold text-xs">Try again</span>'
+                                    : ""
+                                }
+                              </button>
+                            `;
+                          })
+                          .join("")}
+                      </div>
+                      ${
+                        hasAnswered
+                          ? `<p class="mt-2.5 text-xs sm:text-sm text-slate-700 bg-white px-3 py-2 rounded-lg border border-cream-200">
+                              <span class="font-semibold text-forest-800">Explanation:</span> ${item.explanation}
+                            </p>`
+                          : ""
+                      }
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          </div>
+
+          <!-- Exercise Part B: Sentence Completion / Gap-Fill -->
+          <div class="bg-white/95 border border-cream-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-200">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-forest-700">Interactive Exercise 2</span>
+                <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900">
+                  ${level} Sentence Completion (Gap-Fill Challenge)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                  Type the single missing word in each blank, then click Check Answers.
+                </p>
+              </div>
+              ${
+                gapState.checked
+                  ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-cream-100 text-navy-900 border border-cream-300">
+                      Gap-Fill Score: ${gapScore} / ${lesson.gapFill.length}
+                    </span>`
+                  : ""
+              }
+            </div>
+
+            <div class="mt-4 space-y-3.5">
+              ${lesson.gapFill
+                .map((g, idx) => {
+                  const userVal = gapState.inputs[idx] || "";
+                  const isCorrect =
+                    gapState.checked && userVal.trim().toLowerCase() === g.answer.toLowerCase();
+                  const isWrong = gapState.checked && !isCorrect;
+
+                  let inputBorder = "border-cream-300 bg-white text-navy-900";
+                  if (isCorrect) inputBorder = "border-emerald-600 bg-emerald-50 text-emerald-950 font-semibold";
+                  if (isWrong) inputBorder = "border-rose-500 bg-rose-50 text-rose-950";
+
+                  return `
+                    <div class="p-4 rounded-xl bg-cream-50/80 border border-cream-200">
+                      <div class="flex flex-wrap items-center gap-2 text-sm sm:text-base text-navy-900 font-medium">
+                        <span>${g.sentenceBefore}</span>
+                        <input
+                          type="text"
+                          value="${userVal.replace(/"/g, "&quot;")}"
+                          oninput="updateGapInput('${level}', ${idx}, this.value)"
+                          placeholder="type word..."
+                          aria-label="Blank ${idx + 1}"
+                          class="w-32 sm:w-36 px-3 py-1 rounded-lg border text-sm focus:outline-none focus:ring-2 focus:ring-forest-700 ${inputBorder}"
+                        />
+                        <span>${g.sentenceAfter}</span>
+                      </div>
+                      <div class="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="text-slate-500">Hint: ${g.hint}</span>
+                        ${
+                          isCorrect
+                            ? '<span class="font-bold text-emerald-700">Correct!</span>'
+                            : ""
+                        }
+                        ${
+                          isWrong
+                            ? `<span class="font-bold text-rose-700">Correct answer: "${g.answer}"</span>`
+                            : ""
+                        }
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onclick="checkGapFill('${level}')"
+                class="px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition cursor-pointer"
+              >
+                Check Answers
+              </button>
+              <button
+                type="button"
+                onclick="resetGapFill('${level}')"
+                class="px-4 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-800 border border-cream-300 text-xs sm:text-sm font-semibold transition cursor-pointer"
+              >
+                Clear Inputs
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Render full lesson view for active CEFR level
+    function renderLesson() {
+      const container = document.getElementById("lessonContainer");
+      const lesson = LESSON_DATA[activeLevel];
+
+      container.innerHTML = `
+        <div class="animate-fade-up space-y-6">
+          <!-- Hero Overview Card -->
+          <div class="bg-white/95 border border-cream-200 rounded-2xl p-5 sm:p-8 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-forest-700 text-white">
+                ${lesson.badge}
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cream-100 text-navy-900 border border-cream-300">
+                <svg class="w-3.5 h-3.5 text-forest-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                ${lesson.duration}
+              </span>
+            </div>
+
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 leading-snug">
+              ${lesson.title}
+            </h2>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed">
+              ${lesson.overview}
+            </p>
+
+            <!-- Learning Objectives -->
+            <div class="mt-5 p-4 sm:p-5 rounded-xl bg-cream-50 border border-cream-200">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-forest-800 mb-2.5">
+                3-Hour Session Learning Objectives
+              </h3>
+              <ul class="space-y-2">
+                ${lesson.objectives
+                  .map(
+                    (obj) => `
+                    <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-800">
+                      <span class="mt-0.5 w-4 h-4 rounded-full bg-forest-700/15 text-forest-800 flex items-center justify-center flex-shrink-0 font-bold text-[10px]">✓</span>
+                      <span>${obj}</span>
+                    </li>
+                  `
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Dedicated Reading Passage & True/False Section -->
+          <div id="readingPassageWrapper"></div>
+
+          <!-- 3 Timed Hour Blocks -->
+          <div class="space-y-5">
+            ${lesson.blocks
+              .map(
+                (block) => `
+                <article class="bg-white/95 border border-cream-200 rounded-2xl p-5 sm:p-6 shadow-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-cream-200">
+                    <div>
+                      <span class="text-xs font-bold uppercase tracking-wider text-forest-700">${block.hour}</span>
+                      <h3 class="font-display font-bold text-lg sm:text-xl text-navy-900 mt-0.5">
+                        ${block.title}
+                      </h3>
+                    </div>
+                    <span class="text-xs font-medium px-2.5 py-1 rounded-lg bg-cream-100 text-slate-700 border border-cream-200">
+                      Focus: ${block.focus}
+                    </span>
+                  </div>
+
+                  <!-- Speaking Prompts if present -->
+                  ${
+                    block.prompts
+                      ? `
+                      <div class="mt-4 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                          Speaking &amp; Discussion Prompts
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                          ${block.prompts
+                            .map(
+                              (p) => `
+                              <div class="p-4 rounded-xl bg-cream-50/90 border border-cream-200 flex flex-col justify-between">
+                                <div>
+                                  <span class="inline-block text-[11px] font-bold text-forest-800 bg-white px-2.5 py-0.5 rounded-md border border-cream-300 mb-2">
+                                    ${p.tag}
+                                  </span>
+                                  <p class="font-medium text-sm sm:text-base text-navy-900 italic">
+                                    "${p.prompt}"
+                                  </p>
+                                </div>
+                                <p class="mt-3 pt-2.5 border-t border-cream-200/80 text-xs text-slate-600">
+                                  <strong class="text-slate-800">Teacher/Partner Note:</strong> ${p.instructions}
+                                </p>
+                              </div>
+                            `
+                            )
+                            .join("")}
+                        </div>
+                      </div>
+                    `
+                      : ""
+                  }
+
+                  <!-- Guided Exercise Task if present -->
+                  ${
+                    block.guidedTask
+                      ? `
+                      <div class="mt-4 p-4 rounded-xl bg-navy-900 text-cream-50">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 block mb-1">
+                          Guided Classroom Exercise
+                        </span>
+                        <p class="text-xs sm:text-sm leading-relaxed">
+                          ${block.guidedTask}
+                        </p>
+                      </div>
+                    `
+                      : ""
+                  }
+
+                  <!-- Fun Activities if present (Hour 3) -->
+                  ${
+                    block.activities
+                      ? `
+                      <div class="mt-4 space-y-3">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                          Fun Communicative Activities &amp; Games
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          ${block.activities
+                            .map(
+                              (act) => `
+                              <div class="p-4 rounded-xl bg-gradient-to-br from-cream-50 to-white border border-cream-300 shadow-xs">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                  <h5 class="font-display font-bold text-base text-forest-800">
+                                    ${act.name}
+                                  </h5>
+                                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-forest-700/10 text-forest-800 flex-shrink-0">
+                                    ${act.timing}
+                                  </span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                  ${act.rules}
+                                </p>
+                              </div>
+                            `
+                            )
+                            .join("")}
+                        </div>
+                      </div>
+                    `
+                      : ""
+                  }
+                </article>
+              `
+              )
+              .join("")}
+          </div>
+
+          <!-- Interactive Quiz & Gap-Fill Section Placeholder -->
+          <div id="interactiveQuizWrapper"></div>
+        </div>
+      `;
+
+      renderReadingSection(activeLevel);
+      renderQuizSection(activeLevel);
+    }
+
+    // Handle Feedback Form Submission -> mailto:jwenglish@outlook.it
+    document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("studentName").value.trim();
+      const level = document.getElementById("studiedLevel").value;
+      const comments = document.getElementById("feedbackComments").value.trim();
+
+      const subject = encodeURIComponent(`English Lesson Feedback (${level}) - ${name}`);
+      const body = encodeURIComponent(
+        `Hello James,\n\nHere is my feedback for the 3-Hour Introductory English Lesson:\n\n` +
+          `Name: ${name}\n` +
+          `CEFR Level Studied: ${level}\n\n` +
+          `Comments / Questions:\n${comments}\n\n` +
+          `Best regards,\n${name}`
+      );
+
+      const toast = document.getElementById("feedbackToast");
+      toast.classList.remove("hidden");
+
+      window.location.href = `mailto:jwenglish@outlook.it?subject=${subject}&body=${body}`;
+
+      setTimeout(() => {
+        toast.classList.add("hidden");
+      }, 5000);
+    });
+
+    // Initialize Page
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTabs();
+      renderLesson();
+    });
+  </script>
+</body>
+</html>
