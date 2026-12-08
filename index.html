@@ -958,7 +958,7 @@
         <button type="button" class="install-btn" id="installAppBtn" aria-label="Install JW English App">
           <span>+ Install App</span>
         </button>
-        <span class="stat-pill" id="visibleCount">50 Resources</span>
+        <span class="stat-pill" id="visibleCount">51 Resources</span>
       </div>
     </div>
   </header>
@@ -992,13 +992,13 @@
         </select>
       </div>
       <div class="filter-tabs" id="categoryTabs" role="tablist">
-        <button class="tab-btn active" data-category="ALL">All Categories (50)</button>
+        <button class="tab-btn active" data-category="ALL">All Categories (51)</button>
         <button class="tab-btn" data-category="Emergency & Multi-Level">Emergency &amp; Multi-Level (1)</button>
         <button class="tab-btn" data-category="Portals & Templates">Portals &amp; Templates (3)</button>
         <button class="tab-btn" data-category="Foundations & SGI">Foundations &amp; SGI (6)</button>
         <button class="tab-btn" data-category="Grammar & Student Lessons">Grammar &amp; Student Lessons (18)</button>
         <button class="tab-btn" data-category="Itanglish & Syntax">Itanglish &amp; Syntax (4)</button>
-        <button class="tab-btn" data-category="Culture, History & Etymology">Culture, History &amp; Etymology (6)</button>
+        <button class="tab-btn" data-category="Culture, History & Etymology">Culture, History &amp; Etymology (7)</button>
         <button class="tab-btn" data-category="IELTS Exam Prep">IELTS Exam Prep (9)</button>
         <button class="tab-btn" data-category="Trinity GESE & ISE">Trinity GESE &amp; ISE (3)</button>
       </div>
@@ -1355,6 +1355,15 @@
         "desc": "Historical look at scribes, printing presses, and the Great Vowel Shift, paired with an interactive audio lab for 'oo' pronunciations."
       },
       {
+        "file": "double_o_debate.html",
+        "level": "ALL",
+        "school": "General",
+        "category": "Culture, History & Etymology",
+        "title": "Why Do 'OO' Words Sound Different? (Quick Script)",
+        "desc": "Short teleprompter and lesson script grouping four-letter double-O words by sound (/uː/, /ʊ/, and R-shifted vowels) with quick rules and exceptions.",
+        "functions": ["Speaking & Script", "Vocab & Pronunciation", "Spelling Rules"]
+      },
+      {
         "file": "B2-C1_Lesson_British-History-Beer-And-Gin-Craze.html",
         "level": "B2-C1",
         "school": "General",
@@ -1500,6 +1509,7 @@
 
     function getResourceType(filename) {
       if (filename === 'multi_level_first.html') return 'Emergency Saver';
+      if (filename === 'double_o_debate.html') return 'Script';
       if (filename.includes('_Portal_')) return 'Portal';
       if (filename.includes('_Template_')) return 'Template';
       if (filename.includes('_FollowUp_')) return 'Follow-Up';
@@ -1510,6 +1520,9 @@
     function getFunctionColorClass(item) {
       if (item.special === 'emergency' || item.file === 'multi_level_first.html') {
         return 'fn-emergency';
+      }
+      if (item.file === 'double_o_debate.html') {
+        return 'fn-speaking';
       }
       if (item.category === 'IELTS Exam Prep' || item.category === 'Trinity GESE & ISE') {
         return 'fn-exam';
@@ -1570,10 +1583,10 @@
 
     function matchesLevelGroup(itemLevel, selectedGroup) {
       if (selectedGroup === 'ALL_LEVELS') return true;
-      if (selectedGroup === 'A2') return itemLevel === 'A1' || itemLevel.startsWith('A2') || itemLevel === 'A1-A2' || itemLevel === 'A1-C1';
-      if (selectedGroup === 'B1') return itemLevel === 'B1' || itemLevel === 'B1-B1+' || itemLevel === 'A1-C1';
-      if (selectedGroup === 'B1+') return itemLevel === 'B1+' || itemLevel === 'B1+-B2' || itemLevel === 'A1-C1';
-      if (selectedGroup === 'B2') return itemLevel === 'B2' || itemLevel === 'B1-B2' || itemLevel === 'B2-C1';
+      if (selectedGroup === 'A2') return itemLevel === 'A1' || itemLevel.startsWith('A2') || itemLevel === 'A1-A2' || itemLevel === 'A1-C1' || itemLevel === 'ALL';
+      if (selectedGroup === 'B1') return itemLevel === 'B1' || itemLevel === 'B1-B1+' || itemLevel === 'A1-C1' || itemLevel === 'ALL';
+      if (selectedGroup === 'B1+') return itemLevel === 'B1+' || itemLevel === 'B1+-B2' || itemLevel === 'A1-C1' || itemLevel === 'ALL';
+      if (selectedGroup === 'B2') return itemLevel === 'B2' || itemLevel === 'B1-B2' || itemLevel === 'B2-C1' || itemLevel === 'ALL';
       if (selectedGroup === 'C1') return itemLevel === 'C1' || itemLevel === 'A1-C1' || itemLevel === 'A1-C2' || itemLevel === 'B1-C2' || itemLevel === 'ALL';
       return true;
     }
