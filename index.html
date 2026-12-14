@@ -43,6 +43,12 @@
       --fn-emergency-pill-bg: #ffedd5;
       --fn-emergency-pill-text: #9a3412;
 
+      --fn-vocab-bg: #ecfdf5;
+      --fn-vocab-border: #6ee7b7;
+      --fn-vocab-accent: #047857;
+      --fn-vocab-pill-bg: #d1fae5;
+      --fn-vocab-pill-text: #065f46;
+
       --fn-quiz-bg: #f5f3ff;
       --fn-quiz-border: #c4b5fd;
       --fn-quiz-accent: #6d28d9;
@@ -192,10 +198,18 @@
     .school-filter-row {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
       padding-bottom: 10px;
       border-bottom: 1px solid #f1f5f9;
+    }
+
+    .school-buttons-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .school-filter-label {
@@ -231,6 +245,47 @@
       background: #0f172a;
       color: #ffffff;
       border-color: #0f172a;
+    }
+
+    /* Quick Vocabulary Toggle Pill */
+    .vocab-filter-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      min-height: 36px;
+    }
+
+    .vocab-filter-toggle:hover {
+      background: #d1fae5;
+      border-color: #10b981;
+    }
+
+    .vocab-filter-toggle.active {
+      background: #047857;
+      color: #ffffff;
+      border-color: #047857;
+      box-shadow: 0 2px 8px rgba(4, 120, 87, 0.28);
+    }
+
+    .vocab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .vocab-filter-toggle.active .vocab-dot {
+      background: #ffffff;
     }
 
     .search-row {
@@ -330,6 +385,19 @@
       border-color: var(--accent);
       font-weight: 600;
       box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+    }
+
+    .tab-btn.vocab-tab {
+      border-color: #a7f3d0;
+      background: #ecfdf5;
+      color: #065f46;
+      font-weight: 600;
+    }
+
+    .tab-btn.vocab-tab.active {
+      background: #047857;
+      border-color: #047857;
+      color: #ffffff;
     }
 
     /* Colour Legend Bar */
@@ -448,6 +516,21 @@
     .card.fn-emergency:hover .card-title,
     .card.fn-emergency .open-arrow {
       color: var(--fn-emergency-accent);
+    }
+
+    .card.fn-vocab {
+      background: linear-gradient(180deg, var(--fn-vocab-bg) 0%, #ffffff 48%);
+      border-color: #a7f3d0;
+      border-left: 6px solid var(--fn-vocab-border);
+      box-shadow: 0 3px 10px rgba(4, 120, 87, 0.08);
+    }
+    .card.fn-vocab:hover {
+      border-color: #10b981;
+      box-shadow: 0 12px 24px -8px rgba(4, 120, 87, 0.18);
+    }
+    .card.fn-vocab:hover .card-title,
+    .card.fn-vocab .open-arrow {
+      color: var(--fn-vocab-accent);
     }
 
     .card.fn-quiz {
@@ -572,6 +655,18 @@
       border: 1px solid #fdba74;
     }
 
+    .vocab-badge {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--fn-vocab-pill-bg);
+      color: var(--fn-vocab-pill-text);
+      border: 1px solid #6ee7b7;
+    }
+
     .school-pill {
       font-size: 0.7rem;
       font-weight: 700;
@@ -634,6 +729,12 @@
       background: #ffffff;
       color: #9a3412;
       border-color: #fdba74;
+    }
+
+    .card.fn-vocab .fn-chip {
+      background: #ffffff;
+      color: #065f46;
+      border-color: #6ee7b7;
     }
 
     .card-footer {
@@ -825,6 +926,10 @@
         padding-bottom: 10px;
       }
 
+      .school-buttons-group {
+        width: 100%;
+      }
+
       .school-filter-label {
         width: 100%;
         margin-bottom: 2px;
@@ -836,6 +941,11 @@
         text-align: center;
         padding: 6px 10px;
         font-size: 0.76rem;
+      }
+
+      .vocab-filter-toggle {
+        width: 100%;
+        justify-content: center;
       }
 
       .search-row {
@@ -958,7 +1068,7 @@
         <button type="button" class="install-btn" id="installAppBtn" aria-label="Install JW English App">
           <span>+ Install App</span>
         </button>
-        <span class="stat-pill" id="visibleCount">51 Resources</span>
+        <span class="stat-pill" id="visibleCount">54 Resources</span>
       </div>
     </div>
   </header>
@@ -966,12 +1076,19 @@
   <!-- MAIN CONTENT -->
   <main>
     <section class="controls-panel" aria-label="Search and filter lessons">
-      <div class="school-filter-row" id="schoolTabs" role="group" aria-label="Filter by school">
-        <span class="school-filter-label">School:</span>
-        <button type="button" class="school-btn active" data-school="ALL">All Schools</button>
-        <button type="button" class="school-btn" data-school="SGI">SGI</button>
-        <button type="button" class="school-btn" data-school="Britannia">Britannia</button>
-        <button type="button" class="school-btn" data-school="General">General / Private</button>
+      <div class="school-filter-row" id="schoolTabs" role="group" aria-label="Filter by school and quick filters">
+        <div class="school-buttons-group">
+          <span class="school-filter-label">School:</span>
+          <button type="button" class="school-btn active" data-school="ALL">All Schools</button>
+          <button type="button" class="school-btn" data-school="SGI">SGI</button>
+          <button type="button" class="school-btn" data-school="Britannia">Britannia</button>
+          <button type="button" class="school-btn" data-school="General">General / Private</button>
+        </div>
+
+        <button type="button" id="vocabOnlyToggle" class="vocab-filter-toggle" aria-pressed="false" title="Show all Vocabulary, Cognates, False Friends & Etymology resources">
+          <span class="vocab-dot"></span>
+          <span>Vocabulary &amp; Cognates Filter</span>
+        </button>
       </div>
 
       <div class="search-row">
@@ -980,7 +1097,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="searchInput" placeholder="Search by topic, CEFR level, IELTS, Trinity, grammar, or filename..." />
+          <input type="text" id="searchInput" placeholder="Search by topic, vocabulary, cognates, prefix/suffix, CEFR level, or filename..." />
         </div>
         <select id="levelFilter" class="level-select" aria-label="Filter by CEFR level">
           <option value="ALL_LEVELS">All CEFR Levels</option>
@@ -992,7 +1109,8 @@
         </select>
       </div>
       <div class="filter-tabs" id="categoryTabs" role="tablist">
-        <button class="tab-btn active" data-category="ALL">All Categories (51)</button>
+        <button class="tab-btn active" data-category="ALL">All Categories (54)</button>
+        <button class="tab-btn vocab-tab" data-category="Vocabulary & Cognates">Vocabulary &amp; Cognates (3)</button>
         <button class="tab-btn" data-category="Emergency & Multi-Level">Emergency &amp; Multi-Level (1)</button>
         <button class="tab-btn" data-category="Portals & Templates">Portals &amp; Templates (3)</button>
         <button class="tab-btn" data-category="Foundations & SGI">Foundations &amp; SGI (6)</button>
@@ -1008,6 +1126,7 @@
     <div class="legend-bar" aria-label="Card colour coding guide">
       <span class="legend-title">Card Colours:</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#fff7ed;border-color:#ea580c;"></span>Emergency Lesson Saver</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#ecfdf5;border-color:#047857;"></span>Vocabulary &amp; Cognates</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#f5f3ff;border-color:#6d28d9;"></span>Interactive Quiz &amp; Drills</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#ecfeff;border-color:#0e7490;"></span>Reading &amp; Comprehension</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#fdf2f8;border-color:#be185d;"></span>Speaking, Roleplay &amp; Games</span>
@@ -1073,6 +1192,39 @@
   <script>
     const RESOURCES = [
       {
+        "file": "ita_engl_simil.html",
+        "level": "ALL",
+        "school": "General",
+        "category": "Vocabulary & Cognates",
+        "special": "vocab",
+        "isVocab": true,
+        "title": "Italian → English: Complete Prefix & Suffix Master Drill Sheet (576 Word Pairs)",
+        "desc": "Interactive 576-pair cognate drill sheet across 24 suffix & prefix categories with UK/US audio, auto-read shadowing, masking drills, shuffle, and printable 2-column layout.",
+        "functions": ["Vocabulary & Cognates", "576 Word Pairs", "UK/US Audio Drill", "Printable Sheet"]
+      },
+      {
+        "file": "italian_to_english_prefix.html",
+        "level": "ALL",
+        "school": "General",
+        "category": "Vocabulary & Cognates",
+        "special": "vocab",
+        "isVocab": true,
+        "title": "Italian Is Already Halfway to English: The 12 Golden Prefix Rules & Repeat Lab",
+        "desc": "Master 12 Latin & Greek prefix transformation rules (Ri-→Re-, Dis-/S-→Dis-, Tras-→Trans-, Auto-→Self-) with 96+ audio examples, shadowing studio, typing drill, and false friends.",
+        "functions": ["Vocabulary & Prefixes", "Shadowing Studio", "Typing & Quiz", "False Friends"]
+      },
+      {
+        "file": "italian_to_english_suffix.html",
+        "level": "ALL",
+        "school": "General",
+        "category": "Vocabulary & Cognates",
+        "special": "vocab",
+        "isVocab": true,
+        "title": "Italian Is Already Halfway to English: The 12 Golden Suffix Rules & Repeat Lab",
+        "desc": "Unlock 10,000+ English words via 12 suffix patterns (-tà→-ty, -zione→-tion, -oso→-ous, -mente→-ly) with UK/US pronunciation, repeat lab, active recall typing, and false friends.",
+        "functions": ["Vocabulary & Suffixes", "Shadowing Studio", "Typing & Quiz", "False Friends"]
+      },
+      {
         "file": "multi_level_first.html",
         "level": "A1-C1",
         "school": "General",
@@ -1119,6 +1271,7 @@
         "level": "A2",
         "school": "SGI",
         "category": "Foundations & SGI",
+        "isVocab": true,
         "title": "Foundations: Routines, Past Simple & Feelings",
         "desc": "Lesson recap covering letters, numbers, days, everyday habits, work vocabulary, feelings, and an introduction to the Simple Past."
       },
@@ -1127,6 +1280,7 @@
         "level": "A2-B1",
         "school": "SGI",
         "category": "Foundations & SGI",
+        "isVocab": true,
         "title": "SGI Lesson 01: Classroom Phrases & Basics",
         "desc": "Bilingual recap sheet with built-in audio pronunciation covering essential English-only classroom phrases, numbers, days, and daily habits."
       },
@@ -1159,6 +1313,7 @@
         "level": "A1",
         "school": "Britannia",
         "category": "Grammar & Student Lessons",
+        "isVocab": true,
         "title": "Group A1 (B1 ED 3) - Lesson 2: 10 December (15:00 - 18:00)",
         "desc": "3-hour Britannia lesson (10 Dec, 15:00 - 18:00 - also called B1 ED 3) covering review, verb To Be, possessives, countries & nationalities, and numbers 0-100."
       },
@@ -1191,6 +1346,7 @@
         "level": "B1",
         "school": "General",
         "category": "Grammar & Student Lessons",
+        "isVocab": true,
         "title": "B1 Reported Speech, 'Get' & Quantifiers",
         "desc": "Interactive B1 lesson notes and exercises on say vs. tell, uses of 'get', countable/uncountable nouns, modals, and third-person -s."
       },
@@ -1199,6 +1355,7 @@
         "level": "B1-B1+",
         "school": "General",
         "category": "Grammar & Student Lessons",
+        "isVocab": true,
         "title": "Grammar Foundations: Reported Speech & Get (29 Questions)",
         "desc": "Comprehensive grammar rules and 29 practice questions covering reported speech, patterns of 'get', quantifiers, and modal verbs."
       },
@@ -1271,6 +1428,7 @@
         "level": "B1+",
         "school": "General",
         "category": "Grammar & Student Lessons",
+        "isVocab": true,
         "title": "B1+ Participle Adjectives, Bring/Take & Renaissance Art",
         "desc": "Interactive B1+ lesson on -ed/-ing adjectives, bring vs. take, quantifiers, and a Renaissance perspective reading/video on Masaccio."
       },
@@ -1279,6 +1437,7 @@
         "level": "B1+",
         "school": "General",
         "category": "Grammar & Student Lessons",
+        "isVocab": true,
         "title": "B1+ Participle Adjectives, Bring/Take & Art (Visual Edition)",
         "desc": "Visual edition of the B1+ lesson covering participle adjectives, bring vs. take, quantifiers, and Renaissance perspective."
       },
@@ -1287,6 +1446,8 @@
         "level": "B1+",
         "school": "General",
         "category": "Grammar & Student Lessons",
+        "special": "vocab",
+        "isVocab": true,
         "title": "Participle Adjectives, Bring vs. Take & Quantifiers",
         "desc": "General B1+ vocabulary and grammar worksheet on -ed/-ing adjectives, directional verbs, quantifiers, and Renaissance art."
       },
@@ -1319,6 +1480,8 @@
         "level": "B1-B2",
         "school": "General",
         "category": "Itanglish & Syntax",
+        "special": "vocab",
+        "isVocab": true,
         "title": "B1-B2 Prepositions, False Friends & 'Stare' vs. 'To Be'",
         "desc": "Detailed breakdown of preposition traps, false friends, translation nuances, and an interactive quiz on 'stare' vs. 'to be'."
       },
@@ -1327,6 +1490,8 @@
         "level": "B1-B2",
         "school": "General",
         "category": "Itanglish & Syntax",
+        "special": "vocab",
+        "isVocab": true,
         "title": "Prepositions, False Friends & Stare vs. Be Quiz",
         "desc": "Reference notes and interactive quiz tackling Italian-English false friends, phrasal prepositions, and translating 'stare'."
       },
@@ -1335,6 +1500,8 @@
         "level": "B1-B2",
         "school": "General",
         "category": "Culture, History & Etymology",
+        "special": "vocab",
+        "isVocab": true,
         "title": "Days of the Week: Planets, Romans & Norse Gods",
         "desc": "Etymological reading comparing English and Italian weekday names through ancient astronomy, Roman emperors, and Norse mythology."
       },
@@ -1343,6 +1510,8 @@
         "level": "B1-B2",
         "school": "General",
         "category": "Culture, History & Etymology",
+        "special": "vocab",
+        "isVocab": true,
         "title": "Deja Vu: Memory Glitches & French Loanwords",
         "desc": "Reading lesson exploring the neuroscience of deja vu, common French loanwords in English, key verbs, and comprehension testing."
       },
@@ -1351,6 +1520,8 @@
         "level": "B1-B2",
         "school": "General",
         "category": "Culture, History & Etymology",
+        "special": "vocab",
+        "isVocab": true,
         "title": "Why Is English Spelling So Difficult? (Double-O Audio Lab)",
         "desc": "Historical look at scribes, printing presses, and the Great Vowel Shift, paired with an interactive audio lab for 'oo' pronunciations."
       },
@@ -1359,6 +1530,7 @@
         "level": "ALL",
         "school": "General",
         "category": "Culture, History & Etymology",
+        "isVocab": true,
         "title": "Why Do 'OO' Words Sound Different? (Quick Script)",
         "desc": "Short teleprompter and lesson script grouping four-letter double-O words by sound (/uː/, /ʊ/, and R-shifted vowels) with quick rules and exceptions.",
         "functions": ["Speaking & Script", "Vocab & Pronunciation", "Spelling Rules"]
@@ -1368,6 +1540,7 @@
         "level": "B2-C1",
         "school": "General",
         "category": "Culture, History & Etymology",
+        "isVocab": true,
         "title": "Wrong William, Right Pint: Britain's Beer & Gin Craze",
         "desc": "Upper-intermediate/advanced reading on 17th-century British history, the Gin Craze, cultural idioms, and comprehension exercises."
       },
@@ -1392,6 +1565,7 @@
         "level": "B2-C1",
         "school": "General",
         "category": "IELTS Exam Prep",
+        "isVocab": true,
         "title": "B2-C1 IELTS Masterclass: Reading & Listening Strategy",
         "desc": "Upper-intermediate/advanced IELTS workshop covering Reading strategies, false friends, 4-part Listening traps, and practice tasks."
       },
@@ -1486,6 +1660,7 @@
     ];
 
     const CATEGORY_ORDER = [
+      "Vocabulary & Cognates",
       "Emergency & Multi-Level",
       "Portals & Templates",
       "Foundations & SGI",
@@ -1501,14 +1676,39 @@
     const levelFilter = document.getElementById('levelFilter');
     const schoolTabs = document.getElementById('schoolTabs');
     const categoryTabs = document.getElementById('categoryTabs');
+    const vocabOnlyToggle = document.getElementById('vocabOnlyToggle');
     const visibleCountEl = document.getElementById('visibleCount');
     const emptyStateEl = document.getElementById('emptyState');
 
     let activeCategory = 'ALL';
     let activeSchool = 'ALL';
+    let vocabFilterActive = false;
+
+    function isVocabularyResource(item) {
+      if (item.isVocab === true || item.special === 'vocab' || item.category === 'Vocabulary & Cognates') {
+        return true;
+      }
+      const text = `${item.title} ${item.desc} ${item.file}`.toLowerCase();
+      return (
+        text.includes('vocab') ||
+        text.includes('cognate') ||
+        text.includes('prefix') ||
+        text.includes('suffix') ||
+        text.includes('false friends') ||
+        text.includes('loanwords') ||
+        text.includes('etymology') ||
+        text.includes('idioms') ||
+        text.includes('bring/take') ||
+        text.includes('bring vs. take') ||
+        text.includes('say vs. tell') ||
+        text.includes('phrases')
+      );
+    }
 
     function getResourceType(filename) {
       if (filename === 'multi_level_first.html') return 'Emergency Saver';
+      if (filename === 'ita_engl_simil.html') return '576-Pair Drill Sheet';
+      if (filename === 'italian_to_english_prefix.html' || filename === 'italian_to_english_suffix.html') return 'Vocab Lab';
       if (filename === 'double_o_debate.html') return 'Script';
       if (filename.includes('_Portal_')) return 'Portal';
       if (filename.includes('_Template_')) return 'Template';
@@ -1520,6 +1720,9 @@
     function getFunctionColorClass(item) {
       if (item.special === 'emergency' || item.file === 'multi_level_first.html') {
         return 'fn-emergency';
+      }
+      if (item.special === 'vocab' || item.category === 'Vocabulary & Cognates') {
+        return 'fn-vocab';
       }
       if (item.file === 'double_o_debate.html') {
         return 'fn-speaking';
@@ -1556,7 +1759,7 @@
       if (text.includes('grammar') || text.includes('tense') || text.includes('simple past') || text.includes('present simple') || text.includes('reported speech') || text.includes('verb patterns') || text.includes('quantifiers') || text.includes('adjectives') || text.includes('adverbs') || text.includes('past perfect') || text.includes('svompt') || text.includes('word order') || text.includes('prepositions') || text.includes('to be') || text.includes('going to')) {
         funcs.push('Grammar');
       }
-      if (text.includes('vocabulary') || text.includes('false friends') || text.includes('loanwords') || text.includes('etymology') || text.includes('spelling') || text.includes('pronunciation') || text.includes('audio')) {
+      if (text.includes('vocabulary') || text.includes('false friends') || text.includes('loanwords') || text.includes('etymology') || text.includes('spelling') || text.includes('pronunciation') || text.includes('audio') || text.includes('cognate') || text.includes('prefix') || text.includes('suffix')) {
         funcs.push('Vocab & Pronunciation');
       }
       if (text.includes('reading') || text.includes('fable') || text.includes('passage') || text.includes('history') || text.includes('culture')) {
@@ -1599,6 +1802,7 @@
         const schoolMatch = activeSchool === 'ALL' || item.school === activeSchool;
         const catMatch = activeCategory === 'ALL' || item.category === activeCategory;
         const levelMatch = matchesLevelGroup(item.level, selectedLevel);
+        const vocabMatch = !vocabFilterActive || isVocabularyResource(item);
         const fnText = inferFunctions(item).join(' ').toLowerCase();
         const searchMatch = !query ||
           item.title.toLowerCase().includes(query) ||
@@ -1608,7 +1812,7 @@
           item.school.toLowerCase().includes(query) ||
           item.category.toLowerCase().includes(query) ||
           fnText.includes(query);
-        return schoolMatch && catMatch && levelMatch && searchMatch;
+        return schoolMatch && catMatch && levelMatch && vocabMatch && searchMatch;
       });
 
       visibleCountEl.textContent = `${filtered.length} Resource${filtered.length === 1 ? '' : 's'}`;
@@ -1654,6 +1858,10 @@
             ? `<span class="emergency-badge">Go-To Emergency</span>`
             : '';
 
+          const vocabBadge = isVocabularyResource(item)
+            ? `<span class="vocab-badge">Vocab</span>`
+            : '';
+
           const funcChips = inferFunctions(item)
             .map(fn => `<span class="fn-chip">${fn}</span>`)
             .join('');
@@ -1663,6 +1871,7 @@
               <div class="card-meta">
                 <div class="badge-group">
                   ${emergencyBadge}
+                  ${vocabBadge}
                   <span class="level-badge">${item.level}</span>
                   ${schoolBadge}
                 </div>
@@ -1687,6 +1896,13 @@
 
     searchInput.addEventListener('input', renderCatalog);
     levelFilter.addEventListener('change', renderCatalog);
+
+    vocabOnlyToggle.addEventListener('click', () => {
+      vocabFilterActive = !vocabFilterActive;
+      vocabOnlyToggle.classList.toggle('active', vocabFilterActive);
+      vocabOnlyToggle.setAttribute('aria-pressed', String(vocabFilterActive));
+      renderCatalog();
+    });
 
     schoolTabs.addEventListener('click', (e) => {
       const btn = e.target.closest('.school-btn');
