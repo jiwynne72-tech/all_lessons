@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Italian to English: The 12 Golden Suffix Rules & Repeat Lab</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(37, 99, 235, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .speaking-pulse {
+      animation: pulseRing 1.4s infinite;
+    }
+    .tab-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .tab-inactive {
+      background-color: #ffffff;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+    .tab-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    /* Custom scrollbar for clean tables/lists */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top Navigation / Brand Header -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-blue-600 flex items-center justify-center font-extrabold text-white text-lg shadow-inner">
+          IT→EN
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">
+            Italian Is Already Halfway to English
+          </h1>
+          <p class="text-xs text-slate-300">
+            Unlock 10,000+ English words using Latin &amp; Romance suffix patterns
+          </p>
+        </div>
+      </div>
+
+      <!-- Global Audio Controls -->
+      <div class="flex items-center gap-2 bg-slate-800/90 px-3 py-1.5 rounded-xl border border-slate-700 text-xs">
+        <span class="text-slate-300 font-medium hidden sm:inline">Voice Accent:</span>
+        <select id="voiceAccentSelect" class="bg-slate-900 text-white font-semibold rounded-lg px-2 py-1 border border-slate-600 focus:outline-none focus:border-blue-400">
+          <option value="en-GB">British (en-GB)</option>
+          <option value="en-US">American (en-US)</option>
+        </select>
+        <button id="globalSpeedBtn" type="button" class="px-2.5 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-semibold transition flex items-center gap-1" title="Toggle speech speed">
+          <span id="globalSpeedLabel">1.0x Normal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Hero Banner & Live Stats -->
+    <section class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-7 shadow-sm mb-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Vocabulary Multiplier for Italian Speakers
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2.5">
+            Stop memorizing from zero: transform your Italian vocabulary into English
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Over <strong>60% of formal and academic English vocabulary</strong> comes from Latin and French. Because Italian evolved directly from Latin, thousands of words follow predictable suffix transformations. Master these <strong>12 Golden Rules</strong>, listen to the English stress shifts, and drill them aloud until they become automatic.
+          </p>
+        </div>
+
+        <!-- Scoreboard Summary Card -->
+        <div class="lg:col-span-4 bg-slate-50 rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Your Practice Session</span>
+            <button id="resetProgressBtn" type="button" class="text-xs text-slate-500 hover:text-rose-600 font-medium underline">Reset</button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-lg p-2.5 border border-slate-200/80">
+              <div id="statListened" class="text-xl font-extrabold text-blue-600">0</div>
+              <div class="text-[11px] font-medium text-slate-500">Words Heard</div>
+            </div>
+            <div class="bg-white rounded-lg p-2.5 border border-slate-200/80">
+              <div id="statMastered" class="text-xl font-extrabold text-emerald-600">0</div>
+              <div class="text-[11px] font-medium text-slate-500">Repeated / Solved</div>
+            </div>
+            <div class="bg-white rounded-lg p-2.5 border border-slate-200/80">
+              <div id="statStreak" class="text-xl font-extrabold text-amber-600">0</div>
+              <div class="text-[11px] font-medium text-slate-500">Current Streak</div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 text-center">
+            Tip: Click any English word card or speaker icon to hear native pronunciation and repeat aloud.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mode Navigation Tabs -->
+    <nav aria-label="Learning Modes" class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 mb-6">
+      <button type="button" data-tab="explorer" class="mode-tab tab-active rounded-xl px-3.5 py-3 text-left transition flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-400 flex items-center justify-center font-bold text-sm shrink-0">1</span>
+        <div>
+          <div class="text-xs sm:text-sm font-bold leading-tight">12 Golden Rules</div>
+          <div class="text-[11px] opacity-75">96+ Examples &amp; Audio</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="shadowing" class="mode-tab tab-inactive rounded-xl px-3.5 py-3 text-left transition flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">2</span>
+        <div>
+          <div class="text-xs sm:text-sm font-bold leading-tight">Listen &amp; Repeat</div>
+          <div class="text-[11px] opacity-75">Shadowing Studio</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="typing" class="mode-tab tab-inactive rounded-xl px-3.5 py-3 text-left transition flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-sm shrink-0">3</span>
+        <div>
+          <div class="text-xs sm:text-sm font-bold leading-tight">Transform Drill</div>
+          <div class="text-[11px] opacity-75">Active Recall Typing</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="quiz" class="mode-tab tab-inactive rounded-xl px-3.5 py-3 text-left transition flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-sm shrink-0">4</span>
+        <div>
+          <div class="text-xs sm:text-sm font-bold leading-tight">Rapid-Fire Quiz</div>
+          <div class="text-[11px] opacity-75">Patterns &amp; Traps</div>
+        </div>
+      </button>
+
+      <button type="button" data-tab="traps" class="mode-tab tab-inactive col-span-2 lg:col-span-1 rounded-xl px-3.5 py-3 text-left transition flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-sm shrink-0">!</span>
+        <div>
+          <div class="text-xs sm:text-sm font-bold leading-tight">Spelling &amp; Traps</div>
+          <div class="text-[11px] opacity-75">False Friends Alert</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: THE 12 GOLDEN RULES EXPLORER                       -->
+    <!-- ========================================================= -->
+    <section id="tab-explorer" class="tab-panel space-y-6">
+      <!-- Filter & Self-Test Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 flex-grow">
+          <div class="relative flex-grow max-w-md">
+            <input id="ruleSearchInput" type="text" placeholder="Search Italian or English word (e.g. città, famoso, -tion)..." class="w-full pl-9 pr-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <select id="ruleFilterSelect" class="py-2 px-3 text-sm bg-slate-50 border border-slate-300 rounded-xl font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="all">All 12 Suffix Rules</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="toggleHideEnglishBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 transition flex items-center gap-2">
+            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="toggleHideEnglishLabel">Hide English (Self-Test)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Rules Container -->
+      <div id="rulesGridContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: LISTEN & REPEAT STUDIO (SHADOWING TRAINER)         -->
+    <!-- ========================================================= -->
+    <section id="tab-shadowing" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm max-w-3xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Pronunciation &amp; Shadowing Studio</span>
+            <h3 class="text-xl font-extrabold text-slate-900">Listen, Pause &amp; Repeat Aloud</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="shadowRuleSelect" class="text-xs font-semibold text-slate-500">Deck:</label>
+            <select id="shadowRuleSelect" class="text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="all">All 12 Rules (96 Words)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Progress Indicator -->
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2">
+          <span id="shadowCardCounter">Card 1 of 96</span>
+          <span id="shadowRuleBadge" class="px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Rule 1: -tà → -ty</span>
+        </div>
+        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden mb-6">
+          <div id="shadowProgressBar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 1%"></div>
+        </div>
+
+        <!-- Main Flashcard -->
+        <div class="bg-gradient-to-b from-slate-50 to-white rounded-2xl border-2 border-slate-200 p-6 sm:p-8 text-center shadow-inner mb-6">
+          <div class="text-xs font-bold uppercase tracking-widest text-slate-400 mb-1">Italian Word</div>
+          <div id="shadowItalianWord" class="text-2xl sm:text-3xl font-bold text-slate-700 mb-4">città</div>
+
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200/70 text-slate-700 text-xs font-semibold mb-5">
+            <span>Pattern:</span>
+            <span id="shadowPatternHint" class="text-blue-700 font-bold">-tà → -ty</span>
+          </div>
+
+          <div class="border-t border-slate-200/80 pt-5">
+            <div class="text-xs font-bold uppercase tracking-widest text-emerald-600 mb-1">English Target</div>
+            <div id="shadowEnglishWord" class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight mb-2">city</div>
+            <div id="shadowPhoneticNote" class="text-xs sm:text-sm text-slate-500 italic mb-5">Stress shifts to the first syllable: /ˈsɪt.i/</div>
+
+            <!-- Big Audio Trigger Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <button id="shadowPlayNormalBtn" type="button" class="px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span>Listen (1.0x)</span>
+              </button>
+
+              <button id="shadowPlaySlowBtn" type="button" class="px-4 py-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm border border-amber-300 transition flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Slow (0.7x)</span>
+              </button>
+
+              <button id="shadowAutoLoopBtn" type="button" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-sm border border-slate-300 transition flex items-center gap-2">
+                <span id="shadowAutoLoopDot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+                <span>Auto-Repeat (3x)</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step-by-Step Shadowing Prompt & Navigation -->
+        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 text-center text-xs sm:text-sm text-blue-900 mb-6">
+          <strong>3-Step Repeat Method:</strong> 1. Listen carefully to the English stress. 2. Say the word out loud twice, matching the rhythm. 3. Click <em>"Repeated &amp; Nailed It"</em> to advance.
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="shadowPrevBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+            ← Previous
+          </button>
+
+          <div class="flex items-center gap-2.5">
+            <button id="shadowShuffleBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-sm transition">
+              Shuffle Deck
+            </button>
+            <button id="shadowNextMasteredBtn" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition flex items-center gap-1.5">
+              <span>Repeated &amp; Nailed It</span>
+              <span>✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: TRANSFORM & TYPE DRILL (ACTIVE RECALL)             -->
+    <!-- ========================================================= -->
+    <section id="tab-typing" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm max-w-2xl mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Active Recall Spelling Trainer</span>
+            <h3 class="text-xl font-extrabold text-slate-900">Transform Italian into English</h3>
+          </div>
+          <select id="drillRuleSelect" class="text-xs sm:text-sm font-semibold bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Mixed Rules (All 12)</option>
+          </select>
+        </div>
+
+        <div class="bg-slate-50 rounded-2xl border border-slate-200 p-6 text-center mb-5">
+          <div class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold mb-3" id="drillHintBadge">
+            Rule 1: Italian -tà → English -ty
+          </div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-1">Translate &amp; Apply the Suffix Rule</div>
+          <div id="drillItalianPrompt" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">università</div>
+          <p id="drillSubHint" class="text-xs text-slate-500">Type the English equivalent below and press Enter</p>
+        </div>
+
+        <form id="drillForm" class="space-y-4">
+          <div class="relative">
+            <input id="drillAnswerInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type the English word..." class="w-full text-center text-xl sm:text-2xl font-bold py-3.5 px-4 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none transition">
+          </div>
+
+          <div id="drillFeedbackBox" class="hidden rounded-xl p-4 text-sm font-medium border"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button id="drillSkipBtn" type="button" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-600 font-semibold text-sm transition">
+              Reveal / Skip
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="drillCheckBtn" type="submit" class="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition">
+                Check Spelling
+              </button>
+              <button id="drillNextBtn" type="button" class="hidden px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
+                Next Word →
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: RAPID-FIRE PATTERN QUIZ                            -->
+    <!-- ========================================================= -->
+    <section id="tab-quiz" class="tab-panel hidden">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 shadow-sm max-w-2xl mx-auto">
+        <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Pattern &amp; Trap Challenge</span>
+            <h3 class="text-xl font-extrabold text-slate-900">Rapid-Fire Cognate Quiz</h3>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500 font-semibold">Quiz Score</div>
+            <div id="quizScoreDisplay" class="text-lg font-extrabold text-slate-900">0 / 0</div>
+          </div>
+        </div>
+
+        <div id="quizQuestionCard">
+          <div class="mb-2 flex items-center justify-between">
+            <span id="quizCategoryTag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Suffix Transformation</span>
+            <span id="quizQuestionNumber" class="text-xs font-semibold text-slate-400">Question 1</span>
+          </div>
+          <h4 id="quizPromptText" class="text-lg sm:text-xl font-bold text-slate-900 mb-5 leading-snug">
+            How do you transform the Italian word "pericoloso" using the -oso → -ous rule?
+          </h4>
+
+          <div id="quizOptionsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+            <!-- Options injected via JS -->
+          </div>
+
+          <div id="quizExplanationBox" class="hidden rounded-xl p-4 text-sm border mb-5"></div>
+
+          <div class="flex justify-end">
+            <button id="quizNextBtn" type="button" class="hidden px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+              Next Question →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 5: WATCH OUT! SPELLING SHIFTS & FALSE FRIENDS         -->
+    <!-- ========================================================= -->
+    <section id="tab-traps" class="tab-panel hidden space-y-6">
+      <!-- Spelling Shifts -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+        <div class="mb-4">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Orthography Upgrades</span>
+          <h3 class="text-xl font-extrabold text-slate-900">3 Predictable Italian → English Spelling Shifts</h3>
+          <p class="text-sm text-slate-600 mt-1">
+            When Latin words entered English via Old French, certain consonant patterns changed systematically. Spot these three rules and your spelling accuracy jumps immediately:
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-extrabold uppercase text-blue-700 mb-1">1. Italian "f" → English "ph"</div>
+            <p class="text-xs text-slate-600 mb-3">Greek-origin words simplified to <em>f</em> in Italian, while English kept the classical <em>ph</em>.</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>fotografia</span>
+                <button type="button" onclick="speakWord('photography')" class="font-bold text-blue-700 hover:underline flex items-center gap-1">photography 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>telefono</span>
+                <button type="button" onclick="speakWord('telephone')" class="font-bold text-blue-700 hover:underline flex items-center gap-1">telephone 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>filosofia</span>
+                <button type="button" onclick="speakWord('philosophy')" class="font-bold text-blue-700 hover:underline flex items-center gap-1">philosophy 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>fisico</span>
+                <button type="button" onclick="speakWord('physical')" class="font-bold text-blue-700 hover:underline flex items-center gap-1">physical 🔊</button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-extrabold uppercase text-emerald-700 mb-1">2. Double Consonants Shift</div>
+            <p class="text-xs text-slate-600 mb-3">English often drops one consonant from Italian double letters (<em>-ff-, -tt-, -bb-</em>), though <em>-ll-</em> and <em>-ss-</em> often stay.</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>di<strong>ff</strong>icile</span>
+                <button type="button" onclick="speakWord('difficult')" class="font-bold text-emerald-700 hover:underline flex items-center gap-1">di<strong>ff</strong>icult 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>a<strong>tt</strong>enzione</span>
+                <button type="button" onclick="speakWord('attention')" class="font-bold text-emerald-700 hover:underline flex items-center gap-1">a<strong>tt</strong>ention 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>o<strong>bb</strong>ligatorio</span>
+                <button type="button" onclick="speakWord('obligatory')" class="font-bold text-emerald-700 hover:underline flex items-center gap-1">o<strong>b</strong>ligatory 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>e<strong>ss</strong>enziale</span>
+                <button type="button" onclick="speakWord('essential')" class="font-bold text-emerald-700 hover:underline flex items-center gap-1">e<strong>ss</strong>ential 🔊</button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+            <div class="text-xs font-extrabold uppercase text-indigo-700 mb-1">3. Silent Final "-e" &amp; Stress Shift</div>
+            <p class="text-xs text-slate-600 mb-3">Italian pronounces every vowel clearly. English drops the final vowel sound and pulls word stress earlier.</p>
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>impor<strong>tan</strong>te</span>
+                <button type="button" onclick="speakWord('important')" class="font-bold text-indigo-700 hover:underline flex items-center gap-1">im<strong>por</strong>tant 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>pos<strong>si</strong>bile</span>
+                <button type="button" onclick="speakWord('possible')" class="font-bold text-indigo-700 hover:underline flex items-center gap-1"><strong>pos</strong>sible 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>cultu<strong>ra</strong>le</span>
+                <button type="button" onclick="speakWord('cultural')" class="font-bold text-indigo-700 hover:underline flex items-center gap-1"><strong>cul</strong>tural 🔊</button>
+              </li>
+              <li class="flex justify-between items-center bg-white px-2.5 py-1.5 rounded-lg border border-slate-200">
+                <span>medi<strong>ci</strong>na</span>
+                <button type="button" onclick="speakWord('medicine')" class="font-bold text-indigo-700 hover:underline flex items-center gap-1"><strong>med</strong>icine 🔊</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- False Friends Alert -->
+      <div class="bg-white rounded-2xl border border-rose-200 p-5 sm:p-6 shadow-sm">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold">!</span>
+          <div>
+            <h3 class="text-xl font-extrabold text-slate-900">Famous Italian-English False Friends (Falsi Amici)</h3>
+            <p class="text-xs sm:text-sm text-slate-600">These words look like suffix cognates, but their meanings diverged over centuries. Click to hear the real English words!</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5" id="falseFriendsGrid">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Compact Footer with Requested Logo & Exact Contact Links -->
+  <footer class="bg-slate-900 text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <!-- Brand Logo -->
+      <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:opacity-90 transition">
+        <img src="https://jiwynne72-tech.github.io/james/my%20logo%20en2.png" alt="JW English Logo" class="h-7 w-auto rounded bg-white/95 px-1.5 py-0.5 object-contain" onerror="this.style.display='none'">
+        <span class="font-semibold text-slate-200 tracking-tight">JW English</span>
+      </a>
+
+      <!-- Contact & Social Links with Logos -->
+      <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+        <!-- web -->
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium">
+          <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>web</span>
+        </a>
+
+        <!-- email -->
+        <a href="mailto:jwenglish@outlook.it" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>email</span>
+        </a>
+
+        <!-- whatsapp -->
+        <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition font-medium">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.331 4.991L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.968 9.968 0 0 0 12.031 2zm5.822 14.287c-.246.693-1.433 1.326-1.984 1.408-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.957-1.276-4.888-4.252-5.036-4.449-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.167 1.031-2.463.271-.296.59-.37.787-.37.197 0 .394.002.566.01.181.009.424-.069.663.506.246.591.836 2.044.91 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.048 1.131 1.008 2.084 1.32 2.38 1.468.296.148.468.123.64-.074.173-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.723.813 2.019.961.296.148.493.222.566.345.074.123.074.714-.172 1.407z"/></svg>
+          <span>whatsapp</span>
+        </a>
+
+        <!-- fb -->
+        <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-blue-400 transition font-medium">
+          <svg class="w-3.5 h-3.5 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          <span>fb</span>
+        </a>
+
+        <!-- linkedin -->
+        <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-sky-400 transition font-medium">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>linkedin</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic & Comprehensive Dataset -->
+  <script>
+    // =========================================================================
+    // 1. COMPREHENSIVE DATASET: 12 GOLDEN ITALIAN -> ENGLISH SUFFIX RULES
+    // =========================================================================
+    const SUFFIX_RULES = [
+      {
+        id: 1,
+        title: "Abstract Nouns: -tà → -ty",
+        itSuffix: "-tà",
+        enSuffix: "-ty",
+        badgeColor: "blue",
+        explanation: "Italian feminine nouns ending in -tà almost always become English nouns ending in -ty. Notice how Italian stresses the final -tà, while English moves the stress two syllables back!",
+        pairs: [
+          { it: "città", en: "city", alt: [], note: "Stress on first syllable: CIT-y" },
+          { it: "università", en: "university", alt: [], note: "Stress on -VER-: u-ni-VER-si-ty" },
+          { it: "realtà", en: "reality", alt: [], note: "Stress on -AL-: re-AL-i-ty" },
+          { it: "società", en: "society", alt: [], note: "Stress on -CI-: so-CI-e-ty" },
+          { it: "libertà", en: "liberty", alt: [], note: "Stress on LIB-: LIB-er-ty" },
+          { it: "qualità", en: "quality", alt: [], note: "Stress on QUAL-: QUAL-i-ty" },
+          { it: "possibilità", en: "possibility", alt: [], note: "Stress on -BIL-: pos-si-BIL-i-ty" },
+          { it: "attività", en: "activity", alt: [], note: "Single 't' in English: ac-TIV-i-ty" }
+        ]
+      },
+      {
+        id: 2,
+        title: "Adjectives: -co / -ca → -ic / -ical",
+        itSuffix: "-co / -ca",
+        enSuffix: "-ic / -ical",
+        badgeColor: "emerald",
+        explanation: "Italian adjectives ending in -co or -ca drop the final vowel to become -ic, or add -al (-ical). The main stress always falls right before -ic!",
+        pairs: [
+          { it: "logico", en: "logical", alt: ["logic"], note: "LOG-i-cal (noun: logic)" },
+          { it: "fantastico", en: "fantastic", alt: [], note: "fan-TAS-tic" },
+          { it: "elettrico", en: "electric", alt: ["electrical"], note: "e-LEC-tric" },
+          { it: "storico", en: "historical", alt: ["historic"], note: "his-TOR-i-cal" },
+          { it: "pratico", en: "practical", alt: [], note: "PRAC-ti-cal" },
+          { it: "pubblico", en: "public", alt: [], note: "Single 'b': PUB-lic" },
+          { it: "classico", en: "classic", alt: ["classical"], note: "CLAS-sic" },
+          { it: "economico", en: "economic", alt: ["economical"], note: "e-co-NOM-ic" }
+        ]
+      },
+      {
+        id: 3,
+        title: "Adverbs of Manner: -mente → -ly",
+        itSuffix: "-mente",
+        enSuffix: "-ly",
+        badgeColor: "indigo",
+        explanation: "Italian builds adverbs by adding -mente to the feminine adjective. English builds adverbs by adding -ly to the adjective.",
+        pairs: [
+          { it: "rapidamente", en: "rapidly", alt: ["quickly"], note: "RAP-id-ly" },
+          { it: "esattamente", en: "exactly", alt: [], note: "ex-ACT-ly" },
+          { it: "finalmente", en: "finally", alt: [], note: "FI-nal-ly (keep double 'l')" },
+          { it: "naturalmente", en: "naturally", alt: [], note: "NAT-u-ral-ly" },
+          { it: "assolutamente", en: "absolutely", alt: [], note: "ab-so-LUTE-ly" },
+          { it: "fortunatamente", en: "fortunately", alt: [], note: "FOR-tu-nate-ly" },
+          { it: "generalmente", en: "generally", alt: [], note: "GEN-er-al-ly" },
+          { it: "completamente", en: "completely", alt: [], note: "com-PLETE-ly" }
+        ]
+      },
+      {
+        id: 4,
+        title: "Action & Concept Nouns: -zione → -tion",
+        itSuffix: "-zione",
+        enSuffix: "-tion",
+        badgeColor: "blue",
+        explanation: "One of the richest rules in English: thousands of Italian -zione nouns become -tion (pronounced /ʃən/ like 'shun').",
+        pairs: [
+          { it: "informazione", en: "information", alt: [], note: "Pronounced: in-for-MAY-shun" },
+          { it: "azione", en: "action", alt: [], note: "AK-shun" },
+          { it: "situazione", en: "situation", alt: [], note: "sit-u-AY-shun" },
+          { it: "comunicazione", en: "communication", alt: [], note: "Double 'm': com-mu-ni-CAY-shun" },
+          { it: "soluzione", en: "solution", alt: [], note: "so-LOO-shun" },
+          { it: "tradizione", en: "tradition", alt: [], note: "tra-DISH-un" },
+          { it: "educazione", en: "education", alt: [], note: "ed-u-CAY-shun" },
+          { it: "nazione", en: "nation", alt: [], note: "NAY-shun" }
+        ]
+      },
+      {
+        id: 5,
+        title: "Process & State Nouns: -sione → -sion",
+        itSuffix: "-sione",
+        enSuffix: "-sion",
+        badgeColor: "emerald",
+        explanation: "Italian nouns ending in -sione switch to -sion in English (pronounced /ʒən/ after a vowel, or /ʃən/ after a consonant).",
+        pairs: [
+          { it: "decisione", en: "decision", alt: [], note: "de-CI-zhun" },
+          { it: "televisione", en: "television", alt: [], note: "TEL-e-vi-zhun" },
+          { it: "discussione", en: "discussion", alt: [], note: "dis-KUSH-un" },
+          { it: "occasione", en: "occasion", alt: [], note: "Double 'c', single 's': oc-CAY-zhun" },
+          { it: "passione", en: "passion", alt: [], note: "PASH-un" },
+          { it: "missione", en: "mission", alt: [], note: "MISH-un" },
+          { it: "confusione", en: "confusion", alt: [], note: "con-FYOO-zhun" },
+          { it: "versione", en: "version", alt: [], note: "VER-zhun" }
+        ]
+      },
+      {
+        id: 6,
+        title: "Capability Adjectives: -bile → -ble",
+        itSuffix: "-bile",
+        enSuffix: "-ble",
+        badgeColor: "indigo",
+        explanation: "Italian -bile drops the 'i' to become -ble (pronounced /bəl/). Note whether the preceding vowel is 'a' (-able) or 'i' (-ible), just like in Italian!",
+        pairs: [
+          { it: "possibile", en: "possible", alt: [], note: "POS-si-ble (keeps 'i')" },
+          { it: "incredibile", en: "incredible", alt: [], note: "in-CRED-i-ble" },
+          { it: "terribile", en: "terrible", alt: [], note: "TER-ri-ble" },
+          { it: "responsabile", en: "responsible", alt: [], note: "Watch out: -abile → -ible here!" },
+          { it: "visibile", en: "visible", alt: [], note: "VIZ-i-ble" },
+          { it: "flessibile", en: "flexible", alt: [], note: "'ss' becomes 'x': FLEX-i-ble" },
+          { it: "probabile", en: "probable", alt: [], note: "PROB-a-ble (keeps 'a')" },
+          { it: "adorabile", en: "adorable", alt: [], note: "a-DOR-a-ble" }
+        ]
+      },
+      {
+        id: 7,
+        title: "Descriptive Adjectives: -oso / -osa → -ous",
+        itSuffix: "-oso / -osa",
+        enSuffix: "-ous",
+        badgeColor: "blue",
+        explanation: "Italian adjectives ending in -oso/-osa transform into -ous (pronounced /əs/, like 'us').",
+        pairs: [
+          { it: "famoso", en: "famous", alt: [], note: "FAY-mus" },
+          { it: "curioso", en: "curious", alt: [], note: "KYUR-ee-us" },
+          { it: "misterioso", en: "mysterious", alt: [], note: "'i' becomes 'y': mis-TEER-ee-us" },
+          { it: "generoso", en: "generous", alt: [], note: "JEN-er-us" },
+          { it: "nervoso", en: "nervous", alt: [], note: "NER-vus" },
+          { it: "meraviglioso", en: "marvellous", alt: ["marvelous"], note: "MAR-vel-us" },
+          { it: "ambizioso", en: "ambitious", alt: [], note: "am-BISH-us" },
+          { it: "delizioso", en: "delicious", alt: [], note: "de-LISH-us" }
+        ]
+      },
+      {
+        id: 8,
+        title: "Quality Nouns: -anza / -enza → -ance / -ence",
+        itSuffix: "-anza / -enza",
+        enSuffix: "-ance / -ence",
+        badgeColor: "emerald",
+        explanation: "Italian nouns ending in -anza keep the 'a' in English (-ance), while nouns ending in -enza keep the 'e' (-ence)!",
+        pairs: [
+          { it: "importanza", en: "importance", alt: [], note: "-anza → -ance: im-POR-tance" },
+          { it: "differenza", en: "difference", alt: [], note: "-enza → -ence: DIF-fer-ence" },
+          { it: "esperienza", en: "experience", alt: [], note: "ex-PEER-ee-ence" },
+          { it: "pazienza", en: "patience", alt: [], note: "'z' becomes 't': PAY-shence" },
+          { it: "distanza", en: "distance", alt: [], note: "DIS-tance" },
+          { it: "presenza", en: "presence", alt: [], note: "PREZ-ence" },
+          { it: "intelligenza", en: "intelligence", alt: [], note: "in-TEL-li-gence" },
+          { it: "eleganza", en: "elegance", alt: [], note: "EL-e-gance" }
+        ]
+      },
+      {
+        id: 9,
+        title: "Ideologies & People: -ismo / -ista → -ism / -ist",
+        itSuffix: "-ismo / -ista",
+        enSuffix: "-ism / -ist",
+        badgeColor: "indigo",
+        explanation: "Simply drop the final -o or -a! Italian -ismo becomes -ism, and -ista becomes -ist.",
+        pairs: [
+          { it: "turismo", en: "tourism", alt: [], note: "TOUR-izm" },
+          { it: "turista", en: "tourist", alt: [], note: "TOUR-ist" },
+          { it: "artista", en: "artist", alt: [], note: "AR-tist" },
+          { it: "ottimismo", en: "optimism", alt: [], note: "'tt' becomes 'pt': OP-ti-mizm" },
+          { it: "realista", en: "realist", alt: [], note: "REE-a-list" },
+          { it: "giornalista", en: "journalist", alt: [], note: "JUR-na-list" },
+          { it: "pianista", en: "pianist", alt: [], note: "PEE-a-nist" },
+          { it: "specialista", en: "specialist", alt: [], note: "SPESH-a-list" }
+        ]
+      },
+      {
+        id: 10,
+        title: "Places & Adjectives: -ario / -orio → -ary / -ory",
+        itSuffix: "-ario / -orio",
+        enSuffix: "-ary / -ory",
+        badgeColor: "blue",
+        explanation: "Italian -ario and -orio drop the final -o and change 'i' to 'y', creating -ary and -ory.",
+        pairs: [
+          { it: "necessario", en: "necessary", alt: [], note: "Single 'c', double 's': NES-es-ser-y" },
+          { it: "ordinario", en: "ordinary", alt: [], note: "OR-di-ner-y" },
+          { it: "dizionario", en: "dictionary", alt: [], note: "'z' becomes 't': DIK-shun-er-y" },
+          { it: "laboratorio", en: "laboratory", alt: [], note: "la-BOR-a-tree (UK) / LAB-ra-tor-y (US)" },
+          { it: "territorio", en: "territory", alt: [], note: "TER-ri-tor-y" },
+          { it: "obbligatorio", en: "obligatory", alt: [], note: "Single 'b': ob-LIG-a-tor-y" },
+          { it: "salario", en: "salary", alt: [], note: "SAL-a-ry" },
+          { it: "volontario", en: "voluntary", alt: [], note: "VOL-un-ter-y" }
+        ]
+      },
+      {
+        id: 11,
+        title: "Dynamic Adjectives: -ivo / -iva → -ive",
+        itSuffix: "-ivo / -iva",
+        enSuffix: "-ive",
+        badgeColor: "emerald",
+        explanation: "Italian adjectives ending in -ivo/-iva become -ive in English (pronounced with a short 'i' /ɪv/, not long 'ee').",
+        pairs: [
+          { it: "attivo", en: "active", alt: [], note: "'tt' becomes 'ct': AK-tiv" },
+          { it: "creativo", en: "creative", alt: [], note: "cree-AY-tiv" },
+          { it: "positivo", en: "positive", alt: [], note: "POZ-i-tiv" },
+          { it: "negativo", en: "negative", alt: [], note: "NEG-a-tiv" },
+          { it: "esclusivo", en: "exclusive", alt: [], note: "ex-KLOO-siv" },
+          { it: "effettivo", en: "effective", alt: [], note: "ef-FEK-tiv" },
+          { it: "alternativo", en: "alternative", alt: [], note: "al-TER-na-tiv" },
+          { it: "obiettivo", en: "objective", alt: [], note: "ob-JEK-tiv" }
+        ]
+      },
+      {
+        id: 12,
+        title: "Latin Verbs: -are / -icare / -izzare → -ate / -ify / -ize",
+        itSuffix: "-are / -icare / -izzare",
+        enSuffix: "-ate / -ify / -ize",
+        badgeColor: "indigo",
+        explanation: "Italian -are verbs often end in -ate in English; -ificare verbs become -ify; and -izzare verbs become -ize (or -ise in UK English).",
+        pairs: [
+          { it: "creare", en: "create", alt: [], note: "cree-AYT" },
+          { it: "comunicare", en: "communicate", alt: [], note: "com-MYOO-ni-kayt" },
+          { it: "organizzare", en: "organize", alt: ["organise"], note: "OR-ga-nize" },
+          { it: "identificare", en: "identify", alt: [], note: "i-DEN-ti-fy" },
+          { it: "semplificare", en: "simplify", alt: [], note: "SIM-pli-fy" },
+          { it: "celebrare", en: "celebrate", alt: [], note: "SEL-e-brayt" },
+          { it: "motivare", en: "motivate", alt: [], note: "MO-ti-vayt" },
+          { it: "esplorare", en: "explore", alt: [], note: "ex-PLOR" }
+        ]
+      }
+    ];
+
+    // False Friends Data
+    const FALSE_FRIENDS = [
+      {
+        itWord: "attualmente",
+        looksLike: "actually",
+        actualMeaningEn: "currently / at the moment",
+        trapMeaningIt: "in realtà / a dire il vero",
+        exampleEn: "I am currently living in Milan."
+      },
+      {
+        itWord: "eventualmente",
+        looksLike: "eventually",
+        actualMeaningEn: "possibly / if necessary",
+        trapMeaningIt: "alla fine / prima o poi",
+        exampleEn: "We can possibly meet tomorrow if needed."
+      },
+      {
+        itWord: "sensibile",
+        looksLike: "sensible",
+        actualMeaningEn: "sensitive",
+        trapMeaningIt: "ragionevole / assennato",
+        exampleEn: "She is very sensitive to cold weather."
+      },
+      {
+        itWord: "libreria",
+        looksLike: "library",
+        actualMeaningEn: "bookshop / bookstore",
+        trapMeaningIt: "biblioteca",
+        exampleEn: "I bought this novel at the local bookshop."
+      },
+      {
+        itWord: "fabbrica",
+        looksLike: "fabric",
+        actualMeaningEn: "factory",
+        trapMeaningIt: "tessuto / stoffa",
+        exampleEn: "They work in a modern car factory."
+      },
+      {
+        itWord: "educato",
+        looksLike: "educated",
+        actualMeaningEn: "polite / well-mannered",
+        trapMeaningIt: "istruito / colto",
+        exampleEn: "Her children are always very polite."
+      }
+    ];
+
+    // Quiz Questions Data
+    const QUIZ_QUESTIONS = [
+      {
+        category: "Rule 1 (-tà → -ty)",
+        prompt: "How do you say 'possibilità' in English?",
+        options: ["possibility", "possibilty", "possibilitate", "possibleness"],
+        correct: 0,
+        explanation: "Italian nouns ending in -tà transform into -ty: possibilità → possibility."
+      },
+      {
+        category: "Rule 7 (-oso → -ous)",
+        prompt: "Transform the Italian adjective 'pericoloso' or 'misterioso': what is the English word for 'misterioso'?",
+        options: ["misterious", "mysterious", "misterioso", "misteryful"],
+        correct: 1,
+        explanation: "Italian -oso becomes -ous, and Greek-root 'i' becomes 'y': misterioso → mysterious."
+      },
+      {
+        category: "False Friend Trap!",
+        prompt: "Be careful! How do you translate 'Attualmente lavoro a Roma' into natural English?",
+        options: ["Actually I work in Rome.", "Currently I work in Rome.", "Actively I work in Rome.", "Eventually I work in Rome."],
+        correct: 1,
+        explanation: "'Attualmente' means 'currently / at the moment'. 'Actually' means 'in realtà'!"
+      },
+      {
+        category: "Rule 8 (-anza vs -enza)",
+        prompt: "Which spelling is 100% correct for 'differenza' and 'importanza'?",
+        options: ["differance & importence", "difference & importance", "differenze & importanze", "differency & importancy"],
+        correct: 1,
+        explanation: "Italian -enza keeps the 'e' (difference), while -anza keeps the 'a' (importance)."
+      },
+      {
+        category: "Rule 12 (-ificare → -ify)",
+        prompt: "Using the verb transformation rule, what is 'semplificare' in English?",
+        options: ["semplificate", "simplify", "simplize", "semplify"],
+        correct: 1,
+        explanation: "Italian -ificare verbs become -ify in English: semplificare → simplify."
+      },
+      {
+        category: "Rule 2 (-co → -ic / -ical)",
+        prompt: "How is 'pubblico' spelled in English?",
+        options: ["pubblic", "public", "publical", "pubblick"],
+        correct: 1,
+        explanation: "English drops the double 'b' and uses -ic: pubblico → public."
+      },
+      {
+        category: "False Friend Trap!",
+        prompt: "If someone in English says 'That is a very sensible decision', what do they mean?",
+        options: ["Una decisione molto sensibile", "Una decisione molto ragionevole", "Una decisione molto sensitiva", "Una decisione molto semplice"],
+        correct: 1,
+        explanation: "'Sensible' means 'ragionevole / di buon senso'. 'Sensibile' is 'sensitive'!"
+      },
+      {
+        category: "Rule 10 (-ario → -ary)",
+        prompt: "Choose the exact English spelling for 'necessario':",
+        options: ["neccessary", "necessary", "necesary", "necessory"],
+        correct: 1,
+        explanation: "Remember: 1 Collar (c) and 2 Sleeves (ss) → necessary!"
+      },
+      {
+        category: "Rule 3 (-mente → -ly)",
+        prompt: "Transform 'assolutamente' into English:",
+        options: ["assolutely", "absolutely", "absolutly", "absolutelly"],
+        correct: 1,
+        explanation: "Italian 'ass-' corresponds to English 'abs-': assolutamente → absolutely."
+      },
+      {
+        category: "Spelling Shift (f → ph)",
+        prompt: "How does Italian 'fotografia' transform into English?",
+        options: ["fotography", "photography", "fotografia", "photografy"],
+        correct: 1,
+        explanation: "Classical Greek words keep 'ph' in English: fotografia → photography."
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & WEB SPEECH API (PRONUNCIATION ENGINE)
+    // =========================================================================
+    let speechRate = 1.0;
+    let hideEnglishMode = false;
+    let stats = {
+      listened: 0,
+      mastered: 0,
+      streak: 0
+    };
+
+    // Flatten all pairs for Shadowing & Typing drills
+    const ALL_PAIRS = SUFFIX_RULES.flatMap(rule =>
+      rule.pairs.map(pair => ({
+        ...pair,
+        ruleId: rule.id,
+        ruleTitle: rule.title,
+        pattern: `${rule.itSuffix} → ${rule.enSuffix}`
+      }))
+    );
+
+    let shadowDeck = [...ALL_PAIRS];
+    let shadowIndex = 0;
+
+    let drillDeck = [...ALL_PAIRS];
+    let currentDrillItem = null;
+    let drillAnswered = false;
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizTotalAnswered = 0;
+
+    function updateStatsUI() {
+      document.getElementById('statListened').textContent = stats.listened;
+      document.getElementById('statMastered').textContent = stats.mastered;
+      document.getElementById('statStreak').textContent = stats.streak;
+    }
+
+    function speakWord(text, customRate = null, buttonEl = null) {
+      if (!('speechSynthesis' in window)) {
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const preferredLang = document.getElementById('voiceAccentSelect').value;
+      utterance.lang = preferredLang;
+      utterance.rate = customRate !== null ? customRate : speechRate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchingVoice = voices.find(v => v.lang === preferredLang) ||
+                            voices.find(v => v.lang.startsWith('en'));
+      if (matchingVoice) {
+        utterance.voice = matchingVoice;
+      }
+
+      if (buttonEl) {
+        buttonEl.classList.add('speaking-pulse');
+        utterance.onend = () => buttonEl.classList.remove('speaking-pulse');
+        utterance.onerror = () => buttonEl.classList.remove('speaking-pulse');
+      }
+
+      window.speechSynthesis.speak(utterance);
+      stats.listened += 1;
+      updateStatsUI();
+    }
+
+    // Ensure voices load cleanly in Chrome/Safari
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 3. TAB 1: RENDER 12 GOLDEN RULES EXPLORER
+    // =========================================================================
+    function populateSelectMenus() {
+      const selects = ['ruleFilterSelect', 'shadowRuleSelect', 'drillRuleSelect'];
+      selects.forEach(selectId => {
+        const el = document.getElementById(selectId);
+        SUFFIX_RULES.forEach(rule => {
+          const opt = document.createElement('option');
+          opt.value = rule.id;
+          opt.textContent = `Rule ${rule.id}: ${rule.itSuffix} → ${rule.enSuffix}`;
+          el.appendChild(opt);
+        });
+      });
+    }
+
+    function renderRulesExplorer() {
+      const container = document.getElementById('rulesGridContainer');
+      const searchQuery = document.getElementById('ruleSearchInput').value.trim().toLowerCase();
+      const selectedRule = document.getElementById('ruleFilterSelect').value;
+
+      container.innerHTML = '';
+
+      const filteredRules = SUFFIX_RULES.filter(rule => {
+        if (selectedRule !== 'all' && String(rule.id) !== selectedRule) return false;
+        if (!searchQuery) return true;
+        const inHeader = rule.title.toLowerCase().includes(searchQuery) ||
+                         rule.itSuffix.toLowerCase().includes(searchQuery) ||
+                         rule.enSuffix.toLowerCase().includes(searchQuery);
+        const inPairs = rule.pairs.some(p =>
+          p.it.toLowerCase().includes(searchQuery) || p.en.toLowerCase().includes(searchQuery)
+        );
+        return inHeader || inPairs;
+      });
+
+      if (filteredRules.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-8 text-center text-slate-500">
+            No matching rules or words found for "${searchQuery}". Try another term!
+          </div>
+        `;
+        return;
+      }
+
+      filteredRules.forEach(rule => {
+        const badgeStyles = {
+          blue: "bg-blue-50 text-blue-700 border-blue-200",
+          emerald: "bg-emerald-50 text-emerald-700 border-emerald-200",
+          indigo: "bg-indigo-50 text-indigo-700 border-indigo-200"
+        }[rule.badgeColor] || "bg-blue-50 text-blue-700 border-blue-200";
+
+        const card = document.createElement('article');
+        card.className = "bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm flex flex-col justify-between hover:border-slate-300 transition";
+
+        const pairsHtml = rule.pairs.map(pair => {
+          const isHighlighted = searchQuery && (pair.it.toLowerCase().includes(searchQuery) || pair.en.toLowerCase().includes(searchQuery));
+          return `
+            <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${isHighlighted ? 'bg-amber-50 border-amber-300' : 'bg-slate-50/80 border-slate-200/70 hover:bg-blue-50/50 hover:border-blue-200'} transition">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 text-xs sm:text-sm">
+                  <span class="font-medium text-slate-600 truncate">${pair.it}</span>
+                  <span class="text-slate-400">→</span>
+                  <span class="english-target font-extrabold text-slate-900 ${hideEnglishMode ? 'blur-sm select-none cursor-pointer hover:blur-none' : ''}" title="${hideEnglishMode ? 'Hover or click speaker to reveal' : pair.note}">
+                    ${pair.en}
+                  </span>
+                </div>
+                <div class="text-[11px] text-slate-400 truncate">${pair.note}</div>
+              </div>
+
+              <button type="button"
+                onclick="speakWord('${pair.en.replace(/'/g, "\\'")}', null, this)"
+                class="shrink-0 w-8 h-8 rounded-lg bg-white border border-slate-200 text-blue-600 hover:bg-blue-600 hover:text-white hover:border-blue-600 flex items-center justify-center shadow-2xs transition"
+                title="Listen & Repeat: ${pair.en}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${badgeStyles}">
+                Rule ${rule.id}: ${rule.itSuffix} → ${rule.enSuffix}
+              </span>
+              <button type="button" onclick="launchShadowForRule(${rule.id})" class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 hover:underline">
+                Practice Deck →
+              </button>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-1.5">${rule.title}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">${rule.explanation}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${pairsHtml}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function launchShadowForRule(ruleId) {
+      document.getElementById('shadowRuleSelect').value = String(ruleId);
+      updateShadowDeck();
+      switchTab('shadowing');
+    }
+
+    // =========================================================================
+    // 4. TAB 2: LISTEN & REPEAT STUDIO (SHADOWING)
+    // =========================================================================
+    function updateShadowDeck() {
+      const selected = document.getElementById('shadowRuleSelect').value;
+      shadowDeck = selected === 'all'
+        ? [...ALL_PAIRS]
+        : ALL_PAIRS.filter(item => String(item.ruleId) === selected);
+      shadowIndex = 0;
+      renderShadowCard();
+    }
+
+    function renderShadowCard() {
+      if (shadowDeck.length === 0) return;
+      const item = shadowDeck[shadowIndex];
+      document.getElementById('shadowCardCounter').textContent = `Card ${shadowIndex + 1} of ${shadowDeck.length}`;
+      document.getElementById('shadowRuleBadge').textContent = `Rule ${item.ruleId}: ${item.pattern}`;
+      document.getElementById('shadowProgressBar').style.width = `${((shadowIndex + 1) / shadowDeck.length) * 100}%`;
+
+      document.getElementById('shadowItalianWord').textContent = item.it;
+      document.getElementById('shadowPatternHint').textContent = item.pattern;
+      document.getElementById('shadowEnglishWord').textContent = item.en;
+      document.getElementById('shadowPhoneticNote').textContent = item.note;
+    }
+
+    // =========================================================================
+    // 5. TAB 3: TRANSFORM & TYPE DRILL (ACTIVE RECALL)
+    // =========================================================================
+    function updateDrillDeck() {
+      const selected = document.getElementById('drillRuleSelect').value;
+      drillDeck = selected === 'all'
+        ? [...ALL_PAIRS]
+        : ALL_PAIRS.filter(item => String(item.ruleId) === selected);
+      pickNextDrillWord();
+    }
+
+    function pickNextDrillWord() {
+      drillAnswered = false;
+      const randomIdx = Math.floor(Math.random() * drillDeck.length);
+      currentDrillItem = drillDeck[randomIdx];
+
+      document.getElementById('drillHintBadge').textContent = `Rule ${currentDrillItem.ruleId}: Italian ${currentDrillItem.pattern} English`;
+      document.getElementById('drillItalianPrompt').textContent = currentDrillItem.it;
+      document.getElementById('drillSubHint').textContent = "Type the English cognate and press Enter";
+
+      const input = document.getElementById('drillAnswerInput');
+      input.value = '';
+      input.disabled = false;
+      input.className = "w-full text-center text-xl sm:text-2xl font-bold py-3.5 px-4 rounded-xl border-2 border-slate-300 focus:border-indigo-600 focus:outline-none transition";
+      input.focus();
+
+      const feedback = document.getElementById('drillFeedbackBox');
+      feedback.classList.add('hidden');
+      document.getElementById('drillCheckBtn').classList.remove('hidden');
+      document.getElementById('drillNextBtn').classList.add('hidden');
+    }
+
+    function evaluateDrillAnswer(e) {
+      e.preventDefault();
+      if (drillAnswered || !currentDrillItem) return;
+
+      const userRaw = document.getElementById('drillAnswerInput').value.trim().toLowerCase();
+      if (!userRaw) return;
+
+      const validAnswers = [currentDrillItem.en.toLowerCase(), ...currentDrillItem.alt.map(a => a.toLowerCase())];
+      const isCorrect = validAnswers.includes(userRaw);
+
+      drillAnswered = true;
+      const input = document.getElementById('drillAnswerInput');
+      const feedback = document.getElementById('drillFeedbackBox');
+      feedback.classList.remove('hidden');
+
+      if (isCorrect) {
+        stats.mastered += 1;
+        stats.streak += 1;
+        updateStatsUI();
+        input.className = "w-full text-center text-xl sm:text-2xl font-bold py-3.5 px-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 focus:outline-none";
+        feedback.className = "rounded-xl p-4 text-sm font-medium border bg-emerald-50 border-emerald-200 text-emerald-900 flex items-center justify-between gap-3";
+        feedback.innerHTML = `
+          <div>
+            <strong>Spot on!</strong> "${currentDrillItem.it}" → <strong>${currentDrillItem.en}</strong> (${currentDrillItem.note})
+          </div>
+          <button type="button" onclick="speakWord('${currentDrillItem.en.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">
+            Repeat Aloud 🔊
+          </button>
+        `;
+        speakWord(currentDrillItem.en);
+      } else {
+        stats.streak = 0;
+        updateStatsUI();
+        input.className = "w-full text-center text-xl sm:text-2xl font-bold py-3.5 px-4 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-900 focus:outline-none";
+        feedback.className = "rounded-xl p-4 text-sm font-medium border bg-rose-50 border-rose-200 text-rose-900 flex items-center justify-between gap-3";
+        feedback.innerHTML = `
+          <div>
+            <strong>Close!</strong> You wrote "<em>${userRaw}</em>". Correct spelling: <strong>${currentDrillItem.en}</strong> (${currentDrillItem.note})
+          </div>
+          <button type="button" onclick="speakWord('${currentDrillItem.en.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-bold hover:bg-rose-700">
+            Hear It 🔊
+          </button>
+        `;
+        speakWord(currentDrillItem.en);
+      }
+
+      document.getElementById('drillCheckBtn').classList.add('hidden');
+      document.getElementById('drillNextBtn').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. TAB 4: RAPID-FIRE PATTERN QUIZ
+    // =========================================================================
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizIndex % QUIZ_QUESTIONS.length];
+      document.getElementById('quizCategoryTag').textContent = q.category;
+      document.getElementById('quizQuestionNumber').textContent = `Question ${quizTotalAnswered + 1}`;
+      document.getElementById('quizPromptText').textContent = q.prompt;
+
+      const optionsGrid = document.getElementById('quizOptionsGrid');
+      optionsGrid.innerHTML = '';
+
+      const expBox = document.getElementById('quizExplanationBox');
+      expBox.classList.add('hidden');
+      document.getElementById('quizNextBtn').classList.add('hidden');
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = "quiz-opt-btn text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50 hover:bg-blue-50 hover:border-blue-300 font-semibold text-sm sm:text-base text-slate-800 transition";
+        btn.textContent = optText;
+        btn.onclick = () => handleQuizChoice(idx, btn);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function handleQuizChoice(selectedIdx, clickedBtn) {
+      const q = QUIZ_QUESTIONS[quizIndex % QUIZ_QUESTIONS.length];
+      const allBtns = document.querySelectorAll('.quiz-opt-btn');
+      allBtns.forEach(b => b.disabled = true);
+
+      quizTotalAnswered += 1;
+      const isCorrect = selectedIdx === q.correct;
+
+      if (isCorrect) {
+        quizScore += 1;
+        stats.mastered += 1;
+        stats.streak += 1;
+        clickedBtn.className = "quiz-opt-btn text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm sm:text-base text-emerald-900";
+      } else {
+        stats.streak = 0;
+        clickedBtn.className = "quiz-opt-btn text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-sm sm:text-base text-rose-900";
+        allBtns[q.correct].className = "quiz-opt-btn text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm sm:text-base text-emerald-900";
+      }
+
+      updateStatsUI();
+      document.getElementById('quizScoreDisplay').textContent = `${quizScore} / ${quizTotalAnswered}`;
+
+      const expBox = document.getElementById('quizExplanationBox');
+      expBox.classList.remove('hidden');
+      expBox.className = `rounded-xl p-4 text-sm border mb-5 ${isCorrect ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-amber-50 border-amber-200 text-amber-900'}`;
+      expBox.innerHTML = `<strong>${isCorrect ? 'Correct!' : 'Watch that pattern:'}</strong> ${q.explanation}`;
+
+      document.getElementById('quizNextBtn').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 7. TAB 5: RENDER FALSE FRIENDS
+    // =========================================================================
+    function renderFalseFriends() {
+      const grid = document.getElementById('falseFriendsGrid');
+      grid.innerHTML = FALSE_FRIENDS.map(ff => `
+        <div class="rounded-xl bg-rose-50/50 border border-rose-200/80 p-4 flex flex-col justify-between gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold uppercase text-rose-600">Italian:</span>
+              <span class="text-base font-extrabold text-slate-900">${ff.itWord}</span>
+            </div>
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-semibold">
+              Not "${ff.looksLike}"!
+            </span>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700">
+            <strong>Real English meaning:</strong> <span class="text-emerald-700 font-bold">${ff.actualMeaningEn}</span>
+            <span class="text-slate-500 block text-xs mt-0.5">( "${ff.looksLike}" actually means: <em>${ff.trapMeaningIt}</em> )</span>
+          </div>
+          <div class="bg-white rounded-lg px-3 py-2 border border-rose-100 flex items-center justify-between gap-2 text-xs">
+            <span class="italic text-slate-600">"${ff.exampleEn}"</span>
+            <button type="button" onclick="speakWord('${ff.exampleEn.replace(/'/g, "\\'")}')" class="shrink-0 text-blue-600 font-bold hover:underline">
+              Listen 🔊
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION & EVENT LISTENERS
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.remove('tab-inactive');
+          btn.classList.add('tab-active');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('tab-inactive');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      populateSelectMenus();
+      renderRulesExplorer();
+      renderShadowCard();
+      pickNextDrillWord();
+      renderQuizQuestion();
+      renderFalseFriends();
+
+      // Mode Tab Switching
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Global Speed Toggle
+      document.getElementById('globalSpeedBtn').addEventListener('click', () => {
+        speechRate = speechRate === 1.0 ? 0.72 : 1.0;
+        document.getElementById('globalSpeedLabel').textContent = speechRate === 1.0 ? '1.0x Normal' : '0.72x Slow';
+      });
+
+      // Reset Progress
+      document.getElementById('resetProgressBtn').addEventListener('click', () => {
+        stats = { listened: 0, mastered: 0, streak: 0 };
+        updateStatsUI();
+      });
+
+      // Explorer Search & Filter
+      document.getElementById('ruleSearchInput').addEventListener('input', renderRulesExplorer);
+      document.getElementById('ruleFilterSelect').addEventListener('change', renderRulesExplorer);
+
+      document.getElementById('toggleHideEnglishBtn').addEventListener('click', () => {
+        hideEnglishMode = !hideEnglishMode;
+        document.getElementById('toggleHideEnglishLabel').textContent = hideEnglishMode
+          ? 'Show All English'
+          : 'Hide English (Self-Test)';
+        renderRulesExplorer();
+      });
+
+      // Shadowing Controls
+      document.getElementById('shadowRuleSelect').addEventListener('change', updateShadowDeck);
+      document.getElementById('shadowPlayNormalBtn').addEventListener('click', function() {
+        speakWord(shadowDeck[shadowIndex].en, 1.0, this);
+      });
+      document.getElementById('shadowPlaySlowBtn').addEventListener('click', function() {
+        speakWord(shadowDeck[shadowIndex].en, 0.7, this);
+      });
+      document.getElementById('shadowAutoLoopBtn').addEventListener('click', function() {
+        const word = shadowDeck[shadowIndex].en;
+        const dot = document.getElementById('shadowAutoLoopDot');
+        dot.classList.replace('bg-slate-400', 'bg-emerald-500');
+        speakWord(word, 0.85, this);
+        setTimeout(() => speakWord(word, 0.95, this), 1400);
+        setTimeout(() => {
+          speakWord(word, 1.0, this);
+          setTimeout(() => dot.classList.replace('bg-emerald-500', 'bg-slate-400'), 1000);
+        }, 2800);
+      });
+
+      document.getElementById('shadowPrevBtn').addEventListener('click', () => {
+        shadowIndex = (shadowIndex - 1 + shadowDeck.length) % shadowDeck.length;
+        renderShadowCard();
+      });
+
+      document.getElementById('shadowNextMasteredBtn').addEventListener('click', () => {
+        stats.mastered += 1;
+        stats.streak += 1;
+        updateStatsUI();
+        shadowIndex = (shadowIndex + 1) % shadowDeck.length;
+        renderShadowCard();
+        speakWord(shadowDeck[shadowIndex].en);
+      });
+
+      document.getElementById('shadowShuffleBtn').addEventListener('click', () => {
+        shadowDeck.sort(() => Math.random() - 0.5);
+        shadowIndex = 0;
+        renderShadowCard();
+      });
+
+      // Typing Drill Controls
+      document.getElementById('drillRuleSelect').addEventListener('change', updateDrillDeck);
+      document.getElementById('drillForm').addEventListener('submit', evaluateDrillAnswer);
+      document.getElementById('drillNextBtn').addEventListener('click', pickNextDrillWord);
+      document.getElementById('drillSkipBtn').addEventListener('click', () => {
+        if (!currentDrillItem) return;
+        const feedback = document.getElementById('drillFeedbackBox');
+        feedback.classList.remove('hidden');
+        feedback.className = "rounded-xl p-4 text-sm font-medium border bg-slate-100 border-slate-300 text-slate-800 flex items-center justify-between gap-3";
+        feedback.innerHTML = `
+          <div><strong>Answer:</strong> "${currentDrillItem.it}" → <strong>${currentDrillItem.en}</strong> (${currentDrillItem.note})</div>
+          <button type="button" onclick="speakWord('${currentDrillItem.en.replace(/'/g, "\\'")}')" class="shrink-0 px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">Listen 🔊</button>
+        `;
+        speakWord(currentDrillItem.en);
+        drillAnswered = true;
+        document.getElementById('drillCheckBtn').classList.add('hidden');
+        document.getElementById('drillNextBtn').classList.remove('hidden');
+      });
+
+      // Quiz Controls
+      document.getElementById('quizNextBtn').addEventListener('click', () => {
+        quizIndex += 1;
+        renderQuizQuestion();
+      });
+    });
+  </script>
+</body>
+</html>

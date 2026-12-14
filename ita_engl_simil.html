@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Italian → English: Complete Prefix & Suffix Master Drill Sheet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    .masked-word {
+      filter: blur(5px);
+      background-color: #e2e8f0;
+      color: transparent;
+      user-select: none;
+      border-radius: 0.375rem;
+      padding: 0.1rem 0.45rem;
+      transition: all 0.18s ease;
+    }
+    .masked-word:hover {
+      background-color: #cbd5e1;
+    }
+    .revealed-word {
+      filter: none;
+      background-color: #fef3c7;
+      color: #0f172a;
+      border-radius: 0.375rem;
+      padding: 0.1rem 0.45rem;
+    }
+    .row-reading {
+      background-color: #eff6ff !important;
+      outline: 2px solid #3b82f6;
+      outline-offset: -2px;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11px !important;
+      }
+      .masked-word {
+        filter: none !important;
+        background-color: transparent !important;
+        color: #000000 !important;
+      }
+      .category-card {
+        break-inside: avoid;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        margin-bottom: 12px !important;
+      }
+      .drill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Sticky Drill-First Toolbar -->
+  <header class="no-print sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 space-y-2.5">
+      <!-- Top Row: Title, Accent, Print & Stats -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2.5 py-1 rounded-lg bg-gradient-to-r from-emerald-500 to-indigo-600 font-extrabold text-xs tracking-wider uppercase">
+            IT → EN Drill Sheet
+          </span>
+          <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">
+            Complete Prefix &amp; Suffix Master Drill Sheet <span class="text-slate-400 font-semibold hidden md:inline">(576 Word Pairs)</span>
+          </h1>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <!-- Accent Selector -->
+          <div class="flex items-center bg-slate-800 rounded-lg p-0.5 border border-slate-700">
+            <button type="button" id="accentUkBtn" class="px-2.5 py-1 rounded-md font-bold bg-blue-600 text-white transition">UK (en-GB)</button>
+            <button type="button" id="accentUsBtn" class="px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition">US (en-US)</button>
+          </div>
+
+          <!-- Speed Toggle -->
+          <button type="button" id="speedToggleBtn" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-slate-200 transition">
+            Speed: <span id="speedValueText" class="text-amber-400 font-bold">1.0x</span>
+          </button>
+
+          <!-- Print Clean Sheet -->
+          <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 font-semibold text-slate-200 transition flex items-center gap-1" title="Print clean 2-column drill sheets">
+            <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            <span>Print</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Masking Drill Controls, Shuffle & Live Search -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-800/80 text-xs">
+        <!-- Masking Modes -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-slate-400 font-semibold mr-1 hidden sm:inline">Drill Mask:</span>
+          <button type="button" data-mask="none" class="mask-btn px-2.5 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition">
+            Show Both
+          </button>
+          <button type="button" data-mask="english" class="mask-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+            Hide English (IT→EN)
+          </button>
+          <button type="button" data-mask="italian" class="mask-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition">
+            Hide Italian (EN→IT)
+          </button>
+          <button type="button" id="resetMaskBtn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800 text-amber-300 hover:bg-slate-700 border border-slate-700 transition" title="Re-mask any revealed words">
+            Re-Mask All
+          </button>
+        </div>
+
+        <!-- Shuffle & Search -->
+        <div class="flex flex-wrap items-center gap-2 flex-grow sm:flex-grow-0 justify-end">
+          <button type="button" id="shuffleAllBtn" class="px-2.5 py-1.5 rounded-lg font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            <span>Shuffle Sections</span>
+          </button>
+
+          <div class="relative w-full sm:w-56">
+            <input id="liveSearchInput" type="text" placeholder="Filter 576 pairs..." class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-white placeholder-slate-400 focus:outline-none focus:border-blue-400 text-xs">
+            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <button type="button" id="clearSearchBtn" class="hidden absolute right-2 top-1.5 text-slate-400 hover:text-white font-bold">✕</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Print Header (Visible Only on Paper/PDF) -->
+  <div class="hidden print:block max-w-7xl mx-auto px-4 pt-4 pb-2 border-b-2 border-slate-800">
+    <h1 class="text-xl font-extrabold">Italian → English: Complete Prefix &amp; Suffix Master Drill Sheet</h1>
+    <p class="text-xs text-slate-600">576 High-Frequency Cognate Pairs Split by Morphological Type • JW English</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 space-y-6">
+
+    <!-- Quick-Jump Filter & Part Switcher Bar -->
+    <section class="no-print bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-part="all" class="part-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition">
+            All 24 Categories (576)
+          </button>
+          <button type="button" data-part="suffix" class="part-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200 transition">
+            Part I: Suffixes (12 Types • 288)
+          </button>
+          <button type="button" data-part="prefix" class="part-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition">
+            Part II: Prefixes (12 Types • 288)
+          </button>
+        </div>
+
+        <div class="text-xs text-slate-500 font-medium">
+          Showing <strong id="visibleCountBadge" class="text-slate-900">576</strong> pairs • Click any row to hear &amp; reveal
+        </div>
+      </div>
+
+      <!-- Category Jump Pills -->
+      <div id="categoryPillsBar" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-100">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- PART I: SUFFIXES SECTION -->
+    <section id="partSuffixSection" class="space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-indigo-600 pb-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-indigo-600">Part I • Word Endings</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">12 Suffix Transformation Patterns (288 Pairs)</h2>
+        </div>
+        <a href="#partPrefixSection" class="no-print text-xs font-bold text-emerald-700 hover:underline">Jump to Part II: Prefixes ↓</a>
+      </div>
+
+      <div id="suffixGrid" class="drill-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+    <!-- PART II: PREFIXES SECTION -->
+    <section id="partPrefixSection" class="space-y-4 pt-4">
+      <div class="flex items-center justify-between border-b-2 border-emerald-600 pb-2">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Part II • Word Beginnings</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">12 Prefix Transformation Patterns (288 Pairs)</h2>
+        </div>
+        <a href="#partSuffixSection" class="no-print text-xs font-bold text-indigo-700 hover:underline">↑ Back to Part I: Suffixes</a>
+      </div>
+
+      <div id="prefixGrid" class="drill-grid grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Compact Footer with Requested Logo & Exact Contact Links -->
+  <footer class="no-print bg-slate-900 text-slate-300 border-t border-slate-800 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <!-- Brand Logo -->
+      <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:opacity-90 transition">
+        <img src="https://jiwynne72-tech.github.io/james/my%20logo%20en2.png" alt="JW English Logo" class="h-7 w-auto rounded bg-white/95 px-1.5 py-0.5 object-contain" onerror="this.style.display='none'">
+        <span class="font-semibold text-slate-200 tracking-tight">JW English</span>
+      </a>
+
+      <!-- Contact & Social Links with Logos -->
+      <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+        <!-- web -->
+        <a href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium">
+          <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>web</span>
+        </a>
+
+        <!-- email -->
+        <a href="mailto:jwenglish@outlook.it" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition font-medium">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          <span>email</span>
+        </a>
+
+        <!-- whatsapp -->
+        <a href="https://wa.me/393515316723" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-emerald-400 transition font-medium">
+          <svg class="w-3.5 h-3.5 text-emerald-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.477 1.331 4.991L2 22l5.188-1.361a9.927 9.927 0 0 0 4.843 1.258h.004c5.515 0 9.968-4.453 9.968-9.969A9.968 9.968 0 0 0 12.031 2zm5.822 14.287c-.246.693-1.433 1.326-1.984 1.408-.506.076-1.147.108-1.852-.116-.428-.136-.977-.318-1.681-.622-2.957-1.276-4.888-4.252-5.036-4.449-.147-.197-1.203-1.601-1.203-3.054 0-1.453.761-2.167 1.031-2.463.271-.296.59-.37.787-.37.197 0 .394.002.566.01.181.009.424-.069.663.506.246.591.836 2.044.91 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.148.172-.311.385-.444.517-.148.148-.302.308-.13.604.172.296.766 1.264 1.645 2.048 1.131 1.008 2.084 1.32 2.38 1.468.296.148.468.123.64-.074.173-.197.739-.862.936-1.158.197-.296.394-.246.665-.148.271.099 1.723.813 2.019.961.296.148.493.222.566.345.074.123.074.714-.172 1.407z"/></svg>
+          <span>whatsapp</span>
+        </a>
+
+        <!-- fb -->
+        <a href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-blue-400 transition font-medium">
+          <svg class="w-3.5 h-3.5 text-blue-500" fill="currentColor" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+          <span>fb</span>
+        </a>
+
+        <!-- linkedin -->
+        <a href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 hover:text-sky-400 transition font-medium">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>linkedin</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Master Drill Dataset & Interactive Engine -->
+  <script>
+    // =========================================================================
+    // 1. MASTER COGNATE DATASET (24 CATEGORIES x 24 PAIRS = 576 STRICT COGNATES)
+    // =========================================================================
+    const DRILL_CATEGORIES = [
+      // ------------------------- PART I: SUFFIXES (12) -------------------------
+      {
+        id: "suf-1",
+        part: "suffix",
+        code: "S1",
+        label: "-tà → -ty",
+        title: "1. Abstract Nouns: -tà → -ty",
+        pairs: [
+          ["libertà", "liberty"], ["città", "city"], ["università", "university"], ["realtà", "reality"],
+          ["società", "society"], ["qualità", "quality"], ["quantità", "quantity"], ["possibilità", "possibility"],
+          ["difficoltà", "difficulty"], ["attività", "activity"], ["capacità", "capacity"], ["responsabilità", "responsibility"],
+          ["opportunità", "opportunity"], ["personalità", "personality"], ["comunità", "community"], ["identità", "identity"],
+          ["sicurezza", "security"], ["curiosità", "curiosity"], ["creatività", "creativity"], ["priorità", "priority"],
+          ["autorità", "authority"], ["varietà", "variety"], ["necessità", "necessity"], ["onestà", "honesty"]
+        ]
+      },
+      {
+        id: "suf-2",
+        part: "suffix",
+        code: "S2",
+        label: "-co / -ca → -ic / -ical",
+        title: "2. Adjectives: -co / -ca → -ic / -ical",
+        pairs: [
+          ["pubblico", "public"], ["storico", "historical"], ["pratico", "practical"], ["economico", "economic"],
+          ["elettrico", "electric"], ["magico", "magic"], ["logico", "logical"], ["classico", "classic"],
+          ["automatico", "automatic"], ["fantastico", "fantastic"], ["politico", "political"], ["tecnico", "technical"],
+          ["medico", "medical"], ["fisico", "physical"], ["chimico", "chemical"], ["tipico", "typical"],
+          ["critico", "critical"], ["specifico", "specific"], ["dinamico", "dynamic"], ["tragico", "tragic"],
+          ["comico", "comic"], ["romantico", "romantic"], ["artistico", "artistic"], ["scientifico", "scientific"]
+        ]
+      },
+      {
+        id: "suf-3",
+        part: "suffix",
+        code: "S3",
+        label: "-mente → -ly",
+        title: "3. Adverbs of Manner: -mente → -ly",
+        pairs: [
+          ["finalmente", "finally"], ["naturalmente", "naturally"], ["esattamente", "exactly"], ["completamente", "completely"],
+          ["probabilmente", "probably"], ["certamente", " certamente / certainly".replace(" certamente / ", "")], ["specialmente", "specially"], ["rapidamente", "rapidly"],
+          ["chiaramente", "clearly"], ["facilmente", "easily"], ["semplicemente", "simply"], ["assolutamente", "absolutely"],
+          ["perfettamente", "perfectly"], ["generalmente", "generally"], ["normalmente", "normally"], ["recentemente", "recently"],
+          ["fortunatamente", "fortunately"], ["sfortunatamente", "unfortunately"], ["seriamente", "seriously"], ["direttamente", "directly"],
+          ["ovviamente", "obviously"], ["immediatamente", "immediately"], ["regolarmente", "regularly"], ["totalmente", "totally"]
+        ]
+      },
+      {
+        id: "suf-4",
+        part: "suffix",
+        code: "S4",
+        label: "-zione → -tion",
+        title: "4. Action & Concept Nouns: -zione → -tion",
+        pairs: [
+          ["informazione", "information"], ["situazione", "situation"], ["azione", "action"], ["nazione", "nation"],
+          ["stazione", "station"], ["soluzione", "solution"], ["attenzione", "attention"], ["educazione", "education"],
+          ["comunicazione", "communication"], ["organizzazione", "organization"], ["produzione", "production"], ["generazione", "generation"],
+          ["relazione", "relation"], ["condizione", "condition"], ["posizione", "position"], ["direzione", "direction"],
+          ["protezione", "protection"], ["tradizione", "tradition"], ["emozione", "emotion"], ["rivoluzione", "revolution"],
+          ["collezione", "collection"], ["descrizione", "description"], ["operazione", "operation"], ["costruzione", "construction"]
+        ]
+      },
+      {
+        id: "suf-5",
+        part: "suffix",
+        code: "S5",
+        label: "-sione → -sion",
+        title: "5. Process & State Nouns: -sione → -sion",
+        pairs: [
+          ["decisione", "decision"], ["televisione", "television"], ["versione", "version"], ["occasione", "occasion"],
+          ["impressione", "impression"], ["espressione", "expression"], ["discussione", "discussion"], ["confusione", "confusion"],
+          ["conclusione", "conclusion"], ["missione", "mission"], ["passione", "passion"], ["visione", "vision"],
+          ["tensione", "tension"], ["divisione", "division"], ["illusione", "illusion"], ["esplosione", "explosion"],
+          ["invasione", "invasion"], ["dimensione", "dimension"], ["sessione", "session"], ["precisione", "precision"],
+          ["revisione", "revision"], ["professione", "profession"], ["comprensione", "comprehension"], ["permissione", "permission"]
+        ]
+      },
+      {
+        id: "suf-6",
+        part: "suffix",
+        code: "S6",
+        label: "-bile → -ble",
+        title: "6. Capability Adjectives: -bile → -ble",
+        pairs: [
+          ["possibile", "possible"], ["impossibile", "impossible"], ["incredibile", "incredible"], ["terribile", "terrible"],
+          ["orribile", "horrible"], ["visibile", "visible"], ["invisibile", "invisible"], ["responsabile", "responsible"],
+          ["flessibile", "flexible"], ["probabile", "probable"], ["accettabile", "acceptable"], ["adorabile", "adorable"],
+          ["confortevole", "comfortable"], ["ragionevole", "reasonable"], ["variabile", "variable"], ["stabile", "stable"],
+          ["instabile", "unstable"], ["compatibile", "compatible"], ["accessibile", "accessible"], ["sensibile", "sensitive"],
+          ["ammirevole", "admirable"], ["memorabile", "memorable"], ["inevitabile", "inevitable"], ["indispensabile", "indispensable"]
+        ]
+      },
+      {
+        id: "suf-7",
+        part: "suffix",
+        code: "S7",
+        label: "-oso / -osa → -ous",
+        title: "7. Descriptive Adjectives: -oso / -osa → -ous",
+        pairs: [
+          ["famoso", "famous"], ["pericoloso", "dangerous"], ["curioso", "curious"], ["nervoso", "nervous"],
+          ["serio", "serious"], ["generoso", "generous"], ["delizioso", "delicious"], ["misterioso", "mysterious"],
+          ["ambizioso", "ambitious"], ["prezioso", "precious"], ["religioso", "religious"], ["meraviglioso", "marvellous"],
+          ["furioso", "furious"], ["glorioso", "glorious"], ["spazioso", "spacious"], ["sospettoso", "suspicious"],
+          ["ridicolo", "ridiculous"], ["ovvio", "obvious"], ["continuo", "continuous"], ["contagioso", "contagious"],
+          ["miracoloso", "miraculous"], ["disastroso", "disastrous"], ["avventuroso", "adventurous"], ["luminoso", "luminous"]
+        ]
+      },
+      {
+        id: "suf-8",
+        part: "suffix",
+        code: "S8",
+        label: "-anza / -enza → -ance / -ence",
+        title: "8. Quality Nouns: -anza / -enza → -ance / -ence",
+        pairs: [
+          ["importanza", "importance"], ["distanza", "distance"], ["differenza", "difference"], ["esperienza", "experience"],
+          ["pazienza", "patience"], ["intelligenza", "intelligence"], ["presenza", "presence"], ["assenza", "absence"],
+          ["silenzio", "silence"], ["violenza", "violence"], ["influenza", "influence"], ["scienza", "science"],
+          ["coscienza", "conscience"], ["emergenza", "emergency"], ["esistenza", "existence"], ["resistenza", "resistance"],
+          ["eleganza", "elegance"], ["tolleranza", "tolerance"], ["ignoranza", "ignorance"], ["abbondanza", "abundance"],
+          ["sostanza", "substance"], ["apparenza", "appearance"], ["preferenza", "preference"], ["conferenza", "conference"]
+        ]
+      },
+      {
+        id: "suf-9",
+        part: "suffix",
+        code: "S9",
+        label: "-ismo / -ista → -ism / -ist",
+        title: "9. Ideologies & People: -ismo / -ista → -ism / -ist",
+        pairs: [
+          ["turismo", "tourism"], ["turista", "tourist"], ["artista", "artist"], ["realista", "realist"],
+          ["realismo", "realism"], ["ottimismo", "optimism"], ["ottimista", "optimist"], ["pessimismo", "pessimism"],
+          ["pessimista", "pessimist"], ["giornalista", "journalist"], ["dentista", "dentist"], ["pianista", "pianist"],
+          ["chitarrista", "guitarist"], ["specialista", "specialist"], ["capitalismo", "capitalism"], ["socialismo", "socialism"],
+          ["idealismo", "idealism"], ["idealista", "idealist"], ["attivista", "activist"], ["ecologista", "ecologist"],
+          ["meccanismo", "mechanism"], ["organismo", "organism"], ["entusiasmo", "enthusiasm"], ["razzismo", "racism"]
+        ]
+      },
+      {
+        id: "suf-10",
+        part: "suffix",
+        code: "S10",
+        label: "-ario / -orio / -ia → -ary / -ory / -y",
+        title: "10. Places, Nouns & Adjectives: -ario / -orio / -ia → -ary / -ory / -y",
+        pairs: [
+          ["necessario", "necessary"], ["ordinario", "ordinary"], ["straordinario", "extraordinary"], ["temporaneo", "temporary"],
+          ["contrario", "contrary"], ["primario", "primary"], ["secondario", "secondary"], ["volontario", "voluntary"],
+          ["immaginario", "imaginary"], ["dizionario", "dictionary"], ["vocabolario", "vocabulary"], ["anniversario", "anniversary"],
+          ["salario", "salary"], ["segretario", "secretary"], ["militare", "military"], ["solitario", "solitary"],
+          ["storia", "history"], ["memoria", "memory"], ["vittoria", "victory"], ["territorio", "territory"],
+          ["laboratorio", "laboratory"], ["categoria", "category"], ["gloria", "glory"], ["teoria", "theory"]
+        ]
+      },
+      {
+        id: "suf-11",
+        part: "suffix",
+        code: "S11",
+        label: "-ivo / -iva → -ive",
+        title: "11. Dynamic Adjectives: -ivo / -iva → -ive",
+        pairs: [
+          ["attivo", "active"], ["passivo", "passive"], ["positivo", "positive"], ["negativo", "negative"],
+          ["creativo", "creative"], ["effettivo", "effective"], ["esclusivo", "exclusive"], ["inclusivo", "inclusive"],
+          ["intensivo", "intensive"], ["alternativo", "alternative"], ["relativo", "relative"], ["obiettivo", "objective"],
+          ["soggettivo", "subjective"], ["costruttivo", "constructive"], ["distruttivo", "destructive"], ["produttivo", "productive"],
+          ["competitivo", "competitive"], ["protettivo", "protective"], ["sensitivo", "sensitive"], ["progressivo", "progressive"],
+          ["aggressivo", "aggressive"], ["attrattivo", "attractive"], ["decisivo", "decisive"], ["espressivo", "expressive"]
+        ]
+      },
+      {
+        id: "suf-12",
+        part: "suffix",
+        code: "S12",
+        label: "-are / -icare / -izzare → -ate / -ify / -ize",
+        title: "12. Latin Verbs: -are / -icare / -izzare → -ate / -ify / -ize",
+        pairs: [
+          ["creare", "create"], ["celebrare", "celebrate"], ["comunicare", "communicate"], ["educare", "educate"],
+          ["separare", "separate"], ["decorare", "decorate"], ["operare", "operate"], ["partecipare", "participate"],
+          ["investigare", "investigate"], ["motivare", "motivate"], ["identificare", "identify"], ["giustificare", "justify"],
+          ["modificare", "modify"], ["notificare", "notify"], ["semplificare", "simplify"], ["verificare", "verify"],
+          ["classificare", "classify"], ["qualificare", "qualify"], ["organizzare", "organize"], ["realizzare", "realize"],
+          ["analizzare", "analyze"], ["criticare", "criticize"], ["memorizzare", "memorize"], ["visualizzare", "visualize"]
+        ]
+      },
+
+      // ------------------------- PART II: PREFIXES (12) -------------------------
+      {
+        id: "pre-1",
+        part: "prefix",
+        code: "P1",
+        label: "Ri- → Re-",
+        title: "1. Again / Back: Ri- → Re-",
+        pairs: [
+          ["ripetere", "repeat"], ["ritornare", "return"], ["rivedere", "review"], ["ricostruire", "reconstruct"],
+          ["riorganizzare", "reorganize"], ["ridurre", "reduce"], ["rifiutare", "refuse"], ["reagire", "react"],
+          ["riconoscere", "recognize"], ["recuperare", "recover"], ["riflettere", "reflect"], ["riformare", "reform"],
+          ["rigenerare", "regenerate"], ["reinstallare", "reinstall"], ["reinventare", "reinvent"], ["riciclare", "recycle"],
+          ["riprodurre", "reproduce"], ["risolvere", "resolve"], ["rispettare", "respect"], ["restaurare", "restore"],
+          ["restringere", "restrict"], ["riconsiderare", "reconsider"], ["riaprire", "reopen"], ["rinominare", "rename"]
+        ]
+      },
+      {
+        id: "pre-2",
+        part: "prefix",
+        code: "P2",
+        label: "Pre- → Pre-",
+        title: "2. Before / In Advance: Pre- → Pre-",
+        pairs: [
+          ["preparare", "prepare"], ["prevenire", "prevent"], ["predire", "predict"], ["preferire", "prefer"],
+          ["presentare", "present"], ["preservare", "preserve"], ["precedere", "precede"], ["predeterminare", "predetermine"],
+          ["preesistere", "preexist"], ["pregiudizio", "prejudice"], ["preliminare", "preliminary"], ["prematuro", "premature"],
+          ["preoccupare", "preoccupy"], ["preparazione", "preparation"], ["presentazione", "presentation"], ["prevenzione", "prevention"],
+          ["preistoria", "prehistory"], ["preistorico", "prehistoric"], ["prevalere", "prevail"], ["preselezione", "preselection"],
+          ["preconcetto", "preconception"], ["precondizione", "precondition"], ["prefisso", "prefix"], ["preludio", "prelude"]
+        ]
+      },
+      {
+        id: "pre-3",
+        part: "prefix",
+        code: "P3",
+        label: "Dis- / S- → Dis-",
+        title: "3. Opposite / Not / Apart: Dis- / S- → Dis-",
+        pairs: [
+          ["disaccordo", "disagreement"], ["scomparire", "disappear"], ["scoprire", "discover"], ["disonesto", "dishonest"],
+          ["disordine", "disorder"], ["disabilitare", "disable"], ["disconnettere", "disconnect"], ["scontento", "discontent"],
+          ["discontinuo", "discontinuous"], ["discreditare", "discredit"], ["discriminare", "discriminate"], ["disgusto", "disgust"],
+          ["disinfettare", "disinfect"], ["dislocare", "dislocate"], ["disobbedire", "disobey"], ["disorganizzato", "disorganized"],
+          ["disorientato", "disoriented"], ["disparità", "disparity"], ["disperato", "desperate"], ["dispiacere", "displease"],
+          ["disporre", "dispose"], ["disputare", "dispute"], ["dissolvere", "dissolve"], ["distrarre", "distract"]
+        ]
+      },
+      {
+        id: "pre-4",
+        part: "prefix",
+        code: "P4",
+        label: "In- / Im- / Il- / Ir-",
+        title: "4. Not / Opposite: In- / Im- / Il- / Ir-",
+        pairs: [
+          ["invisibile", "invisible"], ["incredibile", "incredible"], ["incompleto", "incomplete"], ["incorretto", "incorrect"],
+          ["indipendente", "independent"], ["indiretto", "indirect"], ["infinito", "infinite"], ["informale", "informal"],
+          ["insicuro", "insecure"], ["intollerante", "intolerant"], ["invalido", "invalid"], ["impossibile", "impossible"],
+          ["impaziente", "impatient"], ["imperfetto", "imperfect"], ["impersonale", "impersonal"], ["improbabile", "improbable"],
+          ["illegale", "illegal"], ["illeggibile", "illegible"], ["illogico", "illogical"], ["irrazionale", "irrational"],
+          ["irregolare", "irregular"], ["irresponsabile", "irresponsible"], ["irresistibile", "irresistible"], ["irreversibile", "irreversible"]
+        ]
+      },
+      {
+        id: "pre-5",
+        part: "prefix",
+        code: "P5",
+        label: "Inter- → Inter-",
+        title: "5. Between / Among: Inter- → Inter-",
+        pairs: [
+          ["internazionale", "international"], ["internet", "internet"], ["interagire", "interact"], ["interazione", "interaction"],
+          ["intercettare", "intercept"], ["intercontinentale", "intercontinental"], ["interesse", "interest"], ["interessante", "interesting"],
+          ["interferire", "interfere"], ["interiore", "interior"], ["intermedio", "intermediate"], ["intermittente", "intermittent"],
+          ["interno", "internal"], ["interpretare", "interpret"], ["interrogare", "interrogate"], ["interrompere", "interrupt"],
+          ["intersezione", "intersection"], ["intervallo", "interval"], ["intervenire", "intervene"], ["intervento", "intervention"],
+          ["intervista", "interview"], ["interdipendente", "interdependent"], ["interdisciplinare", "interdisciplinary"], ["interattivo", "interactive"]
+        ]
+      },
+      {
+        id: "pre-6",
+        part: "prefix",
+        code: "P6",
+        label: "Sovra- / Super- → Over- / Super-",
+        title: "6. Above / Too Much: Sovra- / Super- → Over- / Super-",
+        pairs: [
+          ["supermercato", "supermarket"], ["superiore", "superior"], ["supernaturale", "supernatural"], ["superpotenza", "superpower"],
+          ["supervisione", "supervision"], ["supervisore", "supervisor"], ["supereroe", "superhero"], ["superuomo", "superman"],
+          ["supersonico", "supersonic"], ["superstizione", "superstition"], ["sovrappeso", "overweight"], ["sovraccarico", "overload"],
+          ["sovrastimare", "overestimate"], ["sovrapproduzione", "overproduction"], ["sovrappopolazione", "overpopulation"], ["sovraesposizione", "overexposure"],
+          ["sovrapposizione", "overlap"], ["sopravvivere", "survive"], ["sorprendente", "surprising"], ["surplus", "surplus"],
+          ["superlativo", "superlative"], ["superstar", "superstar"], ["superstruttura", "superstructure"], ["sovrumano", "superhuman"]
+        ]
+      },
+      {
+        id: "pre-7",
+        part: "prefix",
+        code: "P7",
+        label: "Sotto- / Sub- → Under- / Sub-",
+        title: "7. Below / Beneath / Less: Sotto- / Sub- → Under- / Sub-",
+        pairs: [
+          ["sottolineare", "underline"], ["sottostimare", "underestimate"], ["sottosviluppato", "underdeveloped"], ["sottomarino", "submarine"],
+          ["subordinato", "subordinate"], ["suddividere", "subdivide"], ["subconscio", "subconscious"], ["substrato", "substrate"],
+          ["suburbano", "suburban"], ["sotterraneo", "underground"], ["sottotitolo", "subtitle"], ["sottoprodotto", "byproduct"],
+          ["sottocategoria", "subcategory"], ["sottocultura", "subculture"], ["sottogruppo", "subgroup"], ["sottomenu", "submenu"],
+          ["sottospecie", "subspecies"], ["sottostruttura", "substructure"], ["sottovalutare", "undervalue"], ["sottoalimentato", "undernourished"],
+          ["sottopagato", "underpaid"], ["soggetto", "subject"], ["sostanza", "substance"], ["sostituire", "substitute"]
+        ]
+      },
+      {
+        id: "pre-8",
+        part: "prefix",
+        code: "P8",
+        label: "Anti- → Anti-",
+        title: "8. Against / Opposed To: Anti- → Anti-",
+        pairs: [
+          ["antibiotico", "antibiotic"], ["antivirus", "antivirus"], ["anticorpo", "antibody"], ["antigelo", "antifreeze"],
+          ["antistress", "antistress"], ["antisociale", "antisocial"], ["antinucleare", "antinuclear"], ["antipatia", "antipathy"],
+          ["antiquato", "antiquated"], ["antisettico", "antiseptic"], ["antiterrorismo", "antiterrorism"], ["antidemocratico", "antidemocratic"],
+          ["antidoto", "antidote"], ["antieroe", "antihero"], ["antinfiammatorio", "anti-inflammatory"], ["antiossidante", "antioxidant"],
+          ["antipersona", "antipersonnel"], ["antisismico", "antiseismic"], ["antitetanico", "antitetanus"], ["antitumorale", "antitumor"],
+          ["anticonformista", "anticonformist"], ["anticoloniale", "anticolonial"], ["antimateria", "antimatter"], ["antiparticella", "antiparticle"]
+        ]
+      },
+      {
+        id: "pre-9",
+        part: "prefix",
+        code: "P9",
+        label: "Auto- → Auto- / Self-",
+        title: "9. Self: Auto- → Auto- / Self-",
+        pairs: [
+          ["automatico", "automatic"], ["automobile", "automobile"], ["autonomia", "autonomy"], ["autonomo", "autonomous"],
+          ["autografo", "autograph"], ["biografia / autobiografia", "autobiography"], ["autodidatta", "autodidact"], ["autofinanziamento", "self-financing"],
+          ["autocontrollo", "self-control"], ["autostima", "self-esteem"], ["autodifesa", "self-defense"], ["autodisciplina", "self-discipline"],
+          ["autosufficiente", "self-sufficient"], ["autocritica", "self-criticism"], ["autoironia", "self-irony"], ["autopromozione", "self-promotion"],
+          ["autoservizio", "self-service"], ["autosuggestione", "autosuggestion"], ["autogoverno", "self-government"], ["autoprodotto", "self-produced"],
+          ["autoregolazione", "self-regulation"], ["autoritratto", "self-portrait"], ["autosabotaggio", "self-sabotage"], ["autovalutazione", "self-evaluation"]
+        ]
+      },
+      {
+        id: "pre-10",
+        part: "prefix",
+        code: "P10",
+        label: "Multi- / Poli- → Multi- / Poly-",
+        title: "10. Many: Multi- / Poli- → Multi- / Poly-",
+        pairs: [
+          ["multiculturale", "multicultural"], ["multimediale", "multimedia"], ["multinazionale", "multinational"], ["multiplo", "multiple"],
+          ["moltiplicare", "multiply"], ["multicolore", "multicolored"], ["multidimensionale", "multidimensional"], ["multidisciplinare", "multidisciplinary"],
+          ["multifunzionale", "multifunctional"], ["multilingue", "multilingual"], ["multipiattaforma", "multiplatform"], ["multivitaminico", "multivitamin"],
+          ["poliglotta", "polyglot"], ["poligono", "polygon"], ["politecnico", "polytechnic"], ["poliestere", "polyester"],
+          ["polifonia", "polyphony"], ["polimero", "polymer"], ["polinesiano", "Polynesian"], ["polisillabo", "polysyllable"],
+          ["politeismo", "polytheism"], ["polivalente", "polyvalent"], ["poliuretano", "polyurethane"], ["poliedro", "polyhedron"]
+        ]
+      },
+      {
+        id: "pre-11",
+        part: "prefix",
+        code: "P11",
+        label: "Co- / Con- / Com- → Co- / Con- / Com-",
+        title: "11. Together / With: Co- / Con- / Com-",
+        pairs: [
+          ["cooperare", "cooperate"], ["cooperazione", "cooperation"], ["coordinare", "coordinate"], ["coesistere", "coexist"],
+          ["coincidere", "coincide"], ["collaborare", "collaborate"], ["collezione", "collection"], ["combinare", "combine"],
+          ["commedia", "comedy"], ["commento", "comment"], ["commercio", "commerce"], ["commissione", "commission"],
+          ["comunicare", "communicate"], ["comunità", "community"], ["compagno", "companion"], ["comparare", "compare"],
+          ["compatibile", "compatible"], ["compensare", "compensate"], ["competere", "compete"], ["completare", "complete"],
+          ["complicato", "complicated"], ["comporre", "compose"], ["concentrare", "concentrate"], ["concludere", "conclude"]
+        ]
+      },
+      {
+        id: "pre-12",
+        part: "prefix",
+        code: "P12",
+        label: "Trans- / Tras- → Trans-",
+        title: "12. Across / Beyond / Change: Trans- / Tras- → Trans-",
+        pairs: [
+          ["trasportare", "transport"], ["trasporto", "transport"], ["trasformare", "transform"], ["trasformazione", "transformation"],
+          ["tradurre", "translate"], ["traduzione", "translation"], ["trasferire", "transfer"], ["transazione", "transaction"],
+          ["transito", "transit"], ["transizione", "transition"], ["trasmettere", "transmit"], ["trasmissione", "transmission"],
+          ["trasparente", "transparent"], ["trasparenza", "transparency"], ["trapianto", "transplant"], ["trascrivere", "transcribe"],
+          ["trascrizione", "transcription"], ["trasfigurare", "transfigure"], ["trasfusione", "transfusion"], ["trasgredire", "transgress"],
+          ["transatlantico", "transatlantic"], ["transcontinentale", "transcontinental"], ["transnazionale", "transnational"], ["transistor", "transistor"]
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & SPEECH SYNTHESIS ENGINE
+    // =========================================================================
+    let currentAccent = 'en-GB';
+    let speechRate = 1.0;
+    let currentMask = 'none'; // 'none' | 'english' | 'italian'
+    let currentPartFilter = 'all'; // 'all' | 'suffix' | 'prefix'
+    let searchQuery = '';
+
+    // Auto-read section state
+    let activeAutoReadCatId = null;
+    let autoReadTimer = null;
+
+    function speakText(text, onComplete = null) {
+      if (!('speechSynthesis' in window)) {
+        if (onComplete) onComplete();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = currentAccent;
+      utterance.rate = speechRate;
+
+      const voices = window.speechSynthesis.getVoices();
+      const chosenVoice = voices.find(v => v.lang === currentAccent) ||
+                          voices.find(v => v.lang.startsWith('en'));
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+      }
+
+      if (onComplete) {
+        utterance.onend = () => onComplete();
+        utterance.onerror = () => onComplete();
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    // =========================================================================
+    // 3. RENDER CATEGORY JUMP PILLS & DRILL TABLES
+    // =========================================================================
+    function renderCategoryPills() {
+      const bar = document.getElementById('categoryPillsBar');
+      bar.innerHTML = DRILL_CATEGORIES.map(cat => {
+        const isSuf = cat.part === 'suffix';
+        const pillColor = isSuf
+          ? 'bg-indigo-50/70 text-indigo-800 border-indigo-200 hover:bg-indigo-100'
+          : 'bg-emerald-50/70 text-emerald-800 border-emerald-200 hover:bg-emerald-100';
+        return `
+          <a href="#cat-${cat.id}" class="px-2 py-1 rounded-lg border text-[11px] font-semibold transition ${pillColor}">
+            <span class="font-extrabold">${cat.code}:</span> ${cat.label}
+          </a>
+        `;
+      }).join('');
+    }
+
+    function renderAllSheets() {
+      const suffixGrid = document.getElementById('suffixGrid');
+      const prefixGrid = document.getElementById('prefixGrid');
+      const partSuffixSection = document.getElementById('partSuffixSection');
+      const partPrefixSection = document.getElementById('partPrefixSection');
+
+      partSuffixSection.classList.toggle('hidden', currentPartFilter === 'prefix');
+      partPrefixSection.classList.toggle('hidden', currentPartFilter === 'suffix');
+
+      suffixGrid.innerHTML = '';
+      prefixGrid.innerHTML = '';
+
+      let totalVisiblePairs = 0;
+
+      DRILL_CATEGORIES.forEach(cat => {
+        if (currentPartFilter !== 'all' && cat.part !== currentPartFilter) return;
+
+        const filteredPairs = cat.pairs.filter(([it, en]) => {
+          if (!searchQuery) return true;
+          return it.toLowerCase().includes(searchQuery) ||
+                 en.toLowerCase().includes(searchQuery) ||
+                 cat.label.toLowerCase().includes(searchQuery);
+        });
+
+        if (filteredPairs.length === 0) return;
+        totalVisiblePairs += filteredPairs.length;
+
+        const isSuffix = cat.part === 'suffix';
+        const headerAccent = isSuffix
+          ? 'bg-indigo-50/90 border-indigo-200 text-indigo-950'
+          : 'bg-emerald-50/90 border-emerald-200 text-emerald-950';
+        const badgeAccent = isSuffix
+          ? 'bg-indigo-600 text-white'
+          : 'bg-emerald-600 text-white';
+
+        const isAutoReadingThis = activeAutoReadCatId === cat.id;
+
+        const rowsHtml = filteredPairs.map(([it, en], idx) => {
+          const itClass = currentMask === 'italian' ? 'masked-word' : '';
+          const enClass = currentMask === 'english' ? 'masked-word' : '';
+          const safeEn = en.replace(/'/g, "\\'");
+          const zebraBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50/70';
+
+          return `
+            <tr data-cat="${cat.id}" data-en="${en}" onclick="handleRowClick(this, '${safeEn}')" class="drill-row ${zebraBg} hover:bg-blue-50/80 border-b border-slate-100 last:border-b-0 cursor-pointer transition group">
+              <td class="py-1.5 px-3 w-1/2 border-r border-slate-200/70 text-xs sm:text-sm font-medium text-slate-700">
+                <span class="it-cell inline-block ${itClass}">${it}</span>
+              </td>
+              <td class="py-1.5 px-3 w-1/2 text-xs sm:text-sm font-bold text-slate-900">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="en-cell inline-block ${enClass}">${en}</span>
+                  <button type="button" aria-label="Listen to ${en}" class="no-print shrink-0 w-6 h-6 rounded-md bg-slate-100 group-hover:bg-blue-600 text-slate-500 group-hover:text-white flex items-center justify-center transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        const card = document.createElement('article');
+        card.id = `cat-${cat.id}`;
+        card.className = "category-card scroll-mt-28 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col";
+
+        card.innerHTML = `
+          <div class="px-3.5 py-2.5 border-b ${headerAccent} flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${badgeAccent} shrink-0">${cat.code}</span>
+              <h3 class="text-xs sm:text-sm font-extrabold truncate" title="${cat.title}">${cat.title}</h3>
+            </div>
+            <div class="no-print flex items-center gap-1.5 shrink-0">
+              <span class="text-[11px] font-semibold opacity-70 hidden sm:inline">${filteredPairs.length}</span>
+              <button type="button" onclick="toggleAutoReadSection('${cat.id}')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 ${isAutoReadingThis ? 'bg-rose-600 text-white animate-pulse' : 'bg-white/90 hover:bg-white text-slate-800 border border-slate-300/80 shadow-2xs'}">
+                <span>${isAutoReadingThis ? '⏹ Stop' : '▶ Auto-Read'}</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="bg-slate-100/90 border-b border-slate-200 text-[10px] font-extrabold uppercase tracking-wider text-slate-500">
+                  <th class="py-1.5 px-3 w-1/2 border-r border-slate-200">Italiano</th>
+                  <th class="py-1.5 px-3 w-1/2">English (Click to Hear / Reveal)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+            </table>
+          </div>
+        `;
+
+        if (isSuffix) {
+          suffixGrid.appendChild(card);
+        } else {
+          prefixGrid.appendChild(card);
+        }
+      });
+
+      document.getElementById('visibleCountBadge').textContent = totalVisiblePairs;
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE DRILL ACTIONS (REVEAL, SPEAK, AUTO-READ, SHUFFLE)
+    // =========================================================================
+    function handleRowClick(rowEl, englishWord) {
+      // Unmask any masked cell in this row
+      const maskedEls = rowEl.querySelectorAll('.masked-word');
+      maskedEls.forEach(el => {
+        el.classList.remove('masked-word');
+        el.classList.add('revealed-word');
+      });
+
+      // Speak English word
+      speakText(englishWord);
+    }
+
+    function stopAutoRead() {
+      activeAutoReadCatId = null;
+      if (autoReadTimer) {
+        clearTimeout(autoReadTimer);
+        autoReadTimer = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      document.querySelectorAll('.row-reading').forEach(r => r.classList.remove('row-reading'));
+    }
+
+    function toggleAutoReadSection(catId) {
+      if (activeAutoReadCatId === catId) {
+        stopAutoRead();
+        renderAllSheets();
+        return;
+      }
+
+      stopAutoRead();
+      activeAutoReadCatId = catId;
+      renderAllSheets();
+
+      const rows = Array.from(document.querySelectorAll(`tr.drill-row[data-cat="${catId}"]`));
+      let index = 0;
+
+      function readNextRow() {
+        if (activeAutoReadCatId !== catId || index >= rows.length) {
+          stopAutoRead();
+          renderAllSheets();
+          return;
+        }
+
+        document.querySelectorAll('.row-reading').forEach(r => r.classList.remove('row-reading'));
+        const row = rows[index];
+        row.classList.add('row-reading');
+        row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        // Reveal if masked
+        row.querySelectorAll('.masked-word').forEach(el => {
+          el.classList.remove('masked-word');
+          el.classList.add('revealed-word');
+        });
+
+        const word = row.dataset.en;
+        speakText(word, () => {
+          // Pause 1.1 seconds between words so learner can repeat aloud
+          autoReadTimer = setTimeout(() => {
+            index += 1;
+            readNextRow();
+          }, 1100);
+        });
+      }
+
+      readNextRow();
+    }
+
+    function shuffleAllCategories() {
+      stopAutoRead();
+      DRILL_CATEGORIES.forEach(cat => {
+        for (let i = cat.pairs.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cat.pairs[i], cat.pairs[j]] = [cat.pairs[j], cat.pairs[i]];
+        }
+      });
+      renderAllSheets();
+    }
+
+    // =========================================================================
+    // 5. EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCategoryPills();
+      renderAllSheets();
+
+      // Accent Toggle (UK vs US)
+      const ukBtn = document.getElementById('accentUkBtn');
+      const usBtn = document.getElementById('accentUsBtn');
+
+      ukBtn.addEventListener('click', () => {
+        currentAccent = 'en-GB';
+        ukBtn.className = 'px-2.5 py-1 rounded-md font-bold bg-blue-600 text-white transition';
+        usBtn.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      });
+
+      usBtn.addEventListener('click', () => {
+        currentAccent = 'en-US';
+        usBtn.className = 'px-2.5 py-1 rounded-md font-bold bg-blue-600 text-white transition';
+        ukBtn.className = 'px-2.5 py-1 rounded-md font-semibold text-slate-300 hover:text-white transition';
+      });
+
+      // Speech Speed Toggle
+      document.getElementById('speedToggleBtn').addEventListener('click', () => {
+        speechRate = speechRate === 1.0 ? 0.72 : 1.0;
+        document.getElementById('speedValueText').textContent = speechRate === 1.0 ? '1.0x' : '0.72x';
+      });
+
+      // Drill Masking Buttons
+      document.querySelectorAll('.mask-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMask = btn.dataset.mask;
+          document.querySelectorAll('.mask-btn').forEach(b => {
+            if (b.dataset.mask === currentMask) {
+              b.className = 'mask-btn px-2.5 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition';
+            } else {
+              b.className = 'mask-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition';
+            }
+          });
+          renderAllSheets();
+        });
+      });
+
+      // Re-mask All
+      document.getElementById('resetMaskBtn').addEventListener('click', () => {
+        if (currentMask === 'none') {
+          currentMask = 'english';
+          document.querySelectorAll('.mask-btn').forEach(b => {
+            b.className = b.dataset.mask === 'english'
+              ? 'mask-btn px-2.5 py-1.5 rounded-lg font-bold bg-emerald-600 text-white transition'
+              : 'mask-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition';
+          });
+        }
+        renderAllSheets();
+      });
+
+      // Shuffle Button
+      document.getElementById('shuffleAllBtn').addEventListener('click', shuffleAllCategories);
+
+      // Part Filter Buttons
+      document.querySelectorAll('.part-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentPartFilter = btn.dataset.part;
+          document.querySelectorAll('.part-filter-btn').forEach(b => {
+            if (b.dataset.part === currentPartFilter) {
+              b.className = 'part-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 text-white transition';
+            } else if (b.dataset.part === 'suffix') {
+              b.className = 'part-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200 transition';
+            } else if (b.dataset.part === 'prefix') {
+              b.className = 'part-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-200 transition';
+            } else {
+              b.className = 'part-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition';
+            }
+          });
+          renderAllSheets();
+        });
+      });
+
+      // Live Search Filter
+      const searchInput = document.getElementById('liveSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value.trim().toLowerCase();
+        clearBtn.classList.toggle('hidden', searchQuery.length === 0);
+        renderAllSheets();
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        clearBtn.classList.add('hidden');
+        renderAllSheets();
+      });
+    });
+  </script>
+</body>
+</html>
