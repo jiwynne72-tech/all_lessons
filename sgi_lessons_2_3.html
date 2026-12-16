@@ -467,6 +467,117 @@
   footer a:hover {
     text-decoration: underline;
   }
+
+  /* Drill Exercises Section */
+  .tab-btn.drill-tab {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #92400e;
+  }
+  .tab-btn.drill-tab:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .tab-btn.drill-tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(180, 83, 9, 0.25);
+  }
+  .tab-btn.drill-tab.active span {
+    color: #fef3c7;
+  }
+  section.drill-section {
+    border-top: 4px solid var(--gold);
+  }
+  .drill-pill {
+    background: var(--gold-light);
+    color: var(--gold);
+    border: 1px solid #fcd34d;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .drill-pill:hover {
+    background: #fde68a;
+  }
+  .drill-type-badge {
+    display: inline-block;
+    background: var(--gold-light);
+    color: var(--gold);
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+  }
+  .drill-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .drill-row {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.95rem;
+  }
+  .drill-row-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 260px;
+  }
+  .drill-num {
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 26px;
+  }
+  .drill-hint {
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-style: italic;
+  }
+  .drill-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .btn-reveal {
+    background: var(--gold-light);
+    border: 1px solid #f59e0b;
+    color: #92400e;
+  }
+  .btn-reveal:hover {
+    background: #fde68a;
+  }
+  .ans-key {
+    display: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .show-keys .ans-key {
+    display: inline-block;
+  }
+
 </style>
 </head>
 <body>
@@ -495,6 +606,10 @@
     <button class="tab-btn" id="btn-l3" onclick="switchLesson('lesson3')">
       Lezione 3 — Mercoledì 16 Dicembre
       <span>Ore 1–3: Ripasso Lezioni 1–2 + Passato (Yesterday) &amp; Racconti</span>
+    </button>
+    <button class="tab-btn drill-tab" id="btn-drills" onclick="switchLesson('drills')">
+      🎯 Drill Exercises (125 Frasi)
+      <span>Allenamento intensivo diviso per sezione &amp; tipologia (25 × 5)</span>
     </button>
   </div>
 
@@ -1229,6 +1344,1774 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- DRILL EXERCISES MODULE (125 SENTENCES BY SECTION & TYPE)  -->
+  <!-- ========================================================= -->
+  <div id="drills" class="lesson-module">
+    <div class="hour-bar">
+      <a href="#drill-sec1" class="drill-pill">Sezione 1: Ripasso Lezione 1</a>
+      <a href="#drill-sec2" class="drill-pill">Sezione 2: Orari & Daily Routine</a>
+      <a href="#drill-sec3" class="drill-pill">Sezione 3: Present Simple: He / She & Domande</a>
+      <a href="#drill-sec4" class="drill-pill">Sezione 4: Simple Past: Was / Were & Verbi Regolari</a>
+      <a href="#drill-sec5" class="drill-pill">Sezione 5: Verbi Irregolari & Domande con DID</a>
+    </div>
+    <section id="drill-sec1" class="drill-section">
+      <span class="step-tag recap-tag">Sezione 1 — Ripasso Lezione 1 (Basi) — 25 Frasi</span>
+      <h2>To Be (Età & Stati Fisici), Like + -ING & Preposizioni Fisse</h2>
+      <p class="intro-it">Ripeti ad alta voce con 🔊 e completa tutte le 25 frasi. Obiettivo: eliminare per sempre 'I have hungry', 'go to home' e 'I like read'.</p>
+      <div class="exercise-box" id="ex-drill-1a">
+        <span class="drill-type-badge">Tipo A — Scelta Rapida (10 frasi)</span>
+        <h4>Scegli la forma corretta (To Be vs Have, -ING, Preposizioni)</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>My brother</span>
+              <select data-ans="is"><option value="">-- scegli --</option><option value="is">is</option><option value="has">has</option></select>
+              <span>32 years old.</span>
+              <span class="ans-key">✓ is</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Mio fratello ha 32 anni.)</span>
+              <button type="button" class="speak-btn" onclick="speak('My brother is 32 years old.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>After work, I always go</span>
+              <select data-ans="home"><option value="">-- scegli --</option><option value="home">home</option><option value="to home">to home</option></select>
+              <span>at 6:30.</span>
+              <span class="ans-key">✓ home</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Vado a casa alle 18:30.)</span>
+              <button type="button" class="speak-btn" onclick="speak('After work, I always go home at 6:30.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>We are very</span>
+              <select data-ans="hungry"><option value="">-- scegli --</option><option value="hungry">hungry</option><option value="angry">angry</option></select>
+              <span>— let's eat pizza!</span>
+              <span class="ans-key">✓ hungry</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Abbiamo molta fame!)</span>
+              <button type="button" class="speak-btn" onclick="speak('We are very hungry — let\'s eat pizza!')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>Do you like</span>
+              <select data-ans="cooking"><option value="">-- scegli --</option><option value="cooking">cooking</option><option value="cook">cook</option></select>
+              <span>Italian food?</span>
+              <span class="ans-key">✓ cooking</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Ti piace cucinare?)</span>
+              <button type="button" class="speak-btn" onclick="speak('Do you like cooking Italian food?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>She listens</span>
+              <select data-ans="to"><option value="">-- scegli --</option><option value="to">to</option><option value="at">at</option></select>
+              <span>the radio in the car.</span>
+              <span class="ans-key">✓ to</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Ascolta la radio in auto.)</span>
+              <button type="button" class="speak-btn" onclick="speak('She listens to the radio in the car.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>Please</span>
+              <select data-ans="put on"><option value="">-- scegli --</option><option value="put on">put on</option><option value="take">take</option></select>
+              <span>your coat, it's cold!</span>
+              <span class="ans-key">✓ put on</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Mettiti il cappotto!)</span>
+              <button type="button" class="speak-btn" onclick="speak('Please put on your coat, it\'s cold!')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>The boss is very</span>
+              <select data-ans="angry"><option value="">-- scegli --</option><option value="angry">angry</option><option value="hungry">hungry</option></select>
+              <span>because we are late.</span>
+              <span class="ans-key">✓ angry</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Il capo è molto arrabbiato.)</span>
+              <button type="button" class="speak-btn" onclick="speak('The boss is very angry because we are late.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>I</span>
+              <select data-ans="am"><option value="">-- scegli --</option><option value="am">am</option><option value="have">have</option></select>
+              <span>thirsty — can I have some water?</span>
+              <span class="ans-key">✓ am</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Ho sete.)</span>
+              <button type="button" class="speak-btn" onclick="speak('I am thirsty — can I have some water?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>They like</span>
+              <select data-ans="walking"><option value="">-- scegli --</option><option value="walking">walking</option><option value="walk">walk</option></select>
+              <span>in the mountains on Sunday.</span>
+              <span class="ans-key">✓ walking</span>
+            </div>
+            <div>
+              <span class="drill-hint">(A loro piace camminare.)</span>
+              <button type="button" class="speak-btn" onclick="speak('They like walking in the mountains on Sunday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>I go to the cinema</span>
+              <select data-ans="with"><option value="">-- scegli --</option><option value="with">with</option><option value="whit">whit</option></select>
+              <span>my sister.</span>
+              <span class="ans-key">✓ with</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Vado al cinema con mia sorella.)</span>
+              <button type="button" class="speak-btn" onclick="speak('I go to the cinema with my sister.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-1a')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-1a')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-1a', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-1b">
+        <span class="drill-type-badge">Tipo B — Completamento Guidato (10 frasi)</span>
+        <h4>Scrivi la parola mancante (verbo + -ing, stato fisico o preposizione)</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>I am</span>
+              <input type="text" data-ans="tired" placeholder="sono stanco" size="10">
+              <span>today because I worked a lot.</span>
+              <span class="ans-key">✓ tired</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I am tired today because I worked a lot.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>Marco likes</span>
+              <input type="text" data-ans="reading" placeholder="read + ing" size="10">
+              <span>the newspaper in the morning.</span>
+              <span class="ans-key">✓ reading</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Marco likes reading the newspaper in the morning.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>How old</span>
+              <input type="text" data-ans="are" placeholder="verbo essere (tu)" size="10">
+              <span>you? — I am 41.</span>
+              <span class="ans-key">✓ are</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('How old are you? I am 41.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>Every morning I brush my</span>
+              <input type="text" data-ans="teeth" placeholder="denti" size="10">
+              <span>after breakfast.</span>
+              <span class="ans-key">✓ teeth</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Every morning I brush my teeth after breakfast.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>Before work, I take a</span>
+              <input type="text" data-ans="shower" placeholder="doccia" size="10">
+              <span>.</span>
+              <span class="ans-key">✓ shower</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Before work, I take a shower.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>We don't like</span>
+              <input type="text" data-ans="driving" placeholder="drive + ing" size="10">
+              <span>in heavy traffic.</span>
+              <span class="ans-key">✓ driving</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('We do not like driving in heavy traffic.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>What time do you go</span>
+              <input type="text" data-ans="home" placeholder="a casa (senza 'to')" size="10">
+              <span>?</span>
+              <span class="ans-key">✓ home</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('What time do you go home?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>My children</span>
+              <input type="text" data-ans="are" placeholder="hanno (verbo essere)" size="10">
+              <span>8 and 11 years old.</span>
+              <span class="ans-key">✓ are</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('My children are 8 and 11 years old.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>Can you</span>
+              <input type="text" data-ans="repeat" placeholder="ripetere" size="10">
+              <span>, please? I don't understand.</span>
+              <span class="ans-key">✓ repeat</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Can you repeat, please? I do not understand.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>She likes</span>
+              <input type="text" data-ans="listening" placeholder="listen + ing" size="12">
+              <span>to English podcasts.</span>
+              <span class="ans-key">✓ listening</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('She likes listening to English podcasts.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-1b')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-1b')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-1b', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-1c">
+        <span class="drill-type-badge">Tipo C — Traduzione Attiva IT → EN (5 frasi)</span>
+        <h4>Traduci la parola o espressione chiave dall'italiano all'inglese</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>Ho fame e ho sete → I am</span>
+              <input type="text" data-ans="hungry and thirsty" placeholder="affamato e assetato" size="21">
+              <span>.</span>
+              <span class="ans-key">✓ hungry and thirsty</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I am hungry and thirsty.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>Come si scrive il tuo nome? → How do you</span>
+              <input type="text" data-ans="spell" placeholder="compitare/scrivere" size="10">
+              <span>your name?</span>
+              <span class="ans-key">✓ spell</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('How do you spell your name?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>Mi piace portare a spasso il cane → I like</span>
+              <input type="text" data-ans="walking the dog" placeholder="walking the dog" size="18">
+              <span>.</span>
+              <span class="ans-key">✓ walking the dog</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I like walking the dog.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>Sbrigati, altrimenti perdiamo il treno → Hurry up,</span>
+              <input type="text" data-ans="otherwise" placeholder="altrimenti" size="12">
+              <span>we miss the train.</span>
+              <span class="ans-key">✓ otherwise</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Hurry up, otherwise we miss the train.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>Mia madre ha 65 anni → My mother</span>
+              <input type="text" data-ans="is 65" placeholder="is + numero" size="10">
+              <span>years old.</span>
+              <span class="ans-key">✓ is 65</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('My mother is 65 years old.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-1c')">Controlla (5 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-1c')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-1c', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+    </section>
+    <section id="drill-sec2" class="drill-section">
+      <span class="step-tag recap-tag">Sezione 2 — Orari & Daily Routine — 25 Frasi</span>
+      <h2>Telling the Time, Preposizioni (AT / IN THE) & Azioni Quotidiane</h2>
+      <p class="intro-it">25 frasi ad alta frequenza per automatizzare l'ora e le parti della giornata senza esitazioni.</p>
+      <div class="exercise-box" id="ex-drill-2a">
+        <span class="drill-type-badge">Tipo A — Scelta Rapida: Preposizioni & Orari (10 frasi)</span>
+        <h4>Scegli AT, IN THE o l'ora corretta</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>I usually wake up</span>
+              <select data-ans="at"><option value="">-- scegli --</option><option value="at">at</option><option value="in">in</option><option value="on">on</option></select>
+              <span>6:45.</span>
+              <span class="ans-key">✓ at</span>
+            </div>
+            <div>
+              <span class="drill-hint">(alle 6:45)</span>
+              <button type="button" class="speak-btn" onclick="speak('I usually wake up at 6:45.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>We have a meeting</span>
+              <select data-ans="in the morning"><option value="">-- scegli --</option><option value="in the morning">in the morning</option><option value="at the morning">at the morning</option></select>
+              <span>.</span>
+              <span class="ans-key">✓ in the morning</span>
+            </div>
+            <div>
+              <span class="drill-hint">(di mattina)</span>
+              <button type="button" class="speak-btn" onclick="speak('We have a meeting in the morning.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>7:30 in inglese si dice: It's</span>
+              <select data-ans="half past seven"><option value="">-- scegli --</option><option value="half past seven">half past seven</option><option value="half to seven">half to seven</option></select>
+              <span>.</span>
+              <span class="ans-key">✓ half past seven</span>
+            </div>
+            <div>
+              <span class="drill-hint">(le sette e mezza)</span>
+              <button type="button" class="speak-btn" onclick="speak('7:30 in inglese si dice: It\'s half past seven.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>I never drink coffee</span>
+              <select data-ans="at night"><option value="">-- scegli --</option><option value="at night">at night</option><option value="in night">in night</option></select>
+              <span>.</span>
+              <span class="ans-key">✓ at night</span>
+            </div>
+            <div>
+              <span class="drill-hint">(di notte)</span>
+              <button type="button" class="speak-btn" onclick="speak('I never drink coffee at night.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>10:15 in inglese si dice: It's</span>
+              <select data-ans="quarter past ten"><option value="">-- scegli --</option><option value="quarter past ten">quarter past ten</option><option value="quarter to ten">quarter to ten</option></select>
+              <span>.</span>
+              <span class="ans-key">✓ quarter past ten</span>
+            </div>
+            <div>
+              <span class="drill-hint">(le dieci e un quarto)</span>
+              <button type="button" class="speak-btn" onclick="speak('10:15 in inglese si dice: It\'s quarter past ten.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>They study English</span>
+              <select data-ans="in the evening"><option value="">-- scegli --</option><option value="in the evening">in the evening</option><option value="at the evening">at the evening</option></select>
+              <span>.</span>
+              <span class="ans-key">✓ in the evening</span>
+            </div>
+            <div>
+              <span class="drill-hint">(di sera)</span>
+              <button type="button" class="speak-btn" onclick="speak('They study English in the evening.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>8:45 in inglese si dice: It's</span>
+              <select data-ans="quarter to nine"><option value="">-- scegli --</option><option value="quarter to nine">quarter to nine</option><option value="quarter past nine">quarter past nine</option></select>
+              <span>.</span>
+              <span class="ans-key">✓ quarter to nine</span>
+            </div>
+            <div>
+              <span class="drill-hint">(le nove meno un quarto)</span>
+              <button type="button" class="speak-btn" onclick="speak('8:45 in inglese si dice: It\'s quarter to nine.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>My train leaves</span>
+              <select data-ans="at"><option value="">-- scegli --</option><option value="at">at</option><option value="in">in</option></select>
+              <span>quarter past eight.</span>
+              <span class="ans-key">✓ at</span>
+            </div>
+            <div>
+              <span class="drill-hint">(alle 8:15)</span>
+              <button type="button" class="speak-btn" onclick="speak('My train leaves at quarter past eight.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>I always</span>
+              <select data-ans="have"><option value="">-- scegli --</option><option value="have">have</option><option value="do">do</option></select>
+              <span>lunch at 1:00.</span>
+              <span class="ans-key">✓ have</span>
+            </div>
+            <div>
+              <span class="drill-hint">(pranzo)</span>
+              <button type="button" class="speak-btn" onclick="speak('I always have lunch at 1:00.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>She goes to the gym</span>
+              <select data-ans="in the afternoon"><option value="">-- scegli --</option><option value="in the afternoon">in the afternoon</option><option value="at the afternoon">at the afternoon</option></select>
+              <span>.</span>
+              <span class="ans-key">✓ in the afternoon</span>
+            </div>
+            <div>
+              <span class="drill-hint">(di pomeriggio)</span>
+              <button type="button" class="speak-btn" onclick="speak('She goes to the gym in the afternoon.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-2a')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-2a')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-2a', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-2b">
+        <span class="drill-type-badge">Tipo B — Completamento Routine & Ora (10 frasi)</span>
+        <h4>Completa con il verbo della routine o la preposizione esatta</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>What</span>
+              <input type="text" data-ans="time" placeholder="che ora è?" size="10">
+              <span>is it? — It's 9 o'clock.</span>
+              <span class="ans-key">✓ time</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('What time is it? It is nine o clock.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>I</span>
+              <input type="text" data-ans="get up" placeholder="mi alzo (2 parole)" size="10">
+              <span>at 7:15 and go to the bathroom.</span>
+              <span class="ans-key">✓ get up</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I get up at seven fifteen and go to the bathroom.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>We</span>
+              <input type="text" data-ans="have" placeholder="facciamo (colazione)" size="10">
+              <span>breakfast together at 7:30.</span>
+              <span class="ans-key">✓ have</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('We have breakfast together at seven thirty.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>I</span>
+              <input type="text" data-ans="start" placeholder="inizio" size="10">
+              <span>work at 9:00 in the office.</span>
+              <span class="ans-key">✓ start</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I start work at nine in the office.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>He finishes work</span>
+              <input type="text" data-ans="at" placeholder="alle" size="10">
+              <span>half past five.</span>
+              <span class="ans-key">✓ at</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('He finishes work at half past five.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>We have</span>
+              <input type="text" data-ans="dinner" placeholder="cena" size="10">
+              <span>at 8:00 in the evening.</span>
+              <span class="ans-key">✓ dinner</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('We have dinner at eight in the evening.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>11:30 → It's</span>
+              <input type="text" data-ans="half past eleven" placeholder="11 e mezza" size="19">
+              <span>.</span>
+              <span class="ans-key">✓ half past eleven</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is half past eleven.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>3:15 → It's</span>
+              <input type="text" data-ans="quarter past three" placeholder="3 e un quarto" size="21">
+              <span>.</span>
+              <span class="ans-key">✓ quarter past three</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is quarter past three.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>5:45 → It's</span>
+              <input type="text" data-ans="quarter to six" placeholder="6 meno un quarto" size="17">
+              <span>.</span>
+              <span class="ans-key">✓ quarter to six</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is quarter to six.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>I go to</span>
+              <input type="text" data-ans="bed" placeholder="letto" size="10">
+              <span>at 11:30 at night.</span>
+              <span class="ans-key">✓ bed</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I go to bed at eleven thirty at night.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-2b')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-2b')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-2b', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-2c">
+        <span class="drill-type-badge">Tipo C — Trasformazione Orario Digitale → Parole (5 frasi)</span>
+        <h4>Scrivi l'orario per esteso usando 'past' o 'to'</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>07:30 → It's</span>
+              <input type="text" data-ans="half past seven" placeholder="7:30" size="18">
+              <span>.</span>
+              <span class="ans-key">✓ half past seven</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is half past seven.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>12:15 → It's</span>
+              <input type="text" data-ans="quarter past twelve" placeholder="12:15" size="22">
+              <span>.</span>
+              <span class="ans-key">✓ quarter past twelve</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is quarter past twelve.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>04:45 → It's</span>
+              <input type="text" data-ans="quarter to five" placeholder="4:45" size="18">
+              <span>.</span>
+              <span class="ans-key">✓ quarter to five</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is quarter to five.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>09:00 → It's nine</span>
+              <input type="text" data-ans="o'clock" placeholder="in punto" size="10">
+              <span>.</span>
+              <span class="ans-key">✓ o'clock</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is nine o clock.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>06:30 → It's</span>
+              <input type="text" data-ans="half past six" placeholder="6:30" size="16">
+              <span>.</span>
+              <span class="ans-key">✓ half past six</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('It is half past six.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-2c')">Controlla (5 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-2c')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-2c', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+    </section>
+    <section id="drill-sec3" class="drill-section">
+      <span class="step-tag recap-tag">Sezione 3 — Present Simple: He / She & Domande — 25 Frasi</span>
+      <h2>La -S della Terza Persona, Has, Does & Doesn't</h2>
+      <p class="intro-it">25 esercizi mirati sul punto più importante del presente: parlare di un collega, partner o amico senza dimenticare la -S (e toglierla con Does/Doesn't!).</p>
+      <div class="exercise-box" id="ex-drill-3a">
+        <span class="drill-type-badge">Tipo A — Scelta Rapida: Terza Persona & Ausiliari (10 frasi)</span>
+        <h4>Scegli la forma verbale corretta per He / She / You</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>My husband</span>
+              <select data-ans="works"><option value="">-- scegli --</option><option value="works">works</option><option value="work">work</option></select>
+              <span>in a bank in Turin.</span>
+              <span class="ans-key">✓ works</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Mio marito lavora in banca.)</span>
+              <button type="button" class="speak-btn" onclick="speak('My husband works in a bank in Turin.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>What time</span>
+              <select data-ans="does"><option value="">-- scegli --</option><option value="does">does</option><option value="do">do</option></select>
+              <span>your sister finish work?</span>
+              <span class="ans-key">✓ does</span>
+            </div>
+            <div>
+              <span class="drill-hint">(A che ora finisce tua sorella?)</span>
+              <button type="button" class="speak-btn" onclick="speak('What time does your sister finish work?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>Sara</span>
+              <select data-ans="has"><option value="">-- scegli --</option><option value="has">has</option><option value="have">have</option></select>
+              <span>breakfast at 7:45.</span>
+              <span class="ans-key">✓ has</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Sara fa colazione alle 7:45.)</span>
+              <button type="button" class="speak-btn" onclick="speak('Sara has breakfast at 7:45.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>He</span>
+              <select data-ans="doesn't drink"><option value="">-- scegli --</option><option value="doesn't drink">doesn't drink</option><option value="doesn't drinks">doesn't drinks</option></select>
+              <span>tea, he prefers coffee.</span>
+              <span class="ans-key">✓ doesn't drink</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Non beve tè.)</span>
+              <button type="button" class="speak-btn" onclick="speak('He doesn\'t drink tea, he prefers coffee.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>Mark</span>
+              <select data-ans="watches"><option value="">-- scegli --</option><option value="watches">watches</option><option value="watchs">watchs</option></select>
+              <span>football on Sunday.</span>
+              <span class="ans-key">✓ watches</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Mark guarda il calcio.)</span>
+              <button type="button" class="speak-btn" onclick="speak('Mark watches football on Sunday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>Where</span>
+              <select data-ans="does"><option value="">-- scegli --</option><option value="do">do</option><option value="does">does</option></select>
+              <span>your parents live?</span>
+              <span class="ans-key">✓ does</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Dove vivono i tuoi genitori?)</span>
+              <button type="button" class="speak-btn" onclick="speak('Where does your parents live?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>Anna</span>
+              <select data-ans="goes"><option value="">-- scegli --</option><option value="goes">goes</option><option value="go">go</option></select>
+              <span>to work by train.</span>
+              <span class="ans-key">✓ goes</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Anna va al lavoro in treno.)</span>
+              <button type="button" class="speak-btn" onclick="speak('Anna goes to work by train.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>Does Paul like pizza? — Yes, he</span>
+              <select data-ans="does"><option value="">-- scegli --</option><option value="does">does</option><option value="likes">likes</option></select>
+              <span>!</span>
+              <span class="ans-key">✓ does</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Risposta breve)</span>
+              <button type="button" class="speak-btn" onclick="speak('Does Paul like pizza? — Yes, he does!')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>My colleague</span>
+              <select data-ans="doesn't drive"><option value="">-- scegli --</option><option value="doesn't drive">doesn't drive</option><option value="don't drive">don't drive</option></select>
+              <span>to the office.</span>
+              <span class="ans-key">✓ doesn't drive</span>
+            </div>
+            <div>
+              <span class="drill-hint">(Il mio collega non guida.)</span>
+              <button type="button" class="speak-btn" onclick="speak('My colleague doesn\'t drive to the office.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>What time</span>
+              <select data-ans="do you"><option value="">-- scegli --</option><option value="do you">do you</option><option value="does you">does you</option></select>
+              <span>have dinner?</span>
+              <span class="ans-key">✓ do you</span>
+            </div>
+            <div>
+              <span class="drill-hint">(A che ora ceni?)</span>
+              <button type="button" class="speak-btn" onclick="speak('What time do you have dinner?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-3a')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-3a')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-3a', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-3b">
+        <span class="drill-type-badge">Tipo B — Trasforma da 'I' a 'He / She' (10 frasi)</span>
+        <h4>Riscrivi il verbo alla terza persona singolare (He / She)</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>I get up at 7:00 → She</span>
+              <input type="text" data-ans="gets up" placeholder="get up -> ?" size="10">
+              <span>at 7:00.</span>
+              <span class="ans-key">✓ gets up</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('She gets up at seven.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>I have lunch at 1:00 → He</span>
+              <input type="text" data-ans="has" placeholder="have -> ?" size="10">
+              <span>lunch at 1:00.</span>
+              <span class="ans-key">✓ has</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('He has lunch at one.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>I start work at 8:30 → Laura</span>
+              <input type="text" data-ans="starts" placeholder="start -> ?" size="10">
+              <span>work at 8:30.</span>
+              <span class="ans-key">✓ starts</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Laura starts work at eight thirty.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>I live in Ivrea → Paolo</span>
+              <input type="text" data-ans="lives" placeholder="live -> ?" size="10">
+              <span>in Ivrea.</span>
+              <span class="ans-key">✓ lives</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Paolo lives in Ivrea.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>I watch TV after dinner → She</span>
+              <input type="text" data-ans="watches" placeholder="watch -> ?" size="10">
+              <span>TV after dinner.</span>
+              <span class="ans-key">✓ watches</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('She watches TV after dinner.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>I go home at 6:00 → He</span>
+              <input type="text" data-ans="goes" placeholder="go -> ?" size="10">
+              <span>home at 6:00.</span>
+              <span class="ans-key">✓ goes</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('He goes home at six.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>I don't work on Saturday → She</span>
+              <input type="text" data-ans="doesn't work" placeholder="don't work -> ?" size="15">
+              <span>on Saturday.</span>
+              <span class="ans-key">✓ doesn't work</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('She does not work on Saturday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>I study English → My friend</span>
+              <input type="text" data-ans="studies" placeholder="study -> ?" size="10">
+              <span>English.</span>
+              <span class="ans-key">✓ studies</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('My friend studies English.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>I finish at 5:30 → The lesson</span>
+              <input type="text" data-ans="finishes" placeholder="finish -> ?" size="11">
+              <span>at 5:30.</span>
+              <span class="ans-key">✓ finishes</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('The lesson finishes at five thirty.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>I don't eat meat → Marco</span>
+              <input type="text" data-ans="doesn't eat" placeholder="don't eat -> ?" size="14">
+              <span>meat.</span>
+              <span class="ans-key">✓ doesn't eat</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Marco does not eat meat.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-3b')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-3b')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-3b', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-3c">
+        <span class="drill-type-badge">Tipo C — Costruisci la Domanda (5 frasi)</span>
+        <h4>Inserisci l'ausiliare e il verbo corretto (do/does + verbo base)</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>A che ora si alza tua madre? → What time</span>
+              <input type="text" data-ans="does your mother get up" placeholder="does + your mother + get up" size="26">
+              <span>?</span>
+              <span class="ans-key">✓ does your mother get up</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('What time does your mother get up?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>Lui lavora il sabato? →</span>
+              <input type="text" data-ans="Does he work" placeholder="Does + he + work" size="15">
+              <span>on Saturday?</span>
+              <span class="ans-key">✓ Does he work</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Does he work on Saturday?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>Dove pranza Elena? → Where</span>
+              <input type="text" data-ans="does Elena have" placeholder="does + Elena + have" size="18">
+              <span>lunch?</span>
+              <span class="ans-key">✓ does Elena have</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Where does Elena have lunch?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>A che ora iniziate voi? → What time</span>
+              <input type="text" data-ans="do you start" placeholder="do + you + start" size="15">
+              <span>?</span>
+              <span class="ans-key">✓ do you start</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('What time do you start?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>Lei parla inglese? →</span>
+              <input type="text" data-ans="Does she speak" placeholder="Does + she + speak" size="17">
+              <span>English?</span>
+              <span class="ans-key">✓ Does she speak</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Does she speak English?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-3c')">Controlla (5 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-3c')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-3c', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+    </section>
+    <section id="drill-sec4" class="drill-section">
+      <span class="step-tag recap-tag">Sezione 4 — Simple Past: Was / Were & Verbi Regolari (-ED) — 25 Frasi</span>
+      <h2>Raccontare Ieri: Essere al Passato & Verbi Regolari</h2>
+      <p class="intro-it">25 frasi per fissare WAS / WERE e la desinenza -ED con le espressioni di tempo passato (yesterday, last night, last weekend).</p>
+      <div class="exercise-box" id="ex-drill-4a">
+        <span class="drill-type-badge">Tipo A — Scelta Rapida: Was / Were & -ED (10 frasi)</span>
+        <h4>Scegli tra WAS, WERE o il verbo regolare al passato</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>Yesterday morning I</span>
+              <select data-ans="was"><option value="">-- scegli --</option><option value="was">was</option><option value="were">were</option></select>
+              <span>at the dentist.</span>
+              <span class="ans-key">✓ was</span>
+            </div>
+            <div>
+              <span class="drill-hint">(I -> was)</span>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday morning I was at the dentist.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>Where</span>
+              <select data-ans="were"><option value="">-- scegli --</option><option value="were">were</option><option value="was">was</option></select>
+              <span>you last night?</span>
+              <span class="ans-key">✓ were</span>
+            </div>
+            <div>
+              <span class="drill-hint">(you -> were)</span>
+              <button type="button" class="speak-btn" onclick="speak('Where were you last night?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>We</span>
+              <select data-ans="watched"><option value="">-- scegli --</option><option value="watched">watched</option><option value="watch">watch</option></select>
+              <span>a great Italian movie yesterday.</span>
+              <span class="ans-key">✓ watched</span>
+            </div>
+            <div>
+              <span class="drill-hint">(abbiamo guardato)</span>
+              <button type="button" class="speak-btn" onclick="speak('We watched a great Italian movie yesterday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>The weather</span>
+              <select data-ans="was"><option value="">-- scegli --</option><option value="was">was</option><option value="were">were</option></select>
+              <span>cold and rainy on Sunday.</span>
+              <span class="ans-key">✓ was</span>
+            </div>
+            <div>
+              <span class="drill-hint">(il tempo era)</span>
+              <button type="button" class="speak-btn" onclick="speak('The weather was cold and rainy on Sunday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>She</span>
+              <select data-ans="cleaned"><option value="">-- scegli --</option><option value="cleaned">cleaned</option><option value="cleans">cleans</option></select>
+              <span>the whole house yesterday.</span>
+              <span class="ans-key">✓ cleaned</span>
+            </div>
+            <div>
+              <span class="drill-hint">(ha pulito)</span>
+              <button type="button" class="speak-btn" onclick="speak('She cleaned the whole house yesterday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>My friends</span>
+              <select data-ans="were"><option value="">-- scegli --</option><option value="were">were</option><option value="was">was</option></select>
+              <span>very happy about the trip.</span>
+              <span class="ans-key">✓ were</span>
+            </div>
+            <div>
+              <span class="drill-hint">(erano)</span>
+              <button type="button" class="speak-btn" onclick="speak('My friends were very happy about the trip.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>I</span>
+              <select data-ans="worked"><option value="">-- scegli --</option><option value="worked">worked</option><option value="work">work</option></select>
+              <span>from 9:00 to 6:00 yesterday.</span>
+              <span class="ans-key">✓ worked</span>
+            </div>
+            <div>
+              <span class="drill-hint">(ho lavorato)</span>
+              <button type="button" class="speak-btn" onclick="speak('I worked from 9:00 to 6:00 yesterday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>They</span>
+              <select data-ans="weren't"><option value="">-- scegli --</option><option value="weren't">weren't</option><option value="wasn't">wasn't</option></select>
+              <span>at home yesterday afternoon.</span>
+              <span class="ans-key">✓ weren't</span>
+            </div>
+            <div>
+              <span class="drill-hint">(non erano)</span>
+              <button type="button" class="speak-btn" onclick="speak('They weren\'t at home yesterday afternoon.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>Luca</span>
+              <select data-ans="cooked"><option value="">-- scegli --</option><option value="cooked">cooked</option><option value="cook">cook</option></select>
+              <span>risotto for dinner last night.</span>
+              <span class="ans-key">✓ cooked</span>
+            </div>
+            <div>
+              <span class="drill-hint">(ha cucinato)</span>
+              <button type="button" class="speak-btn" onclick="speak('Luca cooked risotto for dinner last night.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>Yesterday I</span>
+              <select data-ans="wasn't"><option value="">-- scegli --</option><option value="wasn't">wasn't</option><option value="weren't">weren't</option></select>
+              <span>tired at all!</span>
+              <span class="ans-key">✓ wasn't</span>
+            </div>
+            <div>
+              <span class="drill-hint">(non ero stanco)</span>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday I wasn\'t tired at all!')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-4a')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-4a')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-4a', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-4b">
+        <span class="drill-type-badge">Tipo B — Trasforma dal Presente al Passato (10 frasi)</span>
+        <h4>Volgi al passato (usa was, were oppure verbo + -ed)</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>Today I am busy → Yesterday I</span>
+              <input type="text" data-ans="was" placeholder="am -> ?" size="10">
+              <span>busy.</span>
+              <span class="ans-key">✓ was</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday I was busy.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>We are at work → Yesterday we</span>
+              <input type="text" data-ans="were" placeholder="are -> ?" size="10">
+              <span>at work.</span>
+              <span class="ans-key">✓ were</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday we were at work.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>I clean my car every week → Last week I</span>
+              <input type="text" data-ans="cleaned" placeholder="clean -> ?" size="10">
+              <span>my car.</span>
+              <span class="ans-key">✓ cleaned</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Last week I cleaned my car.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>She plays tennis → Yesterday she</span>
+              <input type="text" data-ans="played" placeholder="play -> ?" size="10">
+              <span>tennis.</span>
+              <span class="ans-key">✓ played</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday she played tennis.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>I start at 9:00 → Yesterday I</span>
+              <input type="text" data-ans="started" placeholder="start -> ?" size="10">
+              <span>at 9:00.</span>
+              <span class="ans-key">✓ started</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday I started at nine.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>They visit Milan → Last month they</span>
+              <input type="text" data-ans="visited" placeholder="visit -> ?" size="10">
+              <span>Milan.</span>
+              <span class="ans-key">✓ visited</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Last month they visited Milan.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>I listen to music → Last night I</span>
+              <input type="text" data-ans="listened" placeholder="listen -> ?" size="11">
+              <span>to music.</span>
+              <span class="ans-key">✓ listened</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Last night I listened to music.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>He is late → Yesterday he</span>
+              <input type="text" data-ans="was" placeholder="is -> ?" size="10">
+              <span>late.</span>
+              <span class="ans-key">✓ was</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday he was late.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>We walk in the park → Yesterday we</span>
+              <input type="text" data-ans="walked" placeholder="walk -> ?" size="10">
+              <span>in the park.</span>
+              <span class="ans-key">✓ walked</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday we walked in the park.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>The pizza is delicious → The pizza</span>
+              <input type="text" data-ans="was" placeholder="is -> ?" size="10">
+              <span>delicious.</span>
+              <span class="ans-key">✓ was</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('The pizza was delicious.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-4b')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-4b')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-4b', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-4c">
+        <span class="drill-type-badge">Tipo C — Domande & Negazioni con Was / Were (5 frasi)</span>
+        <h4>Completa con was, wasn't, were o weren't</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>Eri al lavoro ieri? →</span>
+              <input type="text" data-ans="Were" placeholder="tu eri...?" size="10">
+              <span>you at work yesterday?</span>
+              <span class="ans-key">✓ Were</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Were you at work yesterday?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>No, non c'ero → No, I</span>
+              <input type="text" data-ans="wasn't" placeholder="negazione I" size="10">
+              <span>.</span>
+              <span class="ans-key">✓ wasn't</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('No, I wasn\'t.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>Com'era il film? → How</span>
+              <input type="text" data-ans="was" placeholder="film = it" size="10">
+              <span>the film?</span>
+              <span class="ans-key">✓ was</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('How was the film?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>Non eravamo a casa sabato → We</span>
+              <input type="text" data-ans="weren't" placeholder="negazione we" size="10">
+              <span>at home on Saturday.</span>
+              <span class="ans-key">✓ weren't</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('We weren\'t at home on Saturday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>Dov'era Marco ieri sera? → Where</span>
+              <input type="text" data-ans="was" placeholder="Marco = he" size="10">
+              <span>Marco last night?</span>
+              <span class="ans-key">✓ was</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Where was Marco last night?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-4c')">Controlla (5 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-4c')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-4c', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+    </section>
+    <section id="drill-sec5" class="drill-section">
+      <span class="step-tag recap-tag">Sezione 5 — Verbi Irregolari & Domande con DID — 25 Frasi</span>
+      <h2>Went, Had, Did, Got Up, Ate, Drank, Saw, Bought, Drove + DID</h2>
+      <p class="intro-it">25 frasi di drill intensivo sui verbi irregolari essenziali e sulla regola d'oro di DID / DIDN'T (+ verbo base!).</p>
+      <div class="exercise-box" id="ex-drill-5a">
+        <span class="drill-type-badge">Tipo A — Scelta Rapida: Irregolari & Regola DID (10 frasi)</span>
+        <h4>Scegli la forma corretta al passato (attenzione a DID / DIDN'T!)</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>Yesterday I</span>
+              <select data-ans="went"><option value="">-- scegli --</option><option value="went">went</option><option value="goed">goed</option></select>
+              <span>to the supermarket.</span>
+              <span class="ans-key">✓ went</span>
+            </div>
+            <div>
+              <span class="drill-hint">(sono andato)</span>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday I went to the supermarket.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>What did you</span>
+              <select data-ans="do"><option value="">-- scegli --</option><option value="do">do</option><option value="did">did</option></select>
+              <span>last weekend?</span>
+              <span class="ans-key">✓ do</span>
+            </div>
+            <div>
+              <span class="drill-hint">(dopo DID -> verbo base!)</span>
+              <button type="button" class="speak-btn" onclick="speak('What did you do last weekend?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>She</span>
+              <select data-ans="had"><option value="">-- scegli --</option><option value="had">had</option><option value="haved">haved</option></select>
+              <span>a quick lunch at the bar.</span>
+              <span class="ans-key">✓ had</span>
+            </div>
+            <div>
+              <span class="drill-hint">(ha fatto pranzo)</span>
+              <button type="button" class="speak-btn" onclick="speak('She had a quick lunch at the bar.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>I</span>
+              <select data-ans="didn't go"><option value="">-- scegli --</option><option value="didn't go">didn't go</option><option value="didn't went">didn't went</option></select>
+              <span>to the gym yesterday.</span>
+              <span class="ans-key">✓ didn't go</span>
+            </div>
+            <div>
+              <span class="drill-hint">(dopo DIDN'T -> verbo base!)</span>
+              <button type="button" class="speak-btn" onclick="speak('I didn\'t go to the gym yesterday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>We</span>
+              <select data-ans="ate"><option value="">-- scegli --</option><option value="ate">ate</option><option value="eated">eated</option></select>
+              <span>pasta and salad for dinner.</span>
+              <span class="ans-key">✓ ate</span>
+            </div>
+            <div>
+              <span class="drill-hint">(abbiamo mangiato)</span>
+              <button type="button" class="speak-btn" onclick="speak('We ate pasta and salad for dinner.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>Did he</span>
+              <select data-ans="buy"><option value="">-- scegli --</option><option value="buy">buy</option><option value="bought">bought</option></select>
+              <span>the tickets?</span>
+              <span class="ans-key">✓ buy</span>
+            </div>
+            <div>
+              <span class="drill-hint">(dopo DID -> verbo base!)</span>
+              <button type="button" class="speak-btn" onclick="speak('Did he buy the tickets?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>Yesterday morning I</span>
+              <select data-ans="got up"><option value="">-- scegli --</option><option value="got up">got up</option><option value="get up">get up</option></select>
+              <span>at 6:30.</span>
+              <span class="ans-key">✓ got up</span>
+            </div>
+            <div>
+              <span class="drill-hint">(mi sono alzato)</span>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday morning I got up at 6:30.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>They</span>
+              <select data-ans="saw"><option value="">-- scegli --</option><option value="saw">saw</option><option value="seed">seed</option></select>
+              <span>their friends in town.</span>
+              <span class="ans-key">✓ saw</span>
+            </div>
+            <div>
+              <span class="drill-hint">(hanno visto)</span>
+              <button type="button" class="speak-btn" onclick="speak('They saw their friends in town.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>My father</span>
+              <select data-ans="drove"><option value="">-- scegli --</option><option value="drove">drove</option><option value="drived">drived</option></select>
+              <span>to Milan yesterday.</span>
+              <span class="ans-key">✓ drove</span>
+            </div>
+            <div>
+              <span class="drill-hint">(ha guidato)</span>
+              <button type="button" class="speak-btn" onclick="speak('My father drove to Milan yesterday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>I</span>
+              <select data-ans="drank"><option value="">-- scegli --</option><option value="drank">drank</option><option value="drinked">drinked</option></select>
+              <span>two glasses of water.</span>
+              <span class="ans-key">✓ drank</span>
+            </div>
+            <div>
+              <span class="drill-hint">(ho bevuto)</span>
+              <button type="button" class="speak-btn" onclick="speak('I drank two glasses of water.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-5a')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-5a')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-5a', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-5b">
+        <span class="drill-type-badge">Tipo B — Trasforma il Verbo al Passato Irregolare (10 frasi)</span>
+        <h4>Scrivi il passato del verbo tra parentesi</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>Yesterday I (go)</span>
+              <input type="text" data-ans="went" placeholder="go -> ?" size="10">
+              <span>to bed early.</span>
+              <span class="ans-key">✓ went</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Yesterday I went to bed early.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>She (have)</span>
+              <input type="text" data-ans="had" placeholder="have -> ?" size="10">
+              <span>coffee and biscuits for breakfast.</span>
+              <span class="ans-key">✓ had</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('She had coffee and biscuits for breakfast.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>We (do)</span>
+              <input type="text" data-ans="did" placeholder="do -> ?" size="10">
+              <span>all the exercises in class.</span>
+              <span class="ans-key">✓ did</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('We did all the exercises in class.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>He (get up)</span>
+              <input type="text" data-ans="got up" placeholder="get up -> ?" size="10">
+              <span>at 8:15 on Sunday.</span>
+              <span class="ans-key">✓ got up</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('He got up at eight fifteen on Sunday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>I (eat)</span>
+              <input type="text" data-ans="ate" placeholder="eat -> ?" size="10">
+              <span>a sandwich at 1:00.</span>
+              <span class="ans-key">✓ ate</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I ate a sandwich at one.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">6.</span>
+              <span>They (drink)</span>
+              <input type="text" data-ans="drank" placeholder="drink -> ?" size="10">
+              <span>red wine at dinner.</span>
+              <span class="ans-key">✓ drank</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('They drank red wine at dinner.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">7.</span>
+              <span>I (see)</span>
+              <input type="text" data-ans="saw" placeholder="see -> ?" size="10">
+              <span>Marco at the station.</span>
+              <span class="ans-key">✓ saw</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I saw Marco at the station.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">8.</span>
+              <span>Anna (buy)</span>
+              <input type="text" data-ans="bought" placeholder="buy -> ?" size="10">
+              <span>a new jacket yesterday.</span>
+              <span class="ans-key">✓ bought</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Anna bought a new jacket yesterday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">9.</span>
+              <span>We (drive)</span>
+              <input type="text" data-ans="drove" placeholder="drive -> ?" size="10">
+              <span>to the mountains last weekend.</span>
+              <span class="ans-key">✓ drove</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('We drove to the mountains last weekend.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">10.</span>
+              <span>My son (ride)</span>
+              <input type="text" data-ans="rode" placeholder="ride -> ?" size="10">
+              <span>his bike in the park.</span>
+              <span class="ans-key">✓ rode</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('My son rode his bike in the park.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-5b')">Controlla (10 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-5b')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-5b', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+      <div class="exercise-box" id="ex-drill-5c">
+        <span class="drill-type-badge">Tipo C — Domande & Negazioni con DID / DIDN'T (5 frasi)</span>
+        <h4>Completa con 'did' o 'didn't' + verbo base (attenzione a non usare il passato!)</h4>
+        <div class="drill-grid">
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">1.</span>
+              <span>Che cosa hai comprato? → What</span>
+              <input type="text" data-ans="did you buy" placeholder="did + you + buy" size="14">
+              <span>?</span>
+              <span class="ans-key">✓ did you buy</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('What did you buy?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">2.</span>
+              <span>Non ho mangiato la carne → I</span>
+              <input type="text" data-ans="didn't eat" placeholder="didn't + eat" size="13">
+              <span>meat.</span>
+              <span class="ans-key">✓ didn't eat</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('I didn\'t eat meat.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">3.</span>
+              <span>Dove sei andato ieri? → Where</span>
+              <input type="text" data-ans="did you go" placeholder="did + you + go" size="13">
+              <span>yesterday?</span>
+              <span class="ans-key">✓ did you go</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Where did you go yesterday?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">4.</span>
+              <span>Lei non ha guidato ieri → She</span>
+              <input type="text" data-ans="didn't drive" placeholder="didn't + drive" size="15">
+              <span>yesterday.</span>
+              <span class="ans-key">✓ didn't drive</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('She didn\'t drive yesterday.')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+          <div class="drill-row">
+            <div class="drill-row-left">
+              <span class="drill-num">5.</span>
+              <span>Hai visto la partita? →</span>
+              <input type="text" data-ans="Did you see" placeholder="Did + you + see" size="14">
+              <span>the match?</span>
+              <span class="ans-key">✓ Did you see</span>
+            </div>
+            <div>
+              <button type="button" class="speak-btn" onclick="speak('Did you see the match?')" title="Ascolta frase completa">🔊</button>
+            </div>
+          </div>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn" onclick="checkEx('ex-drill-5c')">Controlla (5 frasi)</button>
+          <button type="button" class="btn btn-reset" onclick="resetEx('ex-drill-5c')">Ricomincia</button>
+          <button type="button" class="btn btn-reveal" onclick="toggleSolutions('ex-drill-5c', this)">Mostra Soluzioni</button>
+        </div>
+        <div class="result-msg"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- FEEDBACK SECTION (SHARED)                                 -->
   <!-- ========================================================= -->
   <section>
@@ -1242,6 +3125,7 @@
         <select id="fbLesson">
           <option value="Lezione 2 (Mercoledì 9 Dicembre)">Lezione 2 (Mercoledì 9 Dicembre)</option>
           <option value="Lezione 3 (Mercoledì 16 Dicembre)">Lezione 3 (Mercoledì 16 Dicembre)</option>
+          <option value="Drill Exercises (Allenamento Intensivo)">Drill Exercises (Allenamento Intensivo)</option>
         </select>
       </div>
 
@@ -1343,11 +3227,33 @@
     if (lessonId === 'lesson2') {
       document.getElementById('btn-l2').classList.add('active');
       document.getElementById('fbLesson').value = 'Lezione 2 (Mercoledì 9 Dicembre)';
-    } else {
+    } else if (lessonId === 'lesson3') {
       document.getElementById('btn-l3').classList.add('active');
       document.getElementById('fbLesson').value = 'Lezione 3 (Mercoledì 16 Dicembre)';
+    } else if (lessonId === 'drills') {
+      document.getElementById('btn-drills').classList.add('active');
+      document.getElementById('fbLesson').value = 'Drill Exercises (Allenamento Intensivo)';
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function normalizeAns(str) {
+    return str
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ')
+      .replace(/[’`]/g, "'")
+      .replace(/doesn't/g, 'does not')
+      .replace(/don't/g, 'do not')
+      .replace(/didn't/g, 'did not')
+      .replace(/wasn't/g, 'was not')
+      .replace(/weren't/g, 'were not');
+  }
+
+  function toggleSolutions(id, btn) {
+    const box = document.getElementById(id);
+    const showing = box.classList.toggle('show-keys');
+    btn.textContent = showing ? 'Nascondi Soluzioni' : 'Mostra Soluzioni';
   }
 
   function speak(text) {
@@ -1367,8 +3273,8 @@
 
     inputs.forEach(el => {
       el.classList.remove('ok', 'err');
-      const expected = el.dataset.ans.trim().toLowerCase();
-      const actual = el.value.trim().toLowerCase();
+      const expected = normalizeAns(el.dataset.ans);
+      const actual = normalizeAns(el.value);
       if (actual === expected) {
         el.classList.add('ok');
         right++;
