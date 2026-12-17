@@ -37,6 +37,12 @@
       --radius: 14px;
 
       /* Function & Special Card Colour Tokens */
+      --fn-festive-bg: #fef2f2;
+      --fn-festive-border: #dc2626;
+      --fn-festive-accent: #991b1b;
+      --fn-festive-pill-bg: #fee2e2;
+      --fn-festive-pill-text: #991b1b;
+
       --fn-emergency-bg: #fff7ed;
       --fn-emergency-border: #ea580c;
       --fn-emergency-accent: #c2410c;
@@ -400,6 +406,20 @@
       color: #ffffff;
     }
 
+    .tab-btn.festive-tab {
+      border-color: #fca5a5;
+      background: #fef2f2;
+      color: #991b1b;
+      font-weight: 600;
+    }
+
+    .tab-btn.festive-tab.active {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(220, 38, 38, 0.25);
+    }
+
     /* Colour Legend Bar */
     .legend-bar {
       background: var(--surface);
@@ -503,6 +523,26 @@
     }
 
     /* Function-based Card Colour Coding */
+    .card.fn-festive {
+      background: linear-gradient(135deg, var(--fn-festive-bg) 0%, #ffffff 55%, #f0fdf4 100%);
+      border-color: #fca5a5;
+      border-left: 6px solid var(--fn-festive-border);
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.10);
+    }
+    .card.fn-festive:hover {
+      border-color: var(--fn-festive-border);
+      box-shadow: 0 14px 26px -8px rgba(153, 27, 27, 0.20);
+    }
+    .card.fn-festive:hover .card-title,
+    .card.fn-festive .open-arrow {
+      color: var(--fn-festive-accent);
+    }
+    .card.fn-festive .fn-chip {
+      background: #ffffff;
+      color: #166534;
+      border-color: #86efac;
+    }
+
     .card.fn-emergency {
       background: var(--fn-emergency-bg);
       border-color: #fdba74;
@@ -641,6 +681,18 @@
       background: var(--badge-bg);
       color: var(--badge-text);
       border: 1px solid var(--badge-border);
+    }
+
+    .festive-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--fn-festive-pill-bg);
+      color: var(--fn-festive-pill-text);
+      border: 1px solid #fca5a5;
     }
 
     .emergency-badge {
@@ -1068,7 +1120,7 @@
         <button type="button" class="install-btn" id="installAppBtn" aria-label="Install JW English App">
           <span>+ Install App</span>
         </button>
-        <span class="stat-pill" id="visibleCount">55 Resources</span>
+        <span class="stat-pill" id="visibleCount">56 Resources</span>
       </div>
     </div>
   </header>
@@ -1109,7 +1161,8 @@
         </select>
       </div>
       <div class="filter-tabs" id="categoryTabs" role="tablist">
-        <button class="tab-btn active" data-category="ALL">All Categories (55)</button>
+        <button class="tab-btn active" data-category="ALL">All Categories (56)</button>
+        <button class="tab-btn festive-tab" data-category="Festive & Holidays">Festive &amp; Holidays (1)</button>
         <button class="tab-btn vocab-tab" data-category="Vocabulary & Cognates">Vocabulary &amp; Cognates (3)</button>
         <button class="tab-btn" data-category="Emergency & Multi-Level">Emergency &amp; Multi-Level (1)</button>
         <button class="tab-btn" data-category="Portals & Templates">Portals &amp; Templates (3)</button>
@@ -1125,6 +1178,7 @@
     <!-- Colour-Coding Legend -->
     <div class="legend-bar" aria-label="Card colour coding guide">
       <span class="legend-title">Card Colours:</span>
+      <span class="legend-item"><span class="legend-swatch" style="background:#fef2f2;border-color:#dc2626;"></span>Festive &amp; Holidays</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#fff7ed;border-color:#ea580c;"></span>Emergency Lesson Saver</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#ecfdf5;border-color:#047857;"></span>Vocabulary &amp; Cognates</span>
       <span class="legend-item"><span class="legend-swatch" style="background:#f5f3ff;border-color:#6d28d9;"></span>Interactive Quiz &amp; Drills</span>
@@ -1191,6 +1245,16 @@
 
   <script>
     const RESOURCES = [
+      {
+        "file": "winter_writing_exercise.html",
+        "level": "A1-C1",
+        "school": "General",
+        "category": "Festive & Holidays",
+        "special": "festive",
+        "title": "Xmas Holidays: Winter Writing Exercise",
+        "desc": "Interactive holiday writing task (What did you do this year? / Plans for next year?) with A1–C1 sentence starters, Italian guides, auto-save, PDF/print, .txt download, and email submission.",
+        "functions": ["Writing & Reflection", "A1–C1 Starters", "Auto-Save", "PDF / Email"]
+      },
       {
         "file": "ita_engl_simil.html",
         "level": "ALL",
@@ -1669,6 +1733,7 @@
     ];
 
     const CATEGORY_ORDER = [
+      "Festive & Holidays",
       "Vocabulary & Cognates",
       "Emergency & Multi-Level",
       "Portals & Templates",
@@ -1715,6 +1780,7 @@
     }
 
     function getResourceType(filename) {
+      if (filename === 'winter_writing_exercise.html') return 'Holiday Writing';
       if (filename === 'multi_level_first.html') return 'Emergency Saver';
       if (filename === 'ita_engl_simil.html') return '576-Pair Drill Sheet';
       if (filename === 'italian_to_english_prefix.html' || filename === 'italian_to_english_suffix.html') return 'Vocab Lab';
@@ -1727,6 +1793,9 @@
     }
 
     function getFunctionColorClass(item) {
+      if (item.special === 'festive' || item.file === 'winter_writing_exercise.html') {
+        return 'fn-festive';
+      }
       if (item.special === 'emergency' || item.file === 'multi_level_first.html') {
         return 'fn-emergency';
       }
@@ -1863,6 +1932,10 @@
               ? `<span class="school-pill britannia">Britannia</span>`
               : '';
 
+          const festiveBadge = colorClass === 'fn-festive'
+            ? `<span class="festive-badge">Xmas Special</span>`
+            : '';
+
           const emergencyBadge = colorClass === 'fn-emergency'
             ? `<span class="emergency-badge">Go-To Emergency</span>`
             : '';
@@ -1879,6 +1952,7 @@
             <div class="card-top">
               <div class="card-meta">
                 <div class="badge-group">
+                  ${festiveBadge}
                   ${emergencyBadge}
                   ${vocabBadge}
                   <span class="level-badge">${item.level}</span>

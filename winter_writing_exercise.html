@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Writing Exercise — James Wynne</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --success-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 0 32px;
+      margin-bottom: 28px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .header-logo {
+      max-height: 60px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .header-title-group {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    header h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 8px;
+    }
+
+    .welcome-note {
+      margin-top: 14px;
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      max-width: 680px;
+    }
+
+    /* Main layout */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 48px;
+    }
+
+    /* Cards */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Info Box */
+    .info-box {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-left: 4px solid var(--accent);
+    }
+
+    .info-box p {
+      font-size: 0.95rem;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .info-box a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    /* Part Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-border);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .part-panel {
+      display: none;
+    }
+
+    .part-panel.active {
+      display: block;
+    }
+
+    .part-header {
+      margin-bottom: 16px;
+    }
+
+    .part-header h3 {
+      font-size: 1.1rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .part-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Difficulty Levels */
+    .level-group {
+      margin-bottom: 20px;
+    }
+
+    .level-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .level-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-easy {
+      background-color: var(--success-soft);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .badge-medium {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .badge-hard {
+      background-color: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid var(--amber-border);
+    }
+
+    .level-note {
+      font-weight: 400;
+      color: var(--text-light);
+      font-size: 0.86rem;
+    }
+
+    .starters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .starter-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      text-align: left;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .starter-btn:hover {
+      background-color: var(--accent-soft);
+      border-color: var(--accent-border);
+    }
+
+    .starter-btn:hover .starter-en {
+      color: var(--accent-hover);
+    }
+
+    .starter-btn:active {
+      transform: scale(0.99);
+    }
+
+    .starter-en {
+      font-weight: 700;
+      font-size: 0.93rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .starter-it {
+      font-style: italic;
+      font-size: 0.84rem;
+      color: var(--text-light);
+      line-height: 1.35;
+    }
+
+    .starter-ex {
+      margin-top: 2px;
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent-border);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .starter-ex strong {
+      color: var(--accent);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .starter-hint {
+      background-color: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: #1e293b;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.98rem;
+      color: var(--text);
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    textarea {
+      min-height: 240px;
+      resize: vertical;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-light);
+    }
+
+    .save-status {
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    /* Actions */
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border-color: #cbd5e1;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg);
+      border-color: #94a3b8;
+    }
+
+    .btn-clear-wrap {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-danger-subtle {
+      background: transparent;
+      color: var(--text-light);
+      font-size: 0.85rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-danger-subtle:hover {
+      background-color: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: var(--text);
+      color: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      font-size: 0.78rem;
+      color: var(--text-light);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .footer-link:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    /* Print-only container */
+    .print-only {
+      display: none;
+    }
+
+    /* Custom Confirm Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .modal p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #ffffff;
+    }
+
+    /* Print / PDF Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #0f172a;
+        font-size: 11.5pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-only {
+        display: block !important;
+      }
+
+      .print-header {
+        border-bottom: 2px solid #0f172a;
+        padding-bottom: 12px;
+        margin-bottom: 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .print-logo {
+        max-height: 48px;
+        width: auto;
+        object-fit: contain;
+      }
+
+      .print-header h1 {
+        font-size: 18pt;
+        margin-bottom: 4px;
+      }
+
+      .print-meta {
+        margin-top: 10px;
+        font-size: 10.5pt;
+        color: #334155;
+      }
+
+      .print-body {
+        white-space: pre-wrap;
+        line-height: 1.8;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 11.5pt;
+        min-height: 180px;
+      }
+
+      .print-footer {
+        margin-top: 32px;
+        padding-top: 10px;
+        border-top: 1px solid #cbd5e1;
+        font-size: 9.5pt;
+        color: #64748b;
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="no-print">
+    <div class="container">
+      <div class="header-top">
+        <img
+          src="https://jiwynne72-tech.github.io/james/jw_trans.png"
+          alt="JW English Logo"
+          class="header-logo"
+        />
+        <div class="header-title-group">
+          <h1>Winter Writing Exercise</h1>
+          <p class="subtitle">What did you do this year? / What are your plans for next year?</p>
+        </div>
+      </div>
+      <p class="welcome-note">
+        Svolgi questo semplice esercizio durante le vacanze invernali. Non preoccuparti degli errori: l'importante è scrivere!
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 2. Italian Info Box -->
+    <section class="card info-box no-print" aria-label="Perché scrivere è fondamentale">
+      <h2>Perché scrivere è fondamentale?</h2>
+      <p>
+        Scrivere in inglese non serve solo a superare gli <strong>esami</strong> — dove ti aiuta a migliorare grammatica, lessico e fluidità — ma è anche uno strumento prezioso nella <strong>vita di tutti i giorni</strong>: per inviare email e messaggi di lavoro, organizzare viaggi e comunicare sui social media.
+      </p>
+      <p>
+        Puoi scrivere il tuo testo in <strong>Word</strong>, <strong>Google Docs</strong>, in qualsiasi app preferisci, <em>oppure</em> direttamente nel riquadro qui sotto, e inviare il tuo lavoro a <a href="mailto:jwenglish@outlook.it">jwenglish@outlook.it</a>.
+      </p>
+    </section>
+
+    <!-- 3. Interactive Sentence Starters -->
+    <section class="card no-print" aria-label="Frasi utili e suggerimenti">
+      <h2>Frasi utili / Suggerimenti</h2>
+      <p class="section-desc">
+        Scegli il livello più adatto a te e clicca sulle frasi qui sotto per costruire il tuo testo.
+      </p>
+      <p class="starter-hint">
+        <strong>Come funziona:</strong> cliccando su una scheda verrà inserita solo la <strong>frase iniziale in inglese</strong> nel tuo riquadro di scrittura. La traduzione in italiano e l'esempio ti servono come guida.
+      </p>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="part1">
+          Parte 1: Quest'anno
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="part2">
+          Parte 2: L'anno prossimo
+        </button>
+      </div>
+
+      <!-- Part 1 -->
+      <div id="part1" class="part-panel active" role="tabpanel">
+        <div class="part-header">
+          <h3>Part 1: What did you do this year?</h3>
+          <p>Cosa hai fatto quest'anno? Usa il <strong>Past Simple</strong> / <strong>Present Perfect</strong></p>
+        </div>
+
+        <div class="level-group">
+          <div class="level-title">
+            <span class="badge badge-easy">Easier</span>
+            <span>Livello Base (A1/A2)</span>
+            <span class="level-note">Frasi semplici e dirette</span>
+          </div>
+          <div class="starters-grid">
+            <button type="button" class="starter-btn" data-text="This year was ___ for me.">
+              <span class="starter-en">This year was ___ for me.</span>
+              <span class="starter-it">Quest'anno è stato ___ per me.</span>
+              <span class="starter-ex"><strong>Example:</strong>"This year was very busy for me."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="In 2026, I went to ___ with ___.">
+              <span class="starter-en">In 2026, I went to ___ with ___.</span>
+              <span class="starter-it">Nel 2026 sono andato/a a ___ con ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"In 2026, I went to Spain with my family."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="My favourite moment was when ___.">
+              <span class="starter-en">My favourite moment was when ___.</span>
+              <span class="starter-it">Il mio momento preferito è stato quando ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"My favourite moment was when I saw my friends in August."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I started a new hobby: ___.">
+              <span class="starter-en">I started a new hobby: ___.</span>
+              <span class="starter-it">Ho iniziato un nuovo hobby: ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I started a new hobby: playing the guitar."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I learned how to ___ this year.">
+              <span class="starter-en">I learned how to ___ this year.</span>
+              <span class="starter-it">Quest'anno ho imparato a ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I learned how to bake gluten-free bread this year."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I spent a lot of time with ___.">
+              <span class="starter-en">I spent a lot of time with ___.</span>
+              <span class="starter-it">Ho passato molto tempo con ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I spent a lot of time with my grandparents."</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="level-group">
+          <div class="level-title">
+            <span class="badge badge-medium">Medium</span>
+            <span>Livello Intermedio (B1/B2)</span>
+            <span class="level-note">Frasi più articolate con connettori</span>
+          </div>
+          <div class="starters-grid">
+            <button type="button" class="starter-btn" data-text="Looking back at this year, the highlight was ___ because ___.">
+              <span class="starter-en">Looking back at this year, the highlight was ___ because ___.</span>
+              <span class="starter-it">Ripensando a quest'anno, il momento migliore è stato ___ perché ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Looking back at this year, the highlight was our trip to Lisbon because the weather was amazing."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Although it was sometimes difficult, I managed to ___.">
+              <span class="starter-en">Although it was sometimes difficult, I managed to ___.</span>
+              <span class="starter-it">Anche se a volte è stato difficile, sono riuscito/a a ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Although it was sometimes difficult, I managed to pass all my exams."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="One of the best experiences I have had is ___.">
+              <span class="starter-en">One of the best experiences I have had is ___.</span>
+              <span class="starter-it">Una delle migliori esperienze che ho fatto è ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"One of the best experiences I have had is volunteering at the local shelter."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Over the last twelve months, I have improved my ___.">
+              <span class="starter-en">Over the last twelve months, I have improved my ___.</span>
+              <span class="starter-it">Negli ultimi dodici mesi ho migliorato il mio / la mia ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Over the last twelve months, I have improved my English speaking skills."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I stepped out of my comfort zone when I ___.">
+              <span class="starter-en">I stepped out of my comfort zone when I ___.</span>
+              <span class="starter-it">Sono uscito/a dalla mia zona di comfort quando ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I stepped out of my comfort zone when I gave a presentation in front of the class."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="If I had to describe 2026 in one word, it would be ___.">
+              <span class="starter-en">If I had to describe 2026 in one word, it would be ___.</span>
+              <span class="starter-it">Se dovessi descrivere il 2026 con una sola parola, sarebbe ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"If I had to describe 2026 in one word, it would be unforgettable."</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="level-group">
+          <div class="level-title">
+            <span class="badge badge-hard">Harder</span>
+            <span>Livello Avanzato (B2/C1)</span>
+            <span class="level-note">Strutture ricche ed espressioni idiomatiche</span>
+          </div>
+          <div class="starters-grid">
+            <button type="button" class="starter-btn" data-text="In hindsight, 2026 turned out to be a turning point because ___.">
+              <span class="starter-en">In hindsight, 2026 turned out to be a turning point because ___.</span>
+              <span class="starter-it">Col senno di poi, il 2026 si è rivelato un punto di svolta perché ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"In hindsight, 2026 turned out to be a turning point because I finally chose my career path."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Despite a few setbacks along the way, I persevered and ___.">
+              <span class="starter-en">Despite a few setbacks along the way, I persevered and ___.</span>
+              <span class="starter-it">Nonostante qualche ostacolo lungo il percorso, ho perseverato e ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Despite a few setbacks along the way, I persevered and completed my first half marathon."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="This year has been a bit of a rollercoaster ride: on the one hand ___, on the other ___.">
+              <span class="starter-en">This year has been a bit of a rollercoaster ride: on the one hand ___, on the other ___.</span>
+              <span class="starter-it">Quest'anno è stato un po' come un giro sulle montagne russe: da un lato ___, dall'altro ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"This year has been a bit of a rollercoaster ride: on the one hand I changed jobs, on the other I moved to a flat I love."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Had I known how rewarding ___ would be, I would have started sooner.">
+              <span class="starter-en">Had I known how rewarding ___ would be, I would have started sooner.</span>
+              <span class="starter-it">Se avessi saputo quanto sarebbe stato gratificante ___, avrei iniziato prima.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Had I known how rewarding learning photography would be, I would have started sooner."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="What struck me most was how much ___ shaped my perspective.">
+              <span class="starter-en">What struck me most was how much ___ shaped my perspective.</span>
+              <span class="starter-it">Ciò che mi ha colpito di più è stato quanto ___ abbia plasmato la mia prospettiva.</span>
+              <span class="starter-ex"><strong>Example:</strong>"What struck me most was how much travelling solo shaped my perspective."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Overcoming ___ taught me a valuable lesson about resilience.">
+              <span class="starter-en">Overcoming ___ taught me a valuable lesson about resilience.</span>
+              <span class="starter-it">Superare ___ mi ha insegnato una lezione preziosa sulla resilienza.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Overcoming my fear of public speaking taught me a valuable lesson about resilience."</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part 2 -->
+      <div id="part2" class="part-panel" role="tabpanel">
+        <div class="part-header">
+          <h3>Part 2: What are your plans for next year?</h3>
+          <p>Quali sono i tuoi piani per il prossimo anno? Usa <strong>'going to'</strong>, <strong>'will'</strong> o <strong>'would like to'</strong></p>
+        </div>
+
+        <div class="level-group">
+          <div class="level-title">
+            <span class="badge badge-easy">Easier</span>
+            <span>Livello Base (A1/A2)</span>
+            <span class="level-note">Frasi semplici e dirette</span>
+          </div>
+          <div class="starters-grid">
+            <button type="button" class="starter-btn" data-text="Next year, I am going to ___.">
+              <span class="starter-en">Next year, I am going to ___.</span>
+              <span class="starter-it">L'anno prossimo ho intenzione di ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Next year, I am going to study every day."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I would like to visit ___ in 2027.">
+              <span class="starter-en">I would like to visit ___ in 2027.</span>
+              <span class="starter-it">Mi piacerebbe visitare ___ nel 2027.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I would like to visit London in 2027."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I want to get better at ___.">
+              <span class="starter-en">I want to get better at ___.</span>
+              <span class="starter-it">Voglio migliorare in ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I want to get better at cooking."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I hope I will ___ next summer.">
+              <span class="starter-en">I hope I will ___ next summer.</span>
+              <span class="starter-it">Spero di ___ la prossima estate.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I hope I will go to the beach next summer."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="My main goal for 2027 is to ___.">
+              <span class="starter-en">My main goal for 2027 is to ___.</span>
+              <span class="starter-it">Il mio obiettivo principale per il 2027 è ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"My main goal for 2027 is to save money."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I am going to spend more time on ___.">
+              <span class="starter-en">I am going to spend more time on ___.</span>
+              <span class="starter-it">Dedicherò più tempo a ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I am going to spend more time on my favourite sport."</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="level-group">
+          <div class="level-title">
+            <span class="badge badge-medium">Medium</span>
+            <span>Livello Intermedio (B1/B2)</span>
+            <span class="level-note">Frasi più articolate con connettori</span>
+          </div>
+          <div class="starters-grid">
+            <button type="button" class="starter-btn" data-text="As for 2027, I am planning to ___ in order to ___.">
+              <span class="starter-en">As for 2027, I am planning to ___ in order to ___.</span>
+              <span class="starter-it">Per quanto riguarda il 2027, sto progettando di ___ per ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"As for 2027, I am planning to take a course in order to improve my French."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Instead of making unrealistic resolutions, I will focus on ___.">
+              <span class="starter-en">Instead of making unrealistic resolutions, I will focus on ___.</span>
+              <span class="starter-it">Invece di fare buoni propositi irrealistici, mi concentrerò su ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Instead of making unrealistic resolutions, I will focus on sleeping better."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="If everything goes well, I will be ___ by next summer.">
+              <span class="starter-en">If everything goes well, I will be ___ by next summer.</span>
+              <span class="starter-it">Se tutto va bene, starò ___ entro la prossima estate.</span>
+              <span class="starter-ex"><strong>Example:</strong>"If everything goes well, I will be living in a new flat by next summer."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I am really looking forward to ___ because ___.">
+              <span class="starter-en">I am really looking forward to ___ because ___.</span>
+              <span class="starter-it">Non vedo l'ora di ___ perché ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I am really looking forward to visiting my cousin because we haven't met for ages."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="One habit I definitely intend to build next year is ___.">
+              <span class="starter-en">One habit I definitely intend to build next year is ___.</span>
+              <span class="starter-it">Un'abitudine che intendo sicuramente costruire l'anno prossimo è ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"One habit I definitely intend to build next year is reading for twenty minutes a day."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I would like to challenge myself by ___.">
+              <span class="starter-en">I would like to challenge myself by ___.</span>
+              <span class="starter-it">Mi piacerebbe mettermi alla prova ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I would like to challenge myself by running a 10K race."</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="level-group">
+          <div class="level-title">
+            <span class="badge badge-hard">Harder</span>
+            <span>Livello Avanzato (B2/C1)</span>
+            <span class="level-note">Strutture ricche ed espressioni idiomatiche</span>
+          </div>
+          <div class="starters-grid">
+            <button type="button" class="starter-btn" data-text="Looking ahead, my primary ambition is to strike a balance between ___ and ___.">
+              <span class="starter-en">Looking ahead, my primary ambition is to strike a balance between ___ and ___.</span>
+              <span class="starter-it">Guardando avanti, la mia ambizione principale è trovare un equilibrio tra ___ e ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Looking ahead, my primary ambition is to strike a balance between work and personal life."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I intend to hit the ground running in January by ___.">
+              <span class="starter-en">I intend to hit the ground running in January by ___.</span>
+              <span class="starter-it">Intendo partire subito con il piede giusto a gennaio ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I intend to hit the ground running in January by launching my new project."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="By the end of 2027, I hope to have accomplished ___.">
+              <span class="starter-en">By the end of 2027, I hope to have accomplished ___.</span>
+              <span class="starter-it">Entro la fine del 2027, spero di aver portato a termine ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"By the end of 2027, I hope to have accomplished my C1 English certification."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Provided that I stay consistent, I am confident I will ___.">
+              <span class="starter-en">Provided that I stay consistent, I am confident I will ___.</span>
+              <span class="starter-it">A patto che io rimanga costante, sono fiducioso/a che ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Provided that I stay consistent, I am confident I will reach my fitness goals."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="Rather than dwelling on past mistakes, I am determined to ___.">
+              <span class="starter-en">Rather than dwelling on past mistakes, I am determined to ___.</span>
+              <span class="starter-it">Piuttosto che soffermarmi sugli errori del passato, sono determinato/a a ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"Rather than dwelling on past mistakes, I am determined to embrace new opportunities."</span>
+            </button>
+            <button type="button" class="starter-btn" data-text="I am eager to broaden my horizons, particularly when it comes to ___.">
+              <span class="starter-en">I am eager to broaden my horizons, particularly when it comes to ___.</span>
+              <span class="starter-it">Sono impaziente di ampliare i miei orizzonti, soprattutto per quanto riguarda ___.</span>
+              <span class="starter-ex"><strong>Example:</strong>"I am eager to broaden my horizons, particularly when it comes to international travel."</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Writing Area -->
+    <section class="card no-print" aria-label="Il tuo testo">
+      <h2>Il tuo testo</h2>
+      <p class="section-desc">
+        Scrivi qui il tuo testo. Il lavoro si salva da solo ogni volta che scrivi, così non rischi mai di perderlo!
+      </p>
+
+      <div class="inputs-row">
+        <div>
+          <label for="student-name">Nome e Cognome</label>
+          <input type="text" id="student-name" placeholder="es. Giulia Rossi" />
+        </div>
+        <div>
+          <label for="student-class">Classe</label>
+          <input type="text" id="student-class" placeholder="es. 3A" />
+        </div>
+      </div>
+
+      <div>
+        <label for="essay-input">Il tuo elaborato in inglese</label>
+        <textarea id="essay-input" placeholder="Inizia a scrivere qui... oppure clicca su una frase utile qui sopra per inserirla nel testo!"></textarea>
+      </div>
+
+      <div class="meta-bar">
+        <span id="word-counter">Parole: 0</span>
+        <span id="save-status" class="save-status">Salvato automaticamente sul dispositivo</span>
+      </div>
+    </section>
+
+    <!-- 5. Action Buttons -->
+    <section class="card no-print" aria-label="Salva e Invia">
+      <h2>Salva e Invia</h2>
+      <p class="section-desc">
+        Quando hai finito, scegli come salvare o inviare il tuo lavoro al docente.
+      </p>
+
+      <div class="actions-row">
+        <button type="button" id="btn-pdf" class="btn btn-primary">
+          Save as PDF / Print <span style="font-weight:400; font-size:0.85em;">(Salva in PDF / Stampa)</span>
+        </button>
+        <button type="button" id="btn-txt" class="btn btn-secondary">
+          Download .TXT <span style="font-weight:400; font-size:0.85em;">(Scarica file .txt)</span>
+        </button>
+        <button type="button" id="btn-copy" class="btn btn-secondary">
+          Copy Text <span style="font-weight:400; font-size:0.85em;">(Copia testo)</span>
+        </button>
+        <button type="button" id="btn-email" class="btn btn-secondary">
+          Send to jwenglish@outlook.it <span style="font-weight:400; font-size:0.85em;">(Invia via Email)</span>
+        </button>
+      </div>
+
+      <div class="btn-clear-wrap">
+        <button type="button" id="btn-clear" class="btn-danger-subtle">Cancella tutto</button>
+      </div>
+    </section>
+
+    <!-- Print-Only Document View -->
+    <div class="print-only">
+      <div class="print-header">
+        <img
+          src="https://jiwynne72-tech.github.io/james/jw_trans.png"
+          alt="JW English Logo"
+          class="print-logo"
+        />
+        <div>
+          <h1>Winter Writing Exercise</h1>
+          <div>What did you do this year? / What are your plans for next year?</div>
+          <div class="print-meta">
+            <strong>Nome e Cognome:</strong> <span id="print-name">—</span> &nbsp;|&nbsp;
+            <strong>Classe:</strong> <span id="print-class">—</span> &nbsp;|&nbsp;
+            <strong>Parole:</strong> <span id="print-words">0</span>
+          </div>
+        </div>
+      </div>
+      <div id="print-essay" class="print-body"></div>
+      <div class="print-footer">
+        <span>&copy; James Wynne - 2026</span>
+        <span>jwenglish@outlook.it</span>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Clear Confirmation Modal -->
+  <div id="clear-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title">Cancella tutto?</h3>
+      <p>Vuoi davvero cancellare il nome, la classe e tutto il testo salvato su questo dispositivo? Assicurati di aver salvato una copia prima di procedere.</p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="btn btn-secondary">Annulla</button>
+        <button type="button" id="modal-confirm" class="btn btn-danger">Sì, cancella</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+  <!-- 6. Footer -->
+  <footer class="no-print">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a class="footer-link" href="https://jiwynne72-tech.github.io/james/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>web</span>
+        </a>
+        <a class="footer-link" href="mailto:jwenglish@outlook.it">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>email</span>
+        </a>
+        <a class="footer-link" href="https://wa.me/393515316723" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          <span>whatsapp</span>
+        </a>
+        <a class="footer-link" href="https://www.facebook.com/profile.php?id=100082984219547" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+          </svg>
+          <span>fb</span>
+        </a>
+        <a class="footer-link" href="https://www.linkedin.com/in/james-wynne-2623886/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <span>linkedin</span>
+        </a>
+      </div>
+      <span>&copy; James Wynne - 2026</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'winter_writing_jw_2026';
+
+      const nameInput = document.getElementById('student-name');
+      const classInput = document.getElementById('student-class');
+      const essayInput = document.getElementById('essay-input');
+      const wordCounter = document.getElementById('word-counter');
+      const saveStatus = document.getElementById('save-status');
+      const toast = document.getElementById('toast');
+      const clearModal = document.getElementById('clear-modal');
+
+      const printName = document.getElementById('print-name');
+      const printClass = document.getElementById('print-class');
+      const printWords = document.getElementById('print-words');
+      const printEssay = document.getElementById('print-essay');
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      function countWords(text) {
+        const trimmed = text.trim();
+        return trimmed ? trimmed.split(/\s+/).length : 0;
+      }
+
+      function updateUI() {
+        const words = countWords(essayInput.value);
+        wordCounter.textContent = 'Parole: ' + words;
+        printName.textContent = nameInput.value.trim() || '—';
+        printClass.textContent = classInput.value.trim() || '—';
+        printWords.textContent = words;
+        printEssay.textContent = essayInput.value || '(Nessun testo inserito)';
+      }
+
+      function saveData() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            name: nameInput.value,
+            studentClass: classInput.value,
+            essay: essayInput.value
+          }));
+          saveStatus.textContent = 'Salvato automaticamente sul dispositivo';
+        } catch (e) {
+          saveStatus.textContent = 'Salvataggio automatico non disponibile';
+        }
+      }
+
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (typeof data.name === 'string') nameInput.value = data.name;
+          if (typeof data.studentClass === 'string') classInput.value = data.studentClass;
+          if (typeof data.essay === 'string') essayInput.value = data.essay;
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      // Tabs switching
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          document.querySelectorAll('.part-panel').forEach(p => p.classList.remove('active'));
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          document.getElementById(target).classList.add('active');
+        });
+      });
+
+      // Sentence starters insertion
+      document.querySelectorAll('.starter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sentence = btn.getAttribute('data-text');
+          const start = essayInput.selectionStart;
+          const end = essayInput.selectionEnd;
+          const current = essayInput.value;
+          const prefix = (start > 0 && !/\s$/.test(current.slice(0, start))) ? ' ' : '';
+          const insertText = prefix + sentence + ' ';
+
+          essayInput.value = current.slice(0, start) + insertText + current.slice(end);
+          const pos = start + insertText.length;
+          essayInput.focus();
+          essayInput.setSelectionRange(pos, pos);
+
+          updateUI();
+          saveData();
+          showToast('Frase aggiunta!');
+        });
+      });
+
+      // Auto-save listeners
+      [nameInput, classInput, essayInput].forEach(el => {
+        el.addEventListener('input', () => {
+          updateUI();
+          saveData();
+        });
+      });
+
+      // Save as PDF / Print
+      document.getElementById('btn-pdf').addEventListener('click', () => {
+        updateUI();
+        window.print();
+      });
+
+      // Download .TXT
+      document.getElementById('btn-txt').addEventListener('click', () => {
+        const sName = nameInput.value.trim() || 'Studente';
+        const sClass = classInput.value.trim() || 'Classe';
+        const content =
+          'Winter Writing Exercise\n' +
+          'Nome e Cognome: ' + sName + '\n' +
+          'Classe: ' + sClass + '\n' +
+          'Parole: ' + countWords(essayInput.value) + '\n' +
+          '----------------------------------------\n\n' +
+          essayInput.value + '\n\n' +
+          '© James Wynne - 2026 | jwenglish@outlook.it\n';
+
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = ('Winter_Writing_' + sName + '_' + sClass + '.txt').replace(/[^a-zA-Z0-9._-]/g, '_');
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('File .txt scaricato!');
+      });
+
+      // Copy Text
+      document.getElementById('btn-copy').addEventListener('click', () => {
+        const sName = nameInput.value.trim();
+        const sClass = classInput.value.trim();
+        const fullText = (sName || sClass)
+          ? 'Nome e Cognome: ' + (sName || '—') + ' | Classe: ' + (sClass || '—') + '\n\n' + essayInput.value
+          : essayInput.value;
+
+        const helper = document.createElement('textarea');
+        helper.value = fullText;
+        helper.style.position = 'fixed';
+        helper.style.opacity = '0';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copiato!');
+        } catch (e) {
+          showToast('Seleziona e copia il testo manualmente.');
+        }
+        document.body.removeChild(helper);
+      });
+
+      // Send via Email
+      document.getElementById('btn-email').addEventListener('click', () => {
+        const sName = nameInput.value.trim() || 'Studente';
+        const sClass = classInput.value.trim() || 'Classe';
+        const subject = encodeURIComponent('Winter Writing Exercise - ' + sName + ' (' + sClass + ')');
+        const body = encodeURIComponent(
+          'Ciao James,\n\necco il mio Winter Writing Exercise:\n\n' +
+          'Nome e Cognome: ' + sName + '\n' +
+          'Classe: ' + sClass + '\n\n' +
+          essayInput.value + '\n'
+        );
+        window.location.href = 'mailto:jwenglish@outlook.it?subject=' + subject + '&body=' + body;
+      });
+
+      // Clear all with custom modal
+      document.getElementById('btn-clear').addEventListener('click', () => {
+        clearModal.classList.add('open');
+      });
+      document.getElementById('modal-cancel').addEventListener('click', () => {
+        clearModal.classList.remove('open');
+      });
+      document.getElementById('modal-confirm').addEventListener('click', () => {
+        nameInput.value = '';
+        classInput.value = '';
+        essayInput.value = '';
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        updateUI();
+        clearModal.classList.remove('open');
+        showToast('Tutto cancellato.');
+      });
+
+      // Initialize
+      loadData();
+      updateUI();
+    })();
+  </script>
+</body>
+</html>
