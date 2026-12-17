@@ -347,6 +347,13 @@
       margin-bottom: 16px;
     }
 
+    .inputs-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
     label {
       display: block;
       font-size: 0.86rem;
@@ -791,7 +798,7 @@
             <button type="button" class="starter-btn" data-text="I stepped out of my comfort zone when I ___.">
               <span class="starter-en">I stepped out of my comfort zone when I ___.</span>
               <span class="starter-it">Sono uscito/a dalla mia zona di comfort quando ___.</span>
-              <span class="starter-ex"><strong>Example:</strong>"I stepped out of my comfort zone when I gave a presentation in front of the class."</span>
+              <span class="starter-ex"><strong>Example:</strong>"I stepped out of my comfort zone when I gave a presentation in front of the gruppo."</span>
             </button>
             <button type="button" class="starter-btn" data-text="If I had to describe 2026 in one word, it would be ___.">
               <span class="starter-en">If I had to describe 2026 in one word, it would be ___.</span>
@@ -984,8 +991,8 @@
           <input type="text" id="student-name" placeholder="es. Giulia Rossi" />
         </div>
         <div>
-          <label for="student-class">Classe</label>
-          <input type="text" id="student-class" placeholder="es. 3A" />
+          <label for="student-class">Gruppo</label>
+          <input type="text" id="student-class" placeholder="es. Gruppo A1" />
         </div>
       </div>
 
@@ -1040,7 +1047,7 @@
           <div>What did you do this year? / What are your plans for next year?</div>
           <div class="print-meta">
             <strong>Nome e Cognome:</strong> <span id="print-name">—</span> &nbsp;|&nbsp;
-            <strong>Classe:</strong> <span id="print-class">—</span> &nbsp;|&nbsp;
+            <strong>Gruppo:</strong> <span id="print-class">—</span> &nbsp;|&nbsp;
             <strong>Parole:</strong> <span id="print-words">0</span>
           </div>
         </div>
@@ -1058,7 +1065,7 @@
   <div id="clear-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <h3 id="modal-title">Cancella tutto?</h3>
-      <p>Vuoi davvero cancellare il nome, la classe e tutto il testo salvato su questo dispositivo? Assicurati di aver salvato una copia prima di procedere.</p>
+      <p>Vuoi davvero cancellare il nome, il gruppo e tutto il testo salvato su questo dispositivo? Assicurati di aver salvato una copia prima di procedere.</p>
       <div class="modal-actions">
         <button type="button" id="modal-cancel" class="btn btn-secondary">Annulla</button>
         <button type="button" id="modal-confirm" class="btn btn-danger">Sì, cancella</button>
@@ -1234,11 +1241,11 @@
       // Download .TXT
       document.getElementById('btn-txt').addEventListener('click', () => {
         const sName = nameInput.value.trim() || 'Studente';
-        const sClass = classInput.value.trim() || 'Classe';
+        const sClass = classInput.value.trim() || 'Gruppo';
         const content =
           'Winter Writing Exercise\n' +
           'Nome e Cognome: ' + sName + '\n' +
-          'Classe: ' + sClass + '\n' +
+          'Gruppo: ' + sClass + '\n' +
           'Parole: ' + countWords(essayInput.value) + '\n' +
           '----------------------------------------\n\n' +
           essayInput.value + '\n\n' +
@@ -1261,7 +1268,7 @@
         const sName = nameInput.value.trim();
         const sClass = classInput.value.trim();
         const fullText = (sName || sClass)
-          ? 'Nome e Cognome: ' + (sName || '—') + ' | Classe: ' + (sClass || '—') + '\n\n' + essayInput.value
+          ? 'Nome e Cognome: ' + (sName || '—') + ' | Gruppo: ' + (sClass || '—') + '\n\n' + essayInput.value
           : essayInput.value;
 
         const helper = document.createElement('textarea');
@@ -1282,12 +1289,12 @@
       // Send via Email
       document.getElementById('btn-email').addEventListener('click', () => {
         const sName = nameInput.value.trim() || 'Studente';
-        const sClass = classInput.value.trim() || 'Classe';
+        const sClass = classInput.value.trim() || 'Gruppo';
         const subject = encodeURIComponent('Winter Writing Exercise - ' + sName + ' (' + sClass + ')');
         const body = encodeURIComponent(
           'Ciao James,\n\necco il mio Winter Writing Exercise:\n\n' +
           'Nome e Cognome: ' + sName + '\n' +
-          'Classe: ' + sClass + '\n\n' +
+          'Gruppo: ' + sClass + '\n\n' +
           essayInput.value + '\n'
         );
         window.location.href = 'mailto:jwenglish@outlook.it?subject=' + subject + '&body=' + body;
